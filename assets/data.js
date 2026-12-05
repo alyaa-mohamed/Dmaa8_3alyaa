@@ -22,6 +22,9 @@
 // مشروع جديد؟ زوّدي سطر فوق: id (اسم إنجليزي من غير مسافات)، cat (identity / campaign / social / print)، لينك المشروع، والكوفر.
 const BE = "https://www.behance.net/gallery/", BC = "https://mir-s3-cdn-cf.behance.net/";
 const PROJECTS = [
+ { id:"arib-ksa", cat:"campaign", behance:BE+"259090535/ARIB-ksa", cover:BC+"project_modules/1400/b18aac259090535.6b08866a4c148.jpg",
+   en:{t:"ARIB · KSA", sec:"Fintech creative direction"}, ar:{t:"أريب · السعودية", sec:"آرت دايركشن فينتك"},
+   del:{en:["Creative direction","Campaigns","Social media"], ar:["آرت دايركشن","حملات","سوشيال ميديا"]} },
  { id:"syaaraat", cat:"campaign", behance:BE+"259046911/syaaraatcom", cover:BC+"project_modules/1400/646164259046911.6b0785ddeb12b.png",
    en:{t:"Syaaraat.com", sec:"Automotive finance · KSA"}, ar:{t:"سيارات.كوم", sec:"تمويل سيارات · السعودية"},
    del:{en:["Ad campaigns","Social media","Motion"], ar:["حملات إعلانية","سوشيال ميديا","موشن"]} },
