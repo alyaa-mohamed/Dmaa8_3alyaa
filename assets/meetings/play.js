@@ -39,8 +39,6 @@ function start() {
       <label>اسمك<input id="wName" autocomplete="name" maxlength="60"></label>
       <label>اسم البراند<input id="wBrand" autocomplete="organization" maxlength="80"></label>
       <label>رقمك (واتساب)<input id="wPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+20 10 0000 0000" maxlength="20"></label>
-      <label>اكتب لعليا <span class="opt">(لو اشتغلت معاها قبل كده)</span><textarea id="wLove" rows="3" maxlength="500" placeholder="رأيك في الشغل معاها، في جملة أو اتنين…"></textarea></label>
-      <label class="check"><input type="checkbox" id="wOk"> موافق إن عليا تنشر كلامي ده باسمي على موقعها</label>
       <p class="err" id="wErr" role="alert"></p>
       <button class="btn hot">يلا نبدأ</button>
       <p class="small">مفيش حاجة بتتحفظ على الموقع ولا على أي سيرفر. كلامك بيفضل في الصفحة دي لحد ما تقفلها أو تعمل ريفريش.</p>
@@ -54,7 +52,7 @@ function start() {
     if (!brand) return err("اكتب اسم البراند.");
     if (!/^(\+|00)?\d{8,15}$/.test(raw)) return err("اكتب رقم صحيح، ويفضّل بكود الدولة.");
     const phone = /^0\d/.test(raw) ? raw : "+" + raw.replace(/^\+|^00/, "");
-    S.who = { name, brand, phone, love: $("#wLove").value.trim(), ok: $("#wOk").checked };
+    S.who = { name, brand, phone, love: "" };
     play();
   };
 }
