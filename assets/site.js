@@ -29,7 +29,7 @@ function applyStatic() {
   $$("[data-t]").forEach(el => { const v = t(el.dataset.t); if (el.hasAttribute("data-html")) el.innerHTML = v; else el.textContent = v; });
   $$("[data-tp]").forEach(el => el.setAttribute("placeholder", t(el.dataset.tp)));
   const ttl = document.body.dataset.title;
-  document.title = (ttl ? t(ttl) + " — " : "") + (lang === "ar" ? "علياء محمد" : "Alyaa Mohamed");
+  document.title = (ttl ? t(ttl) + " – " : "") + (lang === "ar" ? "علياء محمد (Alyaa Mohamed) – جرافيك ديزاينر | دماغ عليا" : "Alyaa Mohamed (علياء محمد) – Graphic Designer | دماغ عليا");
 }
 function renderMarquee() {
   if (!$("#track")) return;
