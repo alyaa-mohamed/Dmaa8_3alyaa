@@ -23,13 +23,13 @@ function toast(t) {
 const bigCard = c => `<article class="big-card"><span class="corner">${suitOf(c)}</span><small>${esc(c.category)}</small><h3>${esc(c.title)}</h3><p>${esc(c.opening)}</p><span class="corner b">${suitOf(c)}</span></article>`;
 
 // ---------- state (memory only) ----------
-const S = { who: null, cur: null, ans: {}, filter: 0, sent: false };
+const S = { who: null, cur: null, ans: {}, filter: 0, sent: false, mode: "q", topics: { "♥": [], "♦": [], "♣": [], "♠": [] }, ideas: [], deal: null, seen: new Set() };
 const answered = () => CARDS.filter(c => (S.ans[c.id] || "").trim());
-addEventListener("beforeunload", e => { if (S.who && answered().length && !S.sent) { e.preventDefault(); e.returnValue = ""; } });
+addEventListener("beforeunload", e => { if (S.who && (answered().length || S.ideas.length) && !S.sent) { e.preventDefault(); e.returnValue = ""; } });
 
 // ---------- 1. who ----------
 function start() {
-  S.who = null; S.cur = null; S.ans = {}; S.sent = false;
+  S.who = null; S.cur = null; S.ans = {}; S.sent = false; S.mode = "q"; S.topics = { "♥": [], "♦": [], "♣": [], "♠": [] }; S.ideas = []; S.deal = null; S.seen = new Set();
   app().innerHTML = `<main class="landing">
     <a class="logo" href="playground.html">Alyaa<span>.</span></a>
     <h1>خد وهات<span>.</span></h1>
@@ -61,7 +61,9 @@ function start() {
 function play() {
   app().innerHTML = `<div class="play">
     <header class="room-top"><a class="logo" href="playground.html">Alyaa<span>.</span></a>
-      <h1>${esc(S.who.brand)}</h1><span class="count" id="cnt"></span>
+      <h1>${esc(S.who.brand)}</h1>
+      <nav class="modes" role="tablist" aria-label="الألعاب"><button role="tab" data-mode="q" aria-selected="true">٤٢ سؤال</button><button role="tab" data-mode="i" aria-selected="false">ماكينة الأفكار</button></nav>
+      <span class="count" id="cnt"></span>
       <button class="btn" id="screen" title="شباك فيه الكارت بس، تكبّره على شاشة تانية أو تشاركه في Zoom">شاشة الكروت</button>
 </header>
     <div class="play-body">
@@ -69,6 +71,7 @@ function play() {
       <main class="now" id="now"></main>
     </div></div>`;
   $("#screen").onclick = openScreen;
+  document.querySelector(".modes").onclick = e => { const b = e.target.closest("[data-mode]"); if (b) setMode(b.dataset.mode); };
   pdfFonts();
   drawDeck(); pick(CARDS[0].id);
 }
@@ -84,7 +87,10 @@ function drawDeck() {
 }
 function count() {
   const n = answered().length;
-  $("#cnt").textContent = n ? `جاوبت على ${arNum(n)} من ${arNum(CARDS.length)}` : "";
+  const k = S.ideas.length, parts = [];
+  if (n) parts.push(`جاوبت على ${arNum(n)} من ${arNum(CARDS.length)}`);
+  if (k) parts.push(`${arNum(k)} فكرة في إيدك`);
+  $("#cnt").textContent = parts.join(" · ");
 }
 function pick(id) {
   mic.stop();
@@ -113,6 +119,87 @@ function pick(id) {
   count();
 }
 function markDone() { const b = $(`#deck [data-open="${S.cur}"]`); if (b) b.classList.toggle("done", !!(S.ans[S.cur] || "").trim()); }
+
+
+// ---------- game 2: «ماكينة الأفكار» — the client's deck × angle cards = content ideas ----------
+const ELEMENTS = [
+  { s: "♥", t: "نفسه في إيه", hint: "زبونك بيحلم بإيه؟ النتيجة اللي عايز يوصلها", ex: "بوكيه يفرّح مامته" },
+  { s: "♦", t: "إيه اللي واجعه", hint: "مشكلة بيعاني منها النهارده", ex: "الورد بيدبل بسرعة" },
+  { s: "♣", t: "خايف من إيه", hint: "حاجة قلقان إنها تحصل", ex: "الطلب ييجي متأخر عن المعاد" },
+  { s: "♠", t: "فاكر إيه غلط", hint: "حاجة مصدقها وهي مش صح", ex: "الورد الحلو لازم يبقى غالي" },
+];
+const ANGLES = [
+  { id: "myth",   t: "أسطورة وحقيقة",     p: x => `الناس مصدقة حاجة عن «${x}». قولها، وبعدها الحقيقة في سطر.` },
+  { id: "before", t: "قبل وبعد",          p: x => `صورتين جنب بعض: «${x}» كان شكله إيه قبلك، وبقى إيه معاك.` },
+  { id: "oops",   t: "الغلطة المشهورة",    p: x => `أشهر غلطة الناس بتعملها مع «${x}»، وإزاي يتفادوها في خطوة.` },
+  { id: "ask",    t: "زبون سأل",           p: x => `حط سؤال زبون عن «${x}» زي ما اتكتب، ورد عليه كإنك بتكلمه.` },
+  { id: "behind", t: "ورا الكاميرا",       p: x => `ورّي اللي بيحصل عندكم في الكواليس لما الموضوع يبقى «${x}».` },
+  { id: "film",   t: "مشهد من فيلم",       p: x => `مشهد من فيلم مصري الناس حافظاه يشبه «${x}». حطه، وقول الدرس.` },
+  { id: "versus", t: "ده ولا ده",          p: x => `طريقتين للتعامل مع «${x}». حطهم قصاد بعض وسيب الناس تختار.` },
+  { id: "three",  t: "٣ حاجات",            p: x => `٣ حاجات محدش بيقولها عن «${x}».` },
+  { id: "voice",  t: "بلسان الزبون",       p: x => `ابدأ بجملة الزبون نفسه: «${x}»… وبعدين رد عليه انت.` },
+  { id: "quiz",   t: "اختبار صغير",        p: x => `سؤالين بس: تعرف قد إيه عن «${x}»؟ والإجابة في آخر سلايد.` },
+  { id: "story",  t: "حكاية زبون",         p: x => `حكاية زبون حقيقي كان عنده «${x}»، وحصل إيه بعدها.` },
+  { id: "sound",  t: "صوت واحد",           p: x => `فيديو قصير بصوت واحد بس (خبطة، فتحة باب، ضحكة) يحكي «${x}» من غير كلام.` },
+];
+const allTopics = () => ELEMENTS.flatMap(e => S.topics[e.s].map(t => ({ s: e.s, t })));
+const ideaKey = d => d.s + "|" + d.t + "|" + d.a;
+function setMode(m) {
+  S.mode = m; mic.stop();
+  document.querySelectorAll(".modes [data-mode]").forEach(b => b.setAttribute("aria-selected", b.dataset.mode === m));
+  document.querySelector(".play").classList.toggle("ideas-on", m === "i");
+  if (m === "q") { drawDeck(); pick(S.cur || CARDS[0].id); } else machine();
+}
+function machine() {
+  const n = allTopics().length;
+  $("#now").innerHTML = `<section class="im">
+    <header class="im-head"><h2>ماكينة الأفكار<span>.</span></h2>
+      <p>اكتب كام حاجة عن زبونك في كل نوع. الماكينة بتخلط كل حاجة منهم مع زاوية، وتطلعلك فكرة بوست. ${n ? `<b>من كوتشينتك ممكن يطلع ${arNum(n * ANGLES.length)} فكرة.</b>` : ""}</p></header>
+    <div class="im-suits">${ELEMENTS.map(e => `<div class="im-suit" data-s="${e.s}"><h3><i>${e.s}</i> ${esc(e.t)}</h3><p class="small">${esc(e.hint)}</p>
+      <ul>${S.topics[e.s].map((t, k) => `<li><span dir="auto">${esc(t)}</span><button class="x" data-del="${e.s}|${k}" aria-label="شيل">×</button></li>`).join("")}</ul>
+      ${S.topics[e.s].length < 5 ? `<form data-add="${e.s}" class="row"><input maxlength="60" placeholder="مثلًا: ${esc(e.ex)}" aria-label="${esc(e.t)}"><button class="btn">ضيف</button></form>` : `<p class="small">٥ كفاية لـ${e.s}</p>`}</div>`).join("")}</div>
+    <div class="im-deal">${dealView()}</div>
+    ${S.ideas.length ? `<div class="im-hand"><h3>إيدك <span>${arNum(S.ideas.length)}</span></h3><ol>${S.ideas.map((d, k) => `<li><b>${d.s} ${esc(ANGLES.find(a => a.id === d.a).t)}</b> <span dir="auto">${esc(ANGLES.find(a => a.id === d.a).p(d.t))}</span><button class="x" data-drop="${k}" aria-label="شيل الفكرة">×</button></li>`).join("")}</ol></div>` : ""}
+    <button class="send-big" id="send">ابعت لعليا<small>الإجابات والأفكار اللي في إيدك، في ملف PDF واحد</small></button>
+    <p class="sent-note" id="sentNote" role="status"></p></section>`;
+  const root = $(".im");
+  root.onsubmit = e => { e.preventDefault(); const f = e.target.closest("[data-add]"), v = f.querySelector("input").value.trim(); if (!v) return;
+    const L = S.topics[f.dataset.add]; if (L.length < 5 && !L.includes(v)) L.push(v); S.sent = false; machine(); const nf = $(`[data-add="${f.dataset.add}"] input`); nf && nf.focus(); };
+  root.onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.del) { const [su, k] = b.dataset.del.split("|"); S.topics[su].splice(+k, 1); if (S.deal && S.deal.s === su) S.deal = null; machine(); }
+    else if (b.dataset.drop) { S.ideas.splice(+b.dataset.drop, 1); count(); machine(); }
+    else if (b.id === "dealBtn" || b.id === "nextIdea") { deal(); }
+    else if (b.id === "otherAngle") { deal(true); }
+    else if (b.id === "keepIdea") { if (S.deal && !S.ideas.some(d => ideaKey(d) === ideaKey(S.deal))) S.ideas.push({ ...S.deal }); S.sent = false; deal(false, true); machine(); const pr = $(".im-pair"); pr && pr.classList.add("flip"); }
+    else if (b.id === "send") sendPdf();
+  };
+  count();
+}
+function deal(sameTopic, quiet) {
+  const T = allTopics(); if (!T.length) return;
+  const kept = new Set(S.ideas.map(ideaKey));
+  let pool = [];
+  T.forEach(tp => ANGLES.forEach(a => { const d = { s: tp.s, t: tp.t, a: a.id }; if (!kept.has(ideaKey(d)) && !S.seen.has(ideaKey(d))) pool.push(d); }));
+  if (sameTopic && S.deal) pool = pool.filter(d => d.s === S.deal.s && d.t === S.deal.t);
+  if (!pool.length) { if (!S.seen.size) { S.deal = null; return; } S.seen.clear(); return deal(sameTopic, quiet); }
+  if (!sameTopic && S.deal) { const other = pool.filter(d => d.t !== S.deal.t); if (other.length) pool = other; }   // move to another topic each time
+  S.deal = pool[Math.floor(Math.random() * pool.length)]; S.seen.add(ideaKey(S.deal));
+  { const an = ANGLES.find(x => x.id === S.deal.a); bus && bus.postMessage({ card: { id: 1, category: "ماكينة الأفكار · " + an.t, title: S.deal.t, opening: an.p(S.deal.t) } }); }
+  if (!quiet) $(".im-deal").innerHTML = dealView(true);
+}
+function dealView(flip) {
+  if (!allTopics().length) return `<div class="im-empty"><p>ضيف حاجة واحدة على الأقل فوق، وبعدين اسحب.</p></div>`;
+  if (!S.deal) return `<button class="btn hot im-go" id="dealBtn">اسحب فكرة 🃏</button>`;
+  const a = ANGLES.find(x => x.id === S.deal.a), el = ELEMENTS.find(e => e.s === S.deal.s);
+  return `<div class="im-pair${flip ? " flip" : ""}">
+      <article class="im-card c1"><span class="corner">${S.deal.s}</span><small>${esc(el.t)}</small><h4 dir="auto">${esc(S.deal.t)}</h4><span class="corner b">${S.deal.s}</span></article>
+      <span class="im-x" aria-hidden="true">×</span>
+      <article class="im-card c2"><span class="corner">★</span><small>زاوية</small><h4>${esc(a.t)}</h4><span class="corner b">★</span></article>
+    </div>
+    <p class="im-idea" dir="auto">${esc(a.p(S.deal.t))}</p>
+    <div class="row im-acts"><button class="btn hot" id="keepIdea">♥ خليها في إيدي</button><button class="btn" id="otherAngle">نفس الحاجة، زاوية تانية</button><button class="btn" id="nextIdea">اللي بعدها ←</button></div>`;
+}
 
 // ---------- dictation (browser speech recognition, Egyptian Arabic) ----------
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -156,7 +243,7 @@ function cardsScreen() {
 
 // ---------- 3. send: one PDF with everything, downloaded on the device and sent to Alyaa ----------
 const FONT_UI = '"Readex Pro","Alexandria",system-ui,sans-serif', FONT_HEAD = '"Marhey","Alexandria",system-ui,sans-serif';
-function pdfFonts() { try { ["400 30px", "600 30px"].forEach(w => document.fonts.load(`${w} "Readex Pro"`, "عليا")); document.fonts.load('700 40px "Marhey"', "عليا"); } catch {} }
+function pdfFonts() { const q = () => {}; try { ["400 30px", "600 30px"].forEach(w => document.fonts.load(`${w} "Readex Pro"`, "عليا").catch(q)); document.fonts.load('700 40px "Marhey"', "عليا").catch(q); } catch {} }
 function pdfPages() {
   const W = 1654, H = 2339, M = 130, X = W - M, MAXW = W - 2 * M;   // A4 at 200 dpi
   const INK = "#1a1917", PINK = "#fe6bc7", PUR = "#7a5fd9", GREY = "#6b6862", PAPER = "#fbf9f6";
@@ -194,7 +281,7 @@ function pdfPages() {
   const tw = ctx.measureText("خد وهات").width; ctx.fillStyle = PINK; ctx.fillText(".", X - tw, y);
   para("إجابات «خد وهات» · دماغ عليا", 34, PUR, 600); y += 30;
   const d = new Date().toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" });
-  [["الاسم", S.who.name], ["البراند", S.who.brand], ["الرقم", S.who.phone], ["التاريخ", d], ["عدد الكروت", arNum(answered().length) + " من " + arNum(CARDS.length)]]
+  [["الاسم", S.who.name], ["البراند", S.who.brand], ["الرقم", S.who.phone], ["التاريخ", d], ["عدد الكروت", arNum(answered().length) + " من " + arNum(CARDS.length)], ...(S.ideas.length ? [["الأفكار", arNum(S.ideas.length) + " فكرة"]] : [])]
     .forEach(([k, v]) => { font(34, 600); ctx.fillStyle = GREY; y += 56; ctx.fillText(k + ":", X, y); const kw = ctx.measureText(k + ": ").width; font(34, 400); ctx.fillStyle = INK; ctx.fillText(v, X - kw, y); });
   if (S.who.love) {
     y += 40; font(32, 400); const L = lines(S.who.love, MAXW - 80), h = 70 + L.length * 52 + 30;
@@ -206,7 +293,7 @@ function pdfPages() {
   y += 50; ctx.fillStyle = INK; ctx.fillRect(M, y, MAXW, 3); y += 20;
   // answers
   const done = answered();
-  if (!done.length) para("لسه مفيش إجابات على الكروت.", 34, GREY);
+  if (!done.length && !S.ideas.length) para("لسه مفيش إجابات على الكروت.", 34, GREY);
   done.forEach(c => {
     if (y > H - M - 340) page();
     y += 50; para(`${suitOf(c)}  ${c.title}`, 50, INK, 700, true, 1.35);
@@ -214,6 +301,36 @@ function pdfPages() {
     y += 10; para(S.ans[c.id].trim(), 34, INK, 400, false, 1.7);
     y += 30; ctx.fillStyle = "rgba(26,25,23,.12)"; ctx.fillRect(M, y, MAXW, 2);
   });
+  // ideas: printed as a hand of playing cards, two per row, slightly tilted
+  if (S.ideas.length) {
+    page();
+    font(84, 700, true); ctx.fillStyle = INK; y += 84; ctx.fillText("إيد الأفكار", X, y);
+    const hw = ctx.measureText("إيد الأفكار").width; ctx.fillStyle = PINK; ctx.fillText(".", X - hw, y);
+    para(`${arNum(S.ideas.length)} فكرة طلعت من كوتشينة ${S.who.brand}. كل كارت = بوست.`, 32, PUR, 600); y += 40;
+    const GAP = 56, CW = (MAXW - GAP) / 2, CH = 540, tilts = [-1.4, 1.1, 0.9, -1.2, 1.3, -0.8];
+    S.ideas.forEach((d, k) => {
+      const col = k % 2;
+      if (col === 0 && y + CH > H - M - 80) { page(); y += 20; }
+      const a = ANGLES.find(x => x.id === d.a), el = ELEMENTS.find(e => e.s === d.s);
+      const cx = X - col * (CW + GAP) - CW, cy = y;           // card box (left x, top y); first card on the right
+      ctx.save(); ctx.translate(cx + CW / 2, cy + CH / 2); ctx.rotate(tilts[k % tilts.length] * Math.PI / 180); ctx.translate(-CW / 2, -CH / 2);
+      ctx.fillStyle = "rgba(26,25,23,.10)"; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(10, 16, CW, CH, 40) : ctx.rect(10, 16, CW, CH); ctx.fill();
+      ctx.fillStyle = "#fffdf9"; ctx.strokeStyle = PINK; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(0, 0, CW, CH, 40) : ctx.rect(0, 0, CW, CH); ctx.fill(); ctx.stroke();
+      ctx.direction = "rtl"; ctx.textAlign = "right"; const R = CW - 48;
+      ctx.font = `700 54px ${FONT_HEAD}`; ctx.fillStyle = PINK; ctx.fillText(d.s, R, 78);
+      ctx.save(); ctx.translate(48, CH - 40); ctx.rotate(Math.PI); ctx.textAlign = "right"; ctx.fillText(d.s, 0, 0); ctx.restore();
+      ctx.font = `400 26px ${FONT_UI}`; ctx.fillStyle = GREY; ctx.fillText(`${el.t} · ${a.t}`, R - 60, 72);
+      let fy = 150; ctx.font = `700 46px ${FONT_HEAD}`; ctx.fillStyle = INK;
+      for (const l of lines(`«${d.t}»`, CW - 96).slice(0, 3)) { ctx.fillText(l, R, fy); fy += 64; }
+      fy += 10; ctx.fillStyle = PUR; ctx.fillRect(R - 90, fy - 20, 90, 6); fy += 36;
+      let px = 36; ctx.font = `400 ${px}px ${FONT_UI}`; let L = lines(a.p(d.t), CW - 96);
+      while (fy + L.length * px * 1.55 > CH - 70 && px > 22) { px -= 2; ctx.font = `400 ${px}px ${FONT_UI}`; L = lines(a.p(d.t), CW - 96); }
+      ctx.fillStyle = INK; L.forEach(l => { fy += px * 1.55; ctx.fillText(l, R, fy); });
+      ctx.font = `400 22px ${FONT_UI}`; ctx.fillStyle = GREY; ctx.textAlign = "left"; ctx.direction = "ltr"; ctx.fillText(`#${k + 1}`, 96, CH - 34);
+      ctx.restore();
+      if (col === 1 || k === S.ideas.length - 1) y += CH + GAP;
+    });
+  }
   // footers
   pages.forEach((p, k) => {
     const c = p.getContext("2d"); c.direction = "rtl"; c.textAlign = "right"; c.font = `400 26px ${FONT_UI}`; c.fillStyle = GREY;
@@ -251,7 +368,7 @@ function sendPdf() {
   // 1) a copy for the person, in their downloads
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
   const n = answered().length, note = $("#sentNote");
-  const msg = `أهلًا يا عليا، دي إجاباتي في «خد وهات».\nالاسم: ${S.who.name}\nالبراند: ${S.who.brand}\nالرقم: ${S.who.phone}${S.who.love ? "\n♥ كلام لعليا: " + S.who.love + (S.who.ok ? "\n(موافق تنشريه باسمي)" : "") : ""}\nجاوبت على ${arNum(n)} كارت، والإجابات كلها في ملف PDF.`;
+  const msg = `أهلًا يا عليا، دي إجاباتي في «خد وهات».\nالاسم: ${S.who.name}\nالبراند: ${S.who.brand}\nالرقم: ${S.who.phone}${S.who.love ? "\n♥ كلام لعليا: " + S.who.love + (S.who.ok ? "\n(موافق تنشريه باسمي)" : "") : ""}\nجاوبت على ${arNum(n)} كارت${S.ideas.length ? ` وطلّعت ${arNum(S.ideas.length)} فكرة في ماكينة الأفكار` : ""}، وكله في ملف PDF.`;
   const wa = () => window.open(`https://wa.me/${ALYAA_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   const phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   S.sent = true;
