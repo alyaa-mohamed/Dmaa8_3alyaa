@@ -39,7 +39,8 @@ function start() {
       <label>اسمك<input id="wName" autocomplete="name" maxlength="60"></label>
       <label>اسم البراند<input id="wBrand" autocomplete="organization" maxlength="80"></label>
       <label>رقمك (واتساب)<input id="wPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+20 10 0000 0000" maxlength="20"></label>
-      <label>كلمة حلوة لعليا <span class="opt">(لو حابب)</span><textarea id="wLove" rows="2" maxlength="300" placeholder="قولّها أي حاجة حلوة…"></textarea></label>
+      <label>اكتب لعليا <span class="opt">(لو اشتغلت معاها قبل كده)</span><textarea id="wLove" rows="3" maxlength="500" placeholder="رأيك في الشغل معاها، في جملة أو اتنين…"></textarea></label>
+      <label class="check"><input type="checkbox" id="wOk"> موافق إن عليا تنشر كلامي ده باسمي على موقعها</label>
       <p class="err" id="wErr" role="alert"></p>
       <button class="btn hot">يلا نبدأ</button>
       <p class="small">مفيش حاجة بتتحفظ على الموقع ولا على أي سيرفر. كلامك بيفضل في الصفحة دي لحد ما تقفلها أو تعمل ريفريش.</p>
@@ -53,7 +54,7 @@ function start() {
     if (!brand) return err("اكتب اسم البراند.");
     if (!/^(\+|00)?\d{8,15}$/.test(raw)) return err("اكتب رقم صحيح، ويفضّل بكود الدولة.");
     const phone = /^0\d/.test(raw) ? raw : "+" + raw.replace(/^\+|^00/, "");
-    S.who = { name, brand, phone, love: $("#wLove").value.trim() };
+    S.who = { name, brand, phone, love: $("#wLove").value.trim(), ok: $("#wOk").checked };
     play();
   };
 }
@@ -200,7 +201,7 @@ function pdfPages() {
   if (S.who.love) {
     y += 40; font(32, 400); const L = lines(S.who.love, MAXW - 80), h = 70 + L.length * 52 + 30;
     ctx.fillStyle = "rgba(254,107,199,.12)"; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(M, y, MAXW, h, 28) : ctx.rect(M, y, MAXW, h); ctx.fill();
-    font(30, 600); ctx.fillStyle = PINK; ctx.fillText("♥ كلمة حلوة لعليا", X - 40, y + 56);
+    font(30, 600); ctx.fillStyle = PINK; ctx.fillText("♥ كلام لعليا" + (S.who.ok ? " · موافق على النشر باسمه" : " · مش للنشر"), X - 40, y + 56);
     font(32, 400); ctx.fillStyle = INK; L.forEach((l, k) => ctx.fillText(l, X - 40, y + 56 + 52 * (k + 1)));
     y += h;
   }
@@ -252,7 +253,7 @@ function sendPdf() {
   // 1) a copy for the person, in their downloads
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
   const n = answered().length, note = $("#sentNote");
-  const msg = `أهلًا يا عليا، دي إجاباتي في «خد وهات».\nالاسم: ${S.who.name}\nالبراند: ${S.who.brand}\nالرقم: ${S.who.phone}${S.who.love ? "\n♥ " + S.who.love : ""}\nجاوبت على ${arNum(n)} كارت، والإجابات كلها في ملف PDF.`;
+  const msg = `أهلًا يا عليا، دي إجاباتي في «خد وهات».\nالاسم: ${S.who.name}\nالبراند: ${S.who.brand}\nالرقم: ${S.who.phone}${S.who.love ? "\n♥ كلام لعليا: " + S.who.love + (S.who.ok ? "\n(موافق تنشريه باسمي)" : "") : ""}\nجاوبت على ${arNum(n)} كارت، والإجابات كلها في ملف PDF.`;
   const wa = () => window.open(`https://wa.me/${ALYAA_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   const phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   S.sent = true;
