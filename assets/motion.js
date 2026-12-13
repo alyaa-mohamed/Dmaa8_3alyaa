@@ -91,9 +91,12 @@
     // start: hanging off the photo arch on desktop; next to the name on phones (so it's on the first screen)
     let ax, ay;
     if (small && nameEl) {
-      const nr = nameEl.getBoundingClientRect();
-      ax = isRTL() ? Math.max(14, nr.left - w - 8) : Math.min(vw - w - 14, nr.right + 8);
-      ay = nr.top + sy + 6;
+      // the name is small now: hang the card in the empty corner above its end, so it covers neither the name nor the line under it
+      const nr = nameEl.getBoundingClientRect(), ln = [...nameEl.querySelectorAll(".ln")].map(e => e.getBoundingClientRect());
+      const endX = ln.length ? (isRTL() ? Math.min(...ln.map(r => r.left)) : Math.max(...ln.map(r => r.right))) : (isRTL() ? nr.left : nr.right);
+      ax = isRTL() ? Math.min(14, endX - w - 10) : Math.max(vw - w - 14, endX + 10);   // far corner, away from the «متاحة» pill
+      ax = clamp(ax, 6, vw - w - 6);
+      ay = nr.top + sy - h * .62;
     } else { ax = isRTL() ? ar.right - w * .55 : ar.left - w * .45; ay = ar.bottom + sy - h * .75; }
     // end: centre of the screen, when the work section is pinned
     const st = tgt.getBoundingClientRect().top + sy;
