@@ -120,8 +120,8 @@ function renderBrain() {
 /* ---------- cv ---------- */
 function renderCV() {
   if ($("#jobs")) $("#jobs").innerHTML = JOBS.map((j, i) => {
-    const L = j[lang]; const when = j.now ? `${L[2]} — ${t("xp.now")}` : L[2];
-    return `<div class="job ${j.now ? "now" : ""}"><span class="n">${pad(i + 1)}</span>
+    const L = j[lang]; const when = j.now ? `${L[2]} — ${t("xp.now")}` : L[2];   // freelance roles carry no dates: L[2] is just «Freelance»
+    return `<div class="job ${j.now || j.free ? "now" : ""}"><span class="n">${pad(i + 1)}</span>
       <div><h3>${esc(j.c)}</h3><p>${esc(L[0])} · ${esc(L[1])}</p>${L[3] ? `<p class="tagline">${esc(L[3])}</p>` : ""}<ul>${L[4].map(b => `<li>${esc(b)}</li>`).join("")}</ul></div><time>${esc(when)}</time></div>`;
   }).join("");
   if ($("#brandWall")) $("#brandWall").innerHTML = TEAMS.map(x => `<span class="team">${esc(x)}</span>`).join("") + BRANDS[lang].map(x => `<span>${esc(x)}</span>`).join("");

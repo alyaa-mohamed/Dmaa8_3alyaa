@@ -190,15 +190,15 @@ const MARKETS = {en:["Egypt","Saudi Arabia","UAE","Yemen","Jordan","Qatar"], ar:
 const MARQUEE = {en:["Brand identity","Creative campaigns","Art direction","Social media","Visual storytelling","Motion"],
                  ar:["الهوية البصرية","الحملات الإبداعية","الإدارة الفنية","السوشيال ميديا","السرد البصري","الموشن"]};
 const JOBS = [
- {c:"Aurora House", now:true,
-  en:["Freelance Graphic Designer","Jordan · Remote","May 2026","Marketing agency",["Social media content and campaign visuals for multiple client accounts.","Each piece adapted to the client's identity, on agency timelines."]],
-  ar:["مصممة جرافيك (فريلانس)","الأردن · عن بُعد","مايو 2026","وكالة تسويق",["محتوى سوشيال ميديا وتصاميم حملات لعدة عملاء.","كل تصميم مُكيّف مع هوية العميل وضمن مواعيد الوكالة."]]},
  {c:"ARIB", now:true,
   en:["Senior Graphic Designer","Saudi Arabia","Dec 2022","Fintech licensed by the Saudi Central Bank",["Own all design output — social media, short videos, print and brand assets.","Built ARIB's visual presence on social media from launch."]],
   ar:["مصممة جرافيك أولى","السعودية","ديسمبر 2022","تقنية مالية مرخّصة من البنك المركزي السعودي",["مسؤولة عن كل مخرجات التصميم — السوشيال ميديا والفيديوهات القصيرة والمطبوعات وأصول العلامة.","بنيت الحضور البصري لأريب على السوشيال ميديا منذ الإطلاق."]]},
  {c:"Syaaraat.com", now:true,
   en:["Senior Graphic Designer","Saudi Arabia","Dec 2022","Automotive financing · ARIB subsidiary",["All design for the platform — campaigns, animations, listings and offers."]],
   ar:["مصممة جرافيك أولى","السعودية","ديسمبر 2022","تمويل سيارات · تابعة لأريب",["كل تصاميم المنصة — الحملات والأنيميشن والإعلانات والعروض."]]},
+ {c:"Aurora House", free:true,
+  en:["Freelance Graphic Designer","Jordan · Remote","Freelance","Marketing agency",["Social media content and campaign visuals for multiple client accounts.","Each piece adapted to the client's identity, on agency timelines."]],
+  ar:["مصممة جرافيك (فريلانس)","الأردن · عن بُعد","فريلانس","وكالة تسويق",["محتوى سوشيال ميديا وتصاميم حملات لعدة عملاء.","كل تصميم مُكيّف مع هوية العميل وضمن مواعيد الوكالة."]]},
  {c:"Khebrat",
   en:["Senior Graphic Designer","Yemen / UAE","Aug 2021 — May 2023","",["Branding toolkits and visual identity systems for regional clients.","Campaign visuals, packaging and BTL materials."]],
   ar:["مصممة جرافيك أولى","اليمن / الإمارات","أغسطس 2021 — مايو 2023","",["أدوات هوية وأنظمة بصرية لعملاء في المنطقة.","تصاميم حملات وتغليف ومواد BTL."]]},
