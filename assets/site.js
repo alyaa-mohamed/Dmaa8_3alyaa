@@ -415,7 +415,7 @@ function fitNav() {
 
 /* ---------- render all ---------- */
 function renderAll() {
-  applyStatic(); renderMarquee(); renderHome(); renderClients(); renderMotion(); renderWork(); renderProject(); renderServices();
+  applyStatic(); renderMarquee(); renderHome(); renderClients(); renderKind(); renderMotion(); renderWork(); renderProject(); renderServices();
   renderBrain(); renderCV(); renderGame(); renderSudoku(); renderColor(); renderDesignNotes(); renderLists(); renderStickers(); renderAdStickers();
   if ($("#archName")) { $("#archName").textContent = t("hero.badge"); $("#archTop").textContent = t("hero.badgeTop"); }
 }
@@ -482,6 +482,25 @@ renderAll();
 requestAnimationFrame(() => setTimeout(() => document.body.classList.add("loaded"), 60));
 
 /* Clients belt: two rows sliding opposite ways; each row repeats once for a seamless loop */
+/* ---------- kind words (approved ones live in KIND, data.js) ---------- */
+function renderKind(){
+  const box = $("#kindWall"); if (!box) return;
+  const list = (typeof KIND !== "undefined" ? KIND : []).filter(k => k && k.text && k.show !== false);
+  const suits = ["♥","♦","♣","♠"];
+  box.innerHTML = list.length
+    ? list.map((k,i) => `<figure class="kw" style="--r:${[-2,1.5,-1,2][i%4]}deg"><span class="kw-s">${suits[i%4]}</span><blockquote dir="auto">${esc(k.text)}</blockquote><figcaption dir="auto"><b>${esc(k.name||"")}</b>${k.role?`<span>${esc(k.role)}</span>`:""}</figcaption></figure>`).join("")
+    : `<figure class="kw kw-empty"><span class="kw-s">♥</span><blockquote>${esc(t("kind.empty"))}</blockquote></figure>`;
+}
+document.addEventListener("submit", e => {
+  if (e.target.id !== "kindForm") return;
+  e.preventDefault();
+  const name = $("#kName").value.trim(), role = $("#kRole").value.trim(), txt = $("#kText").value.trim(), ok = $("#kOk").checked, err = $("#kErr");
+  if (name.length < 2) { err.textContent = t("kind.e1"); return; }
+  if (txt.length < 4) { err.textContent = t("kind.e2"); return; }
+  const msg = `كلمة لعليا من الموقع ✍️\nالاسم: ${name}${role ? "\nالشغل: " + role : ""}\nالكلام: «${txt}»\nموافق تنشريه باسمي: ${ok ? "أيوه" : "لأ"}`;
+  window.open("https://wa.me/201093592555?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  err.textContent = ""; $("#kindForm .kind-note").textContent = t("kind.sent");
+});
 function renderClients(){
   const box = $("#clients-rows"); if (!box || typeof CLIENTS === "undefined") return;
   const tilt = [-3,2,-1.5,3,-2,1.5];

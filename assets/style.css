@@ -1137,3 +1137,29 @@ main{position:relative}
 .name,html[dir="rtl"] .name,html[dir="ltr"] .name{font-family:"Marhey","Alexandria",sans-serif;font-weight:700;font-size:clamp(30px,3.3vw,48px);line-height:1.3;letter-spacing:0;font-variation-settings:normal;display:flex;flex-wrap:wrap;column-gap:.28em}
 .name .ln,html[dir="rtl"] .name .ln{padding-bottom:.12em}
 .foot-about{flex:1 1 100%;margin:0;font-size:13px;line-height:1.7;color:var(--muted);font-family:"Readex Pro",sans-serif}
+
+/* ===== كلام حلو: kind words from people I've worked with ===== */
+.kind .head{margin-bottom:clamp(24px,3.5vw,44px)}
+.kind-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.kind-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.kw{position:relative;margin:0;padding:26px 26px 22px;border-radius:22px;background:var(--paper);color:var(--ink);border:2px solid var(--pink);transform:rotate(var(--r,0deg));box-shadow:0 24px 50px -30px rgba(0,0,0,.8);transition:transform .3s}
+.kw:hover{transform:rotate(0) translateY(-4px)}
+.kw-s{position:absolute;top:12px;inset-inline-end:16px;color:var(--pink);font-size:20px}
+.kw blockquote{margin:0 0 14px;font-family:"Marhey","Alexandria",sans-serif;font-weight:500;font-size:clamp(17px,1.5vw,20px);line-height:1.6}
+.kw figcaption{display:grid;gap:2px;font-size:14px}
+.kw figcaption b{font-weight:600}
+.kw figcaption span{color:#6b6862}
+.kw-empty{border-style:dashed;background:transparent;color:var(--paper);border-color:rgba(254,107,199,.6);box-shadow:none}
+.kw-empty blockquote{color:var(--lilac)}
+.kind-form{display:grid;gap:12px;padding:clamp(20px,2.4vw,28px);border-radius:24px;background:rgba(251,249,246,.04);border:1px solid var(--line)}
+.kind-form h3{margin:0;font-family:"Marhey","Alexandria",sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,30px)}
+.kind-form label{display:grid;gap:6px;font-size:14px;color:var(--muted,#b2afa9)}
+.kind-form input:not([type=checkbox]),.kind-form textarea{width:100%;box-sizing:border-box;background:rgba(251,249,246,.06);border:1px solid var(--line);border-radius:14px;padding:11px 14px;color:var(--paper);font:inherit;font-size:16px}
+.kind-form textarea{resize:vertical;min-height:96px}
+.kind-form input:focus,.kind-form textarea:focus{outline:2px solid var(--pink);outline-offset:1px}
+.kind-form .kind-ok{display:flex;align-items:flex-start;gap:10px;color:var(--paper)}
+.kind-form .kind-ok input{accent-color:var(--pink);width:18px;height:18px;margin-top:2px}
+.kind-form .btn{justify-self:start}
+.kind-err{margin:0;min-height:1.2em;color:#ffb37f;font-size:14px}
+.kind-note{margin:0;font-size:13px;color:var(--muted,#b2afa9)}
+@media (max-width:860px){.kind-grid{grid-template-columns:1fr}}
