@@ -25,7 +25,7 @@ const bigCard = c => `<article class="big-card"><span class="corner">${suitOf(c)
 // ---------- state (memory only) ----------
 const S = { who: null, cur: null, ans: {}, filter: 0, sent: false };
 const answered = () => CARDS.filter(c => (S.ans[c.id] || "").trim());
-addEventListener("beforeunload", e => { if (answered().length && !S.sent) { e.preventDefault(); e.returnValue = ""; } });
+addEventListener("beforeunload", e => { if (S.who && answered().length && !S.sent) { e.preventDefault(); e.returnValue = ""; } });
 
 // ---------- 1. who ----------
 function start() {
@@ -39,9 +39,10 @@ function start() {
       <label>اسمك<input id="wName" autocomplete="name" maxlength="60"></label>
       <label>اسم البراند<input id="wBrand" autocomplete="organization" maxlength="80"></label>
       <label>رقمك (واتساب)<input id="wPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+20 10 0000 0000" maxlength="20"></label>
+      <label>كلمة حلوة لعليا <span class="opt">(لو حابب)</span><textarea id="wLove" rows="2" maxlength="300" placeholder="قولّها أي حاجة حلوة…"></textarea></label>
       <p class="err" id="wErr" role="alert"></p>
       <button class="btn hot">يلا نبدأ</button>
-      <p class="small">مفيش حاجة بتتحفظ على الموقع ولا على أي سيرفر. الكلام بيفضل في الصفحة دي لحد ما تبعته لعليا، وبعدها بيتمسح.</p>
+      <p class="small">مفيش حاجة بتتحفظ على الموقع ولا على أي سيرفر. كلامك بيفضل في الصفحة دي لحد ما تقفلها أو تعمل ريفريش.</p>
     </form></main>`;
   $("#who").onsubmit = e => {
     e.preventDefault();
@@ -52,7 +53,7 @@ function start() {
     if (!brand) return err("اكتب اسم البراند.");
     if (!/^(\+|00)?\d{8,15}$/.test(raw)) return err("اكتب رقم صحيح، ويفضّل بكود الدولة.");
     const phone = /^0\d/.test(raw) ? raw : "+" + raw.replace(/^\+|^00/, "");
-    S.who = { name, brand, phone };
+    S.who = { name, brand, phone, love: $("#wLove").value.trim() };
     play();
   };
 }
@@ -63,13 +64,13 @@ function play() {
     <header class="room-top"><a class="logo" href="playground.html">Alyaa<span>.</span></a>
       <h1>${esc(S.who.brand)}</h1><span class="count" id="cnt"></span>
       <button class="btn" id="screen" title="شباك فيه الكارت بس، تكبّره على شاشة تانية أو تشاركه في Zoom">شاشة الكروت</button>
-      <button class="btn hot" id="send" disabled>ابعت لعليا</button></header>
+</header>
     <div class="play-body">
       <aside class="deck" id="deck"></aside>
       <main class="now" id="now"></main>
     </div></div>`;
   $("#screen").onclick = openScreen;
-  $("#send").onclick = sendModal;
+  pdfFonts();
   drawDeck(); pick(CARDS[0].id);
 }
 function drawDeck() {
@@ -85,7 +86,6 @@ function drawDeck() {
 function count() {
   const n = answered().length;
   $("#cnt").textContent = n ? `جاوبت على ${arNum(n)} من ${arNum(CARDS.length)}` : "";
-  $("#send").disabled = !n;
 }
 function pick(id) {
   mic.stop();
@@ -101,9 +101,12 @@ function pick(id) {
       <button class="btn" id="prev" ${i === 0 ? "disabled" : ""}>→ اللي قبله</button>
       <button class="btn" id="next" ${i === CARDS.length - 1 ? "disabled" : ""}>اللي بعده ←</button>
     </div>
+    <button class="send-big" id="send">ابعت لعليا<small>بيتبعت كل اللي جاوبته لحد دلوقتي، في ملف PDF واحد</small></button>
+    <p class="sent-note" id="sentNote" role="status"></p>
     ${mic.ok ? `<p class="small">المايك بيحوّل كلامك لنص عن طريق خدمة الإملاء بتاعة المتصفح (Google في Chrome وApple في Safari). مفيش تسجيل صوت بيتحفظ.</p>` : ""}`;
   const ta = $("#ans");
-  ta.oninput = () => { S.ans[id] = ta.value; count(); markDone(); };
+  ta.oninput = () => { S.ans[id] = ta.value; S.sent = false; count(); markDone(); };
+  $("#send").onclick = sendPdf;
   $("#prev").onclick = () => pick(CARDS[i - 1].id);
   $("#next").onclick = () => pick(CARDS[i + 1].id);
   if ($("#mic")) $("#mic").onclick = () => mic.on ? mic.stop() : mic.start(ta);
@@ -152,59 +155,117 @@ function cardsScreen() {
   bus.onmessage = e => { const c = e.data && e.data.card; if (c && c.title) $("#stage").innerHTML = bigCard(c); };
 }
 
-// ---------- 3. send everything to WhatsApp, then wipe ----------
-function buildParts() {
-  const d = new Date().toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" });
-  const head = `أهلًا يا عليا، دي إجاباتي في «خد وهات».\nالاسم: ${S.who.name}\nالبراند: ${S.who.brand}\nالرقم: ${S.who.phone}\nالتاريخ: ${d}`;
-  const blocks = answered().map(c => `${suitOf(c)} ${c.title}\n${S.ans[c.id].trim()}`);
-  // keep each WhatsApp link around 7k encoded chars: long links fail to open on some phones
-  const LIM = 7000, len = t => encodeURIComponent(t).length, fits = (a, b) => len(a + "\n\n" + b) < LIM - 300;
-  const parts = []; let cur = head;
-  for (let b of blocks) {
-    while (len(b) > LIM - 600) {                        // one very long answer: cut it on a space
-      let lo = 50, hi = b.length;
-      while (lo < hi) { const mid = (lo + hi + 1) >> 1; len(b.slice(0, mid)) < LIM - 600 ? lo = mid : hi = mid - 1; }
-      let cut = b.lastIndexOf(" ", lo); if (cut < lo / 2) cut = lo;
-      const piece = b.slice(0, cut) + " …";
-      if (cur && !fits(cur, piece)) { parts.push(cur); cur = ""; }
-      cur += (cur ? "\n\n" : "") + piece; b = "… " + b.slice(cut).trim();
-    }
-    if (cur && !fits(cur, b)) { parts.push(cur); cur = ""; }
-    cur += (cur ? "\n\n" : "") + b;
-  }
-  if (cur) parts.push(cur);
-  if (parts.length > 1) parts.forEach((p, i) => parts[i] = `(${arNum(i + 1)}/${arNum(parts.length)}) ${S.who.name} · ${S.who.brand}\n` + p);
-  return parts;
-}
-function sendModal() {
-  mic.stop();
-  const parts = buildParts(), full = parts.join("\n\n");
-  const m = document.createElement("div"); m.className = "modal";
-  m.innerHTML = `<div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mt">
-    <h2 id="mt">ابعت لعليا<span>.</span></h2>
-    <p>${parts.length > 1 ? `الكلام طويل، فقسّمناه لـ${arNum(parts.length)} رسايل. ابعتهم بالترتيب: كل زرار بيفتح واتساب والرسالة جاهزة، وإنت تدوس إرسال.` : "الزرار بيفتح واتساب والرسالة جاهزة، وإنت تدوس إرسال."}</p>
-    <pre class="preview" tabindex="0">${esc(full)}</pre>
-    <div class="row">${parts.map((p, i) => `<button class="btn hot" data-part="${i}">${parts.length > 1 ? `ابعت رسالة ${arNum(i + 1)}` : "افتح واتساب"}</button>`).join("")}
-      <button class="btn" id="copy">انسخ الكلام كله</button></div>
-    <div class="row"><button class="btn" id="done" ${parts.length ? "" : "disabled"}>بعتّ، امسح كل حاجة</button><button class="link" id="back">رجوع للكروت</button></div></div>`;
-  document.body.appendChild(m);
-  const sent = new Set();
-  m.onclick = e => {
-    const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.part) {
-      const i = +b.dataset.part; window.open(`https://wa.me/${ALYAA_WA}?text=${encodeURIComponent(parts[i])}`, "_blank", "noopener");
-      sent.add(i); b.textContent = "✓ " + b.textContent.replace(/^✓ /, ""); b.classList.remove("hot");
-    } else if (b.id === "copy") { navigator.clipboard?.writeText(full).then(() => toast("اتنسخ."), () => toast("النسخ مش متاح. علّم على النص وانسخه.")); }
-    else if (b.id === "back") m.remove();
-    else if (b.id === "done") {
-      if (sent.size < parts.length && !confirm("لسه ما فتحتش كل الرسايل. أكيد عايز تمسح؟")) return;
-      S.sent = true; S.ans = {}; S.who = null; m.remove();
-      bus && bus.postMessage({ card: null });
-      app().innerHTML = `<div class="center"><h1>وصلت لعليا<span>.</span></h1><p class="lede">شكرًا إنك حكيت. عليا هتكلمك قريب.</p><p class="small">كل الكلام اتمسح من الصفحة.</p><div class="row" style="justify-content:center"><button class="btn" id="again">قعدة جديدة</button><a class="btn" href="index.html">الموقع</a></div></div>`;
-      $("#again").onclick = start;
-    }
+// ---------- 3. send: one PDF with everything, downloaded on the device and sent to Alyaa ----------
+const FONT_UI = '"Readex Pro","Alexandria",system-ui,sans-serif', FONT_HEAD = '"Marhey","Alexandria",system-ui,sans-serif';
+function pdfFonts() { try { ["400 30px", "600 30px"].forEach(w => document.fonts.load(`${w} "Readex Pro"`, "عليا")); document.fonts.load('700 40px "Marhey"', "عليا"); } catch {} }
+function pdfPages() {
+  const W = 1654, H = 2339, M = 130, X = W - M, MAXW = W - 2 * M;   // A4 at 200 dpi
+  const INK = "#1a1917", PINK = "#fe6bc7", PUR = "#7a5fd9", GREY = "#6b6862", PAPER = "#fbf9f6";
+  const pages = []; let cv, ctx, y;
+  const page = () => {
+    cv = document.createElement("canvas"); cv.width = W; cv.height = H; ctx = cv.getContext("2d");
+    ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H); ctx.fillStyle = PINK; ctx.fillRect(0, 0, W, 14);
+    ctx.direction = "rtl"; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic"; pages.push(cv); y = M + 20;
   };
-  addEventListener("keydown", function esc_(e) { if (e.key === "Escape") { m.remove(); removeEventListener("keydown", esc_); } });
+  const font = (px, w = 400, head = false) => { ctx.font = `${w} ${px}px ${head ? FONT_HEAD : FONT_UI}`; };
+  const lines = (txt, maxw) => {
+    const out = [];
+    String(txt).split(/\n/).forEach(par => {
+      const words = par.split(/\s+/).filter(Boolean); let cur = "";
+      if (!words.length) { out.push(""); return; }
+      for (const w of words) {
+        const t = cur ? cur + " " + w : w;
+        if (ctx.measureText(t).width <= maxw || !cur) cur = t; else { out.push(cur); cur = w; }
+        while (ctx.measureText(cur).width > maxw && cur.length > 1) {        // one very long word
+          let k = cur.length; while (k > 1 && ctx.measureText(cur.slice(0, k)).width > maxw) k--;
+          out.push(cur.slice(0, k)); cur = cur.slice(k);
+        }
+      }
+      out.push(cur);
+    });
+    return out;
+  };
+  const para = (txt, px, color, w = 400, head = false, lh = 1.6, maxw = MAXW, x = X) => {
+    font(px, w, head); ctx.fillStyle = color;
+    for (const l of lines(txt, maxw)) { if (y + px > H - M - 60) { page(); font(px, w, head); ctx.fillStyle = color; } y += px * lh; ctx.fillText(l, x, y); }
+  };
+  page();
+  // header
+  font(96, 700, true); ctx.fillStyle = INK; y += 96; ctx.fillText("خد وهات", X, y);
+  const tw = ctx.measureText("خد وهات").width; ctx.fillStyle = PINK; ctx.fillText(".", X - tw, y);
+  para("إجابات «خد وهات» · دماغ عليا", 34, PUR, 600); y += 30;
+  const d = new Date().toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" });
+  [["الاسم", S.who.name], ["البراند", S.who.brand], ["الرقم", S.who.phone], ["التاريخ", d], ["عدد الكروت", arNum(answered().length) + " من " + arNum(CARDS.length)]]
+    .forEach(([k, v]) => { font(34, 600); ctx.fillStyle = GREY; y += 56; ctx.fillText(k + ":", X, y); const kw = ctx.measureText(k + ": ").width; font(34, 400); ctx.fillStyle = INK; ctx.fillText(v, X - kw, y); });
+  if (S.who.love) {
+    y += 40; font(32, 400); const L = lines(S.who.love, MAXW - 80), h = 70 + L.length * 52 + 30;
+    ctx.fillStyle = "rgba(254,107,199,.12)"; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(M, y, MAXW, h, 28) : ctx.rect(M, y, MAXW, h); ctx.fill();
+    font(30, 600); ctx.fillStyle = PINK; ctx.fillText("♥ كلمة حلوة لعليا", X - 40, y + 56);
+    font(32, 400); ctx.fillStyle = INK; L.forEach((l, k) => ctx.fillText(l, X - 40, y + 56 + 52 * (k + 1)));
+    y += h;
+  }
+  y += 50; ctx.fillStyle = INK; ctx.fillRect(M, y, MAXW, 3); y += 20;
+  // answers
+  const done = answered();
+  if (!done.length) para("لسه مفيش إجابات على الكروت.", 34, GREY);
+  done.forEach(c => {
+    if (y > H - M - 340) page();
+    y += 50; para(`${suitOf(c)}  ${c.title}`, 50, INK, 700, true, 1.35);
+    para(c.opening, 28, GREY, 400, false, 1.55);
+    y += 10; para(S.ans[c.id].trim(), 34, INK, 400, false, 1.7);
+    y += 30; ctx.fillStyle = "rgba(26,25,23,.12)"; ctx.fillRect(M, y, MAXW, 2);
+  });
+  // footers
+  pages.forEach((p, k) => {
+    const c = p.getContext("2d"); c.direction = "rtl"; c.textAlign = "right"; c.font = `400 26px ${FONT_UI}`; c.fillStyle = GREY;
+    c.fillText("دماغ عليا · alyaa-mohamed.github.io/Dmaa8_3alyaa", X, H - 70);
+    c.direction = "ltr"; c.textAlign = "left"; c.fillText(`${k + 1} / ${pages.length}`, M, H - 70);
+  });
+  return pages;
+}
+function pdfBytes(pages) {           // tiny PDF writer: one JPEG per A4 page
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const put = x => { const b = typeof x === "string" ? enc.encode(x) : x; parts.push(b); len += b.length; };
+  const obj = (n, body) => { offs[n] = len; put(`${n} 0 obj\n`); body(); put("\nendobj\n"); };
+  const n = pages.length, PW = 595.28, PH = 841.89;
+  put("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  obj(1, () => put("<< /Type /Catalog /Pages 2 0 R >>"));
+  obj(2, () => put(`<< /Type /Pages /Count ${n} /Kids [${pages.map((_, i) => `${3 + i * 3} 0 R`).join(" ")}] >>`));
+  pages.forEach((cv, i) => {
+    const pg = 3 + i * 3, ct = pg + 1, im = pg + 2;
+    const jpg = Uint8Array.from(atob(cv.toDataURL("image/jpeg", 0.9).split(",")[1]), ch => ch.charCodeAt(0));
+    const cs = `q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`;
+    obj(pg, () => put(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 ${im} 0 R >> >> /Contents ${ct} 0 R >>`));
+    obj(ct, () => { put(`<< /Length ${cs.length} >>\nstream\n`); put(cs); put("\nendstream"); });
+    obj(im, () => { put(`<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`); put(jpg); put("\nendstream"); });
+  });
+  const total = 3 + n * 3, xref = len;
+  put(`xref\n0 ${total}\n0000000000 65535 f \n` + offs.slice(1).map(o => String(o).padStart(10, "0") + " 00000 n \n").join(""));
+  put(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts, { type: "application/pdf" });
+}
+function sendPdf() {
+  mic.stop();
+  const blob = pdfBytes(pdfPages());
+  const safe = S.who.brand.replace(/[\\/:*?"<>|]+/g, "").trim() || "brand";
+  const fname = `خد-وهات-${safe}.pdf`, file = new File([blob], fname, { type: "application/pdf" });
+  // 1) a copy for the person, in their downloads
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  const n = answered().length, note = $("#sentNote");
+  const msg = `أهلًا يا عليا، دي إجاباتي في «خد وهات».\nالاسم: ${S.who.name}\nالبراند: ${S.who.brand}\nالرقم: ${S.who.phone}${S.who.love ? "\n♥ " + S.who.love : ""}\nجاوبت على ${arNum(n)} كارت، والإجابات كلها في ملف PDF.`;
+  const wa = () => window.open(`https://wa.me/${ALYAA_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  const phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  S.sent = true;
+  // 2) to Alyaa: on phones the file itself goes through the share sheet; elsewhere WhatsApp opens with the message and the file is attached from downloads
+  if (phone && navigator.canShare && navigator.canShare({ files: [file] })) {
+    navigator.share({ files: [file], title: "خد وهات", text: msg + `\n\nلعلياء محمد على واتساب: +${ALYAA_WA}` })
+      .then(() => { if (note) note.textContent = "اتبعت. ونسخة من الملف نزلت عندك."; })
+      .catch(() => { wa(); if (note) note.textContent = "الملف نزل عندك. ارفقه في شات واتساب اللي اتفتح."; });
+    if (note) note.textContent = "اختار واتساب، وبعدين علياء محمد.";
+  } else {
+    wa();
+    if (note) note.textContent = "الملف نزل عندك في التنزيلات. ارفقه في شات واتساب اللي اتفتح مع عليا.";
+  }
 }
 
 // ---------- boot ----------

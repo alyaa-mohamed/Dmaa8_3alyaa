@@ -121,3 +121,12 @@ summary{cursor:pointer;color:var(--lilac);font-weight:500}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:900px){#screen{display:none}}
+/* the send button: big, at the bottom, always lit */
+.send-big{display:grid;gap:4px;justify-items:center;width:100%;margin-top:8px;padding:18px 22px;border:0;border-radius:22px;background:var(--pink);color:var(--ink);font-family:var(--display);font-size:clamp(1.4rem,3vw,1.8rem);font-weight:700;cursor:pointer;box-shadow:0 0 0 0 rgba(254,107,199,.55),0 18px 40px -16px rgba(254,107,199,.7);animation:glow 2.4s ease-in-out infinite}
+.send-big small{font-family:var(--body);font-size:.85rem;font-weight:400;opacity:.8}
+.send-big:hover{filter:brightness(1.05)}
+.send-big:active{transform:scale(.98)}
+@keyframes glow{50%{box-shadow:0 0 0 10px rgba(254,107,199,0),0 18px 48px -10px rgba(254,107,199,.9)}}
+.sent-note{min-height:1.4em;margin:0;text-align:center;color:var(--lilac)}
+.opt{color:var(--muted);font-size:.8rem}
+.who textarea{min-height:64px}
