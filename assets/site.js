@@ -423,17 +423,18 @@ function drawSticker(st) {
   if (st.icon) {
     const wide = st.shape === "pill" || st.shape === "ticket";
     if (wide) { drawIcon(x, st.icon, 120, 300, 110, st.fg, ac); box = [box[0] - 150, box[1]]; }
-    else { const big = /^(crown|chat|mic|trophy|nib|palette|brain|cup|clock|glasses|hat|spade|smiley)$/.test(st.icon); const is = (st.shape === "arch" ? 78 : 82) * (big ? 1.25 : 1); const iy = st.shape === "arch" ? 212 : st.shape === "bubble" ? 132 : cy - (big ? 128 : 122); drawIcon(x, st.icon, 300, iy, is, st.fg, ac); cy = st.shape === "arch" ? 405 : st.shape === "bubble" ? 282 : cy + 44; box = [box[0], box[1] * .74]; }
+    else { const big = /^(crown|chat|mic|trophy|nib|palette|brain|cup|clock|glasses|hat|spade|smiley)$/.test(st.icon); const is = (st.shape === "arch" ? 78 : 82) * (big ? 1.25 : 1); const iy = st.shape === "arch" ? 212 : st.shape === "bubble" ? 132 : cy - (big ? 128 : 122); drawIcon(x, st.icon, 300, iy, is, st.fg, ac); cy = st.shape === "arch" ? 405 : st.shape === "bubble" ? 282 : cy + 44; box = [box[0], box[1] * (big ? .92 : .8)]; }
   }
   const isAr = l => /[؀-ۿ]/.test(l);
   const fontFor = (l, px) => isAr(l) ? `700 ${px}px Marhey, sans-serif` : `800 ${px}px "Bricolage Grotesque", sans-serif`;
-  const cap = Math.min(190, box[1] / lines.length / 1.08);
+  const LH = l => (isAr(l) ? 1.32 : 1.1);   // Arabic lines need air: dots and tall letters must never touch the next line
+  const cap = Math.min(190, box[1] / lines.reduce((a, l) => a + LH(l), 0));
   const sizes = lines.map(l => { let px = cap; for (; px > 18; px -= 2) { x.font = fontFor(l, px); if (x.measureText(l).width <= box[0]) break; } return px; });
-  const total = sizes.reduce((a, b) => a + b * 1.08, 0);
+  const total = sizes.reduce((a, b, i) => a + b * LH(lines[i]), 0);
   const cx = st.icon && (st.shape === "pill" || st.shape === "ticket") ? 360 : 300;
   let y = cy - total / 2;
   x.fillStyle = st.fg; x.textAlign = "center"; x.textBaseline = "middle";
-  lines.forEach((l, i) => { const h = sizes[i] * 1.08; x.font = fontFor(l, sizes[i]); x.fillStyle = st.hl && i === lines.length - 1 && lines.length > 1 ? st.hl : st.fg; x.direction = isAr(l) ? "rtl" : "ltr"; x.fillText(l, cx, y + h / 2 + (isAr(l) ? sizes[i] * .06 : 0)); y += h; });
+  lines.forEach((l, i) => { const h = sizes[i] * LH(l); x.font = fontFor(l, sizes[i]); x.fillStyle = st.hl && i === lines.length - 1 && lines.length > 1 ? st.hl : st.fg; x.direction = isAr(l) ? "rtl" : "ltr"; x.fillText(l, cx, y + h / 2 + (isAr(l) ? sizes[i] * .06 : 0)); y += h; });
   // little sparkles for joy
   if (!st.icon && !st.ring) { spark(x, 470, 150, 22, ac); spark(x, 135, 455, 15, ac); }
   return cv;
