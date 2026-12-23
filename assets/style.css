@@ -1247,3 +1247,10 @@ html{scroll-padding-top:110px}
 @media (max-width:620px){.dl-one{width:36px;height:36px;font-size:16px}}
 .stk-box .offer-x{color:var(--paper);background:rgba(251,249,246,.1)}
 .stk-more-row{gap:12px;flex-wrap:wrap}
+
+/* card back: question, QR between the suits, answer upside down — same as the printed deck */
+.kb .kb-q{top:30cqw;height:56cqw}
+.kb-qrrow{position:absolute;top:92cqw;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:3.4cqw;font-size:5cqw;line-height:1}
+.kb-qrrow i{font-style:normal}.kb-qrrow .s1{color:#fe6bc7}.kb-qrrow .s2{color:#fe7919;margin-inline-start:6cqw}.kb-qrrow .s3{color:#c6b5fe;margin-inline-end:6cqw}.kb-qrrow .s4{color:#fbf9f6}
+.kb-qr{width:21cqw;height:21cqw;border-radius:2.4cqw;box-shadow:0 0 0 1.6cqw #fff}
+.kb .kb-ans{bottom:8.5cqw;font-size:4.6cqw}
