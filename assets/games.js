@@ -47,8 +47,10 @@ function xoBotMove() {
 }
 function xoRender(line) {
   const g = $("#xoGrid"); if (!g) return;
-  g.innerHTML = xo.map((v, i) => `<button class="xo-c ${v ? "on " + v.toLowerCase() : ""} ${line && line.includes(i) ? "win" : ""}" data-xo="${i}" aria-label="${i + 1}" ${v || xoOver ? "disabled" : ""}>${v}</button>`).join("");
+  const lock = window.Live && Live.host && !Live.xoMyTurn();
+  g.innerHTML = xo.map((v, i) => `<button class="xo-c ${v ? "on " + v.toLowerCase() : ""} ${line && line.includes(i) ? "win" : ""}" data-xo="${i}" aria-label="${i + 1}" ${v || xoOver || lock ? "disabled" : ""}>${v}</button>`).join("");
   $("#xoScore").innerHTML = `<span><b>${xoScore.you}</b> ${G("you")}</span><span><b>${xoScore.me}</b> ${G("me")}</span><span><b>${xoScore.draw}</b> ${G("draw")}</span>`;
+  if (window.Live) Live.sync();
 }
 function xoSay(k) { xoMsgKey = k; $("#xoMsg").textContent = pick(G(k)); }
 function xoEnd(w) {
@@ -58,10 +60,17 @@ function xoEnd(w) {
 }
 async function xoPlay(i) {
   if (xoOver || xoBusy || xo[i]) return;
+  if (window.Live) Live.started("xo");
   xo[i] = "X"; let w = xoWinner(xo); xoRender(); if (w) return xoEnd(w);
+  if (window.Live && Live.on) { xoBusy = true; $("#xoMsg").textContent = Live.say("xoWait"); xoRender(); return; }   // Alyaa plays O herself
   xoBusy = true; xoSay("xoThink"); await wait(550);
   xo[xoBotMove()] = "O"; xoBusy = false; w = xoWinner(xo); xoRender(); if (w) return xoEnd(w);
   xoSay("xoStart");
+}
+/* Alyaa's O, sent from her screen */
+function xoRemote(i) {
+  if (xoOver || xo[i] || !xoBusy) return;
+  xo[i] = "O"; xoBusy = false; const w = xoWinner(xo); xoRender(); if (w) return xoEnd(w); xoSay("xoStart");
 }
 function xoReset() { xo = Array(9).fill(""); xoOver = false; xoBusy = false; xoRender(); xoSay("xoStart"); }
 
@@ -76,7 +85,8 @@ const LD_SIDES = {
   br: { start: 26, home: [[7,13],[7,12],[7,11],[7,10],[7,9]], base: [9,9], col: "#3fbf9b" },
   bl: { start: 39, home: [[13,7],[12,7],[11,7],[10,7],[9,7]], base: [9,0], col: "#fe6bc7" }
 };
-const LD_P = { you: "bl", me: "tr" }, LD_END = 56; // rel 0..50 track, 51..55 home column, 56 finished
+const LD_P = { you: "bl", me: "tr" }, LD_END = 56;
+const MINE = () => (window.Live && Live.host ? "me" : "you"); // rel 0..50 track, 51..55 home column, 56 finished
 let ld;
 const ldCell = (who, rel) => { const s = LD_SIDES[LD_P[who]]; return rel <= 50 ? LD_TRACK[(s.start + rel) % 52] : rel < LD_END ? s.home[rel - 51] : [7, 7]; };
 const ldAbs = (who, rel) => rel >= 0 && rel <= 50 ? (LD_SIDES[LD_P[who]].start + rel) % 52 : -1;
@@ -98,7 +108,7 @@ function ldBoardHTML() {
   }
   for (const [key, s] of Object.entries(LD_SIDES)) {
     const who = Object.keys(LD_P).find(w => LD_P[w] === key);
-    const slots = [0, 1, 2, 3].map(i => `<span class="slot">${who && ld[who][i] < 0 ? `<button class="lt ${who}" data-lt="${i}" style="--c:${s.col}" aria-label="${G(who)} ${i + 1}" ${who !== "you" ? "disabled" : ""}></button>` : ""}</span>`).join("");
+    const slots = [0, 1, 2, 3].map(i => `<span class="slot">${who && ld[who][i] < 0 ? `<button class="lt ${who}" data-lt="${i}" style="--c:${s.col}" aria-label="${G(who)} ${i + 1}" ${who !== MINE() ? "disabled" : ""}></button>` : ""}</span>`).join("");
     h += `<span class="lbase" style="grid-row:${s.base[0] + 1}/span 6;grid-column:${s.base[1] + 1}/span 6;--c:${s.col}"><span class="lyard">${slots}</span>${who ? `<small>${G(who)}</small>` : ""}</span>`;
   }
   h += `<span class="lmid" style="grid-row:7/span 3;grid-column:7/span 3"></span>`;
@@ -108,17 +118,18 @@ function ldBoardHTML() {
     if (p < 0) return;
     const [r, c] = ldCell(who, p), k = r + "," + c, n = stack[k] = (stack[k] || 0) + 1;
     const off = [[0, 0], [22, -22], [-22, 22], [22, 22], [-22, -22], [0, 26], [0, -26], [26, 0]][n - 1] || [0, 0];
-    h += `<button class="lt ${who}${p === LD_END ? " done" : ""}" data-lt="${i}" style="grid-row:${r + 1};grid-column:${c + 1};--c:${LD_SIDES[LD_P[who]].col};transform:translate(${off[0]}%,${off[1]}%)" aria-label="${G(who)} ${i + 1}" ${who !== "you" ? "disabled" : ""}></button>`;
+    h += `<button class="lt ${who}${p === LD_END ? " done" : ""}" data-lt="${i}" style="grid-row:${r + 1};grid-column:${c + 1};--c:${LD_SIDES[LD_P[who]].col};transform:translate(${off[0]}%,${off[1]}%)" aria-label="${G(who)} ${i + 1}" ${who !== MINE() ? "disabled" : ""}></button>`;
   });
   return h;
 }
 function ldRender() {
   const b = $("#ldBoard"); if (!b) return;
   b.innerHTML = ldBoardHTML();
-  if (ld.pick) ld.pick.forEach(i => $$g(`#ldBoard .lt.you[data-lt="${i}"]`).forEach(t => t.classList.add("can")));
+  if (ld.pick) ld.pick.forEach(i => $$g(`#ldBoard .lt.${MINE()}[data-lt="${i}"]`).forEach(t => t.classList.add("can")));
   $("#ldHome").innerHTML = `<span class="hm"><i class="tok you"></i><b>${ld.you.filter(p => p === LD_END).length}/4</b></span><span class="hm"><i class="tok me"></i><b>${ld.me.filter(p => p === LD_END).length}/4</b></span>`;
   $("#ldDie").dataset.n = ld.dice;
-  $("#ldRoll").disabled = ld.busy || ld.over || ld.turn !== "you" || !!ld.pick;
+  $("#ldRoll").disabled = window.Live && Live.host ? !Live.canRoll() : ld.busy || ld.over || ld.turn !== "you" || !!ld.pick;
+  if (window.Live) Live.sync();
 }
 /* The player's die is kind: a 6 comes more often while all your pieces are still home,
    and never more than two rolls in a row without one. */
@@ -167,11 +178,16 @@ async function ldNext(who, n, msg) {
   ld.turn = "you"; ld.busy = false; $("#ldMsg").textContent = msg + " " + G("ldYourTurn"); ldRender();
 }
 async function ldTurn(who) {
+  if (who === "you" && window.Live) Live.started("ludo");
+  if (who === "me" && window.Live && Live.on) await Live.waitRoll();   // wait for Alyaa to press roll
   ld.busy = true; ldRender();
   const n = await ldRollDie(who), opts = ldLegal(who, n);
   let msg = (who === "you" ? G("ldYouRoll") : G("ldMeRoll"))(n);
   if (!opts.length) { ldRender(); return ldNext(who, n === 6 ? 0 : n, msg + " " + G("ldNoMove")); }
-  if (who === "me") { await wait(450); return ldFinishMove("me", ldBotPick(opts, n), n, msg); }
+  if (who === "me") {
+    const same = new Set(opts.map(i => ld.me[i]));
+    if (window.Live && Live.on && opts.length > 1 && same.size > 1) { const i = await Live.askPick(opts); return ldFinishMove("me", i ?? ldBotPick(opts, n), n, msg); }
+    await wait(450); return ldFinishMove("me", ldBotPick(opts, n), n, msg); }
   const same = new Set(opts.map(i => ld.you[i]));
   if (opts.length === 1 || same.size === 1) { await wait(250); return ldFinishMove("you", opts[0], n, msg); }
   ld.pick = opts; ld.busy = false; ld.pickMsg = msg; $("#ldMsg").textContent = msg + " " + G("ldPick"); ldRender();
