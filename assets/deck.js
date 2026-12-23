@@ -753,9 +753,6 @@ const DECK = [
 }
 ];
 
-/* عروستي — 120 كلمة: 4 فئات × (15 سهل + 15 صعب). كل كلمة [عربي, English] */
-const CHARADES = [{"c": "أماكن", "easy": [["مدرسة", "School"], ["مستشفى", "Hospital"], ["سوق", "Market"], ["حديقة", "Park"], ["مطعم", "Restaurant"], ["بيت", "House"], ["شارع", "Street"], ["مسجد", "Mosque"], ["كنيسة", "Church"], ["محل", "Shop"], ["بنك", "Bank"], ["نادي", "Club"], ["بحر", "Beach"], ["جبل", "Mountain"], ["مزرعة", "Farm"]], "hard": [["مكتبة", "Library"], ["مطار", "Airport"], ["متحف", "Museum"], ["صيدلية", "Pharmacy"], ["محطة قطار", "Train station"], ["سينما", "Cinema"], ["مسرح", "Theater"], ["جامعة", "University"], ["مكتب بريد", "Post office"], ["فندق", "Hotel"], ["ميناء", "Port"], ["جزيرة", "Island"], ["صحراء", "Desert"], ["مخبز", "Bakery"], ["صالة ألعاب رياضية", "Gym"]]}, {"c": "حيوانات", "easy": [["قطة", "Cat"], ["كلب", "Dog"], ["حصان", "Horse"], ["بطة", "Duck"], ["سمكة", "Fish"], ["عصفور", "Bird"], ["بقرة", "Cow"], ["خروف", "Sheep"], ["أرنب", "Rabbit"], ["أسد", "Lion"], ["فيل", "Elephant"], ["قرد", "Monkey"], ["دجاجة", "Chicken"], ["معزة", "Goat"], ["فراشة", "Butterfly"]], "hard": [["زرافة", "Giraffe"], ["بطريق", "Penguin"], ["أخطبوط", "Octopus"], ["كنغر", "Kangaroo"], ["بومة", "Owl"], ["تمساح", "Crocodile"], ["وحيد القرن", "Rhino"], ["فرس النهر", "Hippo"], ["نعامة", "Ostrich"], ["سلحفاة", "Turtle"], ["عنكبوت", "Spider"], ["نحلة", "Bee"], ["ذئب", "Wolf"], ["ثعلب", "Fox"], ["دب", "Bear"]]}, {"c": "حاجات في البيت", "easy": [["كرسي", "Chair"], ["باب", "Door"], ["سرير", "Bed"], ["مراية", "Mirror"], ["مفتاح", "Key"], ["شباك", "Window"], ["ترابيزة", "Table"], ["كنبة", "Sofa"], ["كوباية", "Cup"], ["معلقة", "Spoon"], ["شوكة", "Fork"], ["طبق", "Plate"], ["مخدة", "Pillow"], ["بطانية", "Blanket"], ["فرشة سنان", "Toothbrush"]], "hard": [["مكنسة كهربائية", "Vacuum cleaner"], ["غسالة", "Washing machine"], ["ستارة", "Curtain"], ["سجادة", "Carpet"], ["مصباح", "Lamp"], ["تلاجة", "Fridge"], ["بوتاجاز", "Stove"], ["مكواة", "Iron"], ["دش", "Shower"], ["حنفية", "Faucet"], ["دولاب", "Wardrobe"], ["درج", "Drawer"], ["ريموت", "Remote"], ["شمعة", "Candle"], ["سلم", "Ladder"]]}, {"c": "حاجات ليها علاقة بالشغل", "easy": [["قلم", "Pen"], ["ورقة", "Paper"], ["كمبيوتر", "Computer"], ["موبايل", "Phone"], ["شنطة", "Bag"], ["مكتب", "Desk"], ["كرسي مكتب", "Office chair"], ["نوتة", "Notebook"], ["مقص", "Scissors"], ["مسطرة", "Ruler"], ["ساعة", "Watch"], ["نظارة", "Glasses"], ["كتاب", "Book"], ["تليفون أرضي", "Telephone"], ["طابعة", "Printer"]], "hard": [["اجتماع", "Meeting"], ["عرض تقديمي", "Presentation"], ["موعد نهائي", "Deadline"], ["بريد إلكتروني", "Email"], ["كلمة سر", "Password"], ["شاحن", "Charger"], ["سماعات", "Headphones"], ["كاميرا", "Camera"], ["لوحة مفاتيح", "Keyboard"], ["ماوس", "Mouse"], ["ملف", "File"], ["تقويم", "Calendar"], ["خريطة ذهنية", "Mind map"], ["لوحة ألوان", "Color palette"], ["قلم تابلت", "Stylus"]]}];
-
 /* دليل اللعب — نفس كروت الدليل في نسخة الطباعة */
 const K_GUIDE = [["إزاي تلعب؟", [
  "اتقسموا فريقين. كل دور واحد يسحب كارت. أول فريق يوصل ٢٠٠ نقطة يكسب.",
@@ -798,28 +795,6 @@ function kRender() {
   if (nx) nx.setAttribute("aria-label", t("deck.next"));
   if (nm) nm.textContent = c ? (kPos + 1) + " / " + kOrder.length : "";
 }
-/* ---------- عروستي ---------- */
-let chCat = -1, chLvl = "all", chPool = [], chPos = -1;
-function chBuild() {
-  chPool = [];
-  CHARADES.forEach((c, ci) => { if (chCat >= 0 && ci !== chCat) return; ["easy", "hard"].forEach(l => { if (chLvl !== "all" && l !== chLvl) return; c[l].forEach(w => chPool.push({ ci, l, w })); }); });
-  for (let i = chPool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [chPool[i], chPool[j]] = [chPool[j], chPool[i]]; }
-  chPos = -1;
-}
-function chRender() {
-  const box = $("#chCard"); if (!box) return;
-  $("#chCats").innerHTML = [["-1", "كل الفئات"], ...CHARADES.map((c, i) => [String(i), c.c])].map(([v, l]) => `<button class="chip" type="button" data-chcat="${v}" aria-pressed="${+v === chCat}">${esc(l)}</button>`).join("") +
-    `<span class="ch-sep" aria-hidden="true"></span>` + [["all", "سهل وصعب"], ["easy", "سهل بس"], ["hard", "صعب بس"]].map(([v, l]) => `<button class="chip" type="button" data-chlvl="${v}" aria-pressed="${v === chLvl}">${l}</button>`).join("");
-  const x = chPos >= 0 ? chPool[chPos] : null;
-  box.className = "ch-card" + (x ? " on " + x.l : "");
-  box.innerHTML = x
-    ? `<span class="ch-top"><span class="ch-cat">${esc(CHARADES[x.ci].c)}</span><span class="ch-lvl">${x.l === "easy" ? "سهل" : "صعب"}</span></span><b class="ch-ar">${esc(x.w[0])}</b><span class="ch-en" dir="ltr" lang="en">${esc(x.w[1])}</span><span class="ch-mark">دماغ عليا</span>`
-    : `<span class="ch-top"><span class="ch-cat">عروستي</span></span><b class="ch-ar">؟</b><span class="ch-en">مثّل الكلمة من غير ولا كلمة</span><span class="ch-mark">دماغ عليا</span>`;
-  $("#chCount").textContent = x ? `فاضل ${arNum(chPool.length - chPos - 1)} كلمة` : `${arNum(chPool.length)} كلمة مستنياك`;
-}
-function chDraw() { if (chPos >= chPool.length - 1) chBuild(); chPos++; chRender(); }
-
-
 /* toss: the old card flies off like a thrown sheet, the next one settles in */
 let kBusy = false;
 function kToss(step) {
@@ -867,12 +842,7 @@ document.addEventListener("click", e => {
   if (e.target.closest("#kNext")) { kToss(1); return; }
   if (e.target.closest("#kPrev")) { kToss(-1); return; }
   if (e.target.closest("#kFlip") || e.target.closest("#kCard")) { if (kPos < 0) { kDraw(); return; } kFlipped = !kFlipped; kRender(); return; }
-  const cc = e.target.closest("[data-chcat]"); if (cc) { chCat = +cc.dataset.chcat; chBuild(); chRender(); return; }
-  const cl = e.target.closest("[data-chlvl]"); if (cl) { chLvl = cl.dataset.chlvl; chBuild(); chRender(); return; }
-  if (e.target.closest("#chDraw") || e.target.closest("#chCard")) { chDraw(); return; }
 });
 if ($("#lang")) $("#lang").addEventListener("click", () => setTimeout(kRender, 0));
 if ($("#kGuide")) $("#kGuide").innerHTML = K_GUIDE.map(([h, ls]) => `<details><summary>${esc(h)}</summary><ul>${ls.map(l => `<li>${esc(l)}</li>`).join("")}</ul></details>`).join("");
 if ($("#kCard")) { kShuffle(); kRender(); }
-if ($("#chCard")) { chBuild(); chRender(); }
-if ($("#lang")) $("#lang").addEventListener("click", () => setTimeout(chRender, 0));
