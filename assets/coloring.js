@@ -138,24 +138,23 @@ function cDraw(page) {
 }
 
 let mPage = 1;
-try { mPage = Math.min(COLOR_PAGES, Math.max(1, +localStorage.getItem("alyaa-color-page") || 1)); } catch (e) {}
-const mKey = () => "alyaa-colorv2-p" + mPage;
+/* every visit starts with clean pages: colours live in memory only */
+const mMem = {};
+const mKey = () => "p" + mPage;
 function renderMandala() {
   const svg = $("#colorArt"); if (!svg) return;
   svg.setAttribute("viewBox", "-196 -196 392 392");
   svg.setAttribute("stroke-width", "1.6");
   svg.innerHTML = cDraw(mPage) + `<rect x="-195" y="-195" width="390" height="390" rx="18" fill="none" stroke-width="2.4"/>`;
-  let saved = {}; try { saved = JSON.parse(localStorage.getItem(mKey()) || "{}"); } catch (e) {}
+  const saved = mMem[mKey()] || {};
   svg.querySelectorAll("[data-s]").forEach(el => el.setAttribute("fill", saved[el.dataset.s] || "#fbf9f6"));
   const lbl = $("#mPageLbl"); if (lbl) lbl.textContent = (lang === "ar" ? `صفحة ${mPage} من ${COLOR_PAGES}` : `Page ${mPage} of ${COLOR_PAGES}`);
-  try { localStorage.setItem("alyaa-color-page", mPage); } catch (e) {}
 }
 function mandalaPaint(el, color) {
   el.setAttribute("fill", color);
-  let s = {}; try { s = JSON.parse(localStorage.getItem(mKey()) || "{}"); } catch (e) {}
-  s[el.dataset.s] = color; try { localStorage.setItem(mKey(), JSON.stringify(s)); } catch (e) {}
+  (mMem[mKey()] = mMem[mKey()] || {})[el.dataset.s] = color;
 }
-function mandalaReset() { try { localStorage.removeItem(mKey()); } catch (e) {} renderMandala(); }
+function mandalaReset() { delete mMem[mKey()]; renderMandala(); }
 document.addEventListener("click", e => {
   if (e.target.closest("#mPrev")) { mPage = mPage <= 1 ? COLOR_PAGES : mPage - 1; renderMandala(); return; }
   if (e.target.closest("#mNext")) { mPage = mPage >= COLOR_PAGES ? 1 : mPage + 1; renderMandala(); return; }

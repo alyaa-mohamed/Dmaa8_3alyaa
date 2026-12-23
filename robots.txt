@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alyaa-mohamed.github.io/Dmaa8_3alyaa/sitemap.xml

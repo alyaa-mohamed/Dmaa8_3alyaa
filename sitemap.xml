@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://alyaa-mohamed.github.io/Dmaa8_3alyaa/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://alyaa-mohamed.github.io/Dmaa8_3alyaa/work.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://alyaa-mohamed.github.io/Dmaa8_3alyaa/services.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://alyaa-mohamed.github.io/Dmaa8_3alyaa/brain.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://alyaa-mohamed.github.io/Dmaa8_3alyaa/cv.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://alyaa-mohamed.github.io/Dmaa8_3alyaa/contact.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://alyaa-mohamed.github.io/Dmaa8_3alyaa/playground.html</loc><lastmod>2026-12-13</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://alyaa-mohamed.github.io/Dmaa8_3alyaa/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alyaa-mohamed.github.io/Dmaa8_3alyaa/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://alyaa-mohamed.github.io/Dmaa8_3alyaa/ar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alyaa-mohamed.github.io/Dmaa8_3alyaa/"/>
+  </url>
+  <url><loc>https://alyaa-mohamed.github.io/Dmaa8_3alyaa/ar.html</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alyaa-mohamed.github.io/Dmaa8_3alyaa/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://alyaa-mohamed.github.io/Dmaa8_3alyaa/ar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alyaa-mohamed.github.io/Dmaa8_3alyaa/"/>
+  </url>
+  <url><loc>https://alyaa-mohamed.github.io/Dmaa8_3alyaa/work.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alyaa-mohamed.github.io/Dmaa8_3alyaa/services.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alyaa-mohamed.github.io/Dmaa8_3alyaa/brain.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alyaa-mohamed.github.io/Dmaa8_3alyaa/cv.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alyaa-mohamed.github.io/Dmaa8_3alyaa/contact.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alyaa-mohamed.github.io/Dmaa8_3alyaa/playground.html</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>

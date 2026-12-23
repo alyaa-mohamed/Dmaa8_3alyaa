@@ -1,9 +1,13 @@
 /* دماغ عليا — site script (shared by every page) */
 let lang = "en";
-try { lang = localStorage.getItem("alyaa-lang") || "en"; } catch (e) {}
+try { lang = localStorage.getItem("alyaa-lang") || window.DEFAULT_LANG || "en"; } catch (e) { lang = window.DEFAULT_LANG || "en"; }
+if (window.FORCE_LANG) lang = window.FORCE_LANG;   // ar.html is always Arabic
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const t = k => (T[lang] && T[lang][k]) || T.en[k] || k;
+/* numbers come from STATS (data.js) only: {years} {projects} {markets} in any text */
+const statVal = k => { const v = String((typeof STATS !== "undefined" && STATS[k]) || ""); return lang === "ar" ? v.replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]).replace(/^(.+)\+$/, "+$1") : v.replace(/^\+(.+)$/, "$1+"); };
+const fillStats = s => String(s).replace(/\{(years|projects|markets)\}/g, (_, k) => statVal(k));
+const t = k => fillStats((T[lang] && T[lang][k]) || T.en[k] || k);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const PAGE = document.body.dataset.page;
 const pad = n => String(n).padStart(2, "0");
@@ -11,6 +15,8 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 };
+/* games start empty: clear anything older versions saved in this browser */
+try { Object.keys(localStorage).forEach(k => { if (/^alyaa-(xo|rec-|color)/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
 const coverSrc = p => "assets/img/covers/" + p.id + ".webp";
 const imgFallback = `onerror="imgFail(this)"`;
 function imgFail(img) {
@@ -28,8 +34,10 @@ function applyStatic() {
   if ($("#n1")) { $("#n1").textContent = lang === "ar" ? "علياء" : "Alyaa"; $("#n2").innerHTML = (lang === "ar" ? "محمد" : "Mohamed") + '<span class="dot">.</span>'; }
   $$("[data-t]").forEach(el => { const v = t(el.dataset.t); if (el.hasAttribute("data-html")) el.innerHTML = v; else el.textContent = v; });
   $$("[data-tp]").forEach(el => el.setAttribute("placeholder", t(el.dataset.tp)));
-  const ttl = document.body.dataset.title;
-  document.title = (ttl ? t(ttl) + " – " : "") + (lang === "ar" ? "علياء محمد (Alyaa Mohamed) – جرافيك ديزاينر | دماغ عليا" : "Alyaa Mohamed (علياء محمد) – Graphic Designer | دماغ عليا");
+  $$("[data-stat]").forEach(el => { el.textContent = statVal(el.dataset.stat); });
+  // keyword-rich titles live in each page's <title> (English) and body data-title-ar (Arabic)
+  if (!window.__baseTitle) window.__baseTitle = document.title;
+  if (PAGE !== "project") document.title = lang === "ar" ? (document.body.dataset.titleAr || window.__baseTitle) : (window.FORCE_LANG ? document.title : window.__baseTitle);
 }
 function renderMarquee() {
   if (!$("#track")) return;
@@ -38,7 +46,8 @@ function renderMarquee() {
 }
 function cardHTML(p, big) {
   const L = p[lang];
-  return `<a class="card ${big ? "big" : ""}" href="${esc(p.behance)}" target="_blank" rel="noopener">
+  const cs = typeof CASES !== "undefined" && CASES[p.id];
+  return `<a class="card ${big ? "big" : ""}" href="${cs ? "project.html#" + encodeURIComponent(p.id) : esc(p.behance)}"${cs ? "" : ' target="_blank" rel="noopener"'}>
     <div class="img" data-ph="${esc(L.t)}"><img class="bgb" src="${coverSrc(p, big)}" data-remote="${esc(p.cover || "")}" alt="" aria-hidden="true" loading="lazy" ${imgFallback}><img class="fg" src="${coverSrc(p, big)}" data-remote="${esc(p.cover || "")}" alt="${esc(L.t)}" loading="lazy" ${imgFallback}><span class="badge arrow">↗</span></div>
     <div class="meta"><h3 dir="auto">${esc(L.t)}</h3><p>${esc(p.del ? p.del[lang].join(" / ") : t("cat." + p.cat) + " / " + L.sec)}</p></div></a>`;
 }
@@ -76,16 +85,20 @@ function renderProject() {
   const i = PROJECTS.findIndex(p => p.id === id);
   if (i < 0) { location.replace("work.html"); return; }
   if (i < 0) { $("#csTitle").textContent = t("proj.missing"); $("#csGallery").innerHTML = ""; $(".cs-info").hidden = true; $(".cs-next").hidden = true; return; }
-  if (PROJECTS[i].behance) { location.replace(PROJECTS[i].behance); return; }   // projects now live on Behance
+  const CS = typeof CASES !== "undefined" && CASES[PROJECTS[i].id];
+  if (!CS && PROJECTS[i].behance) { location.replace(PROJECTS[i].behance); return; }   // no in-site case study yet → Behance
   const p = PROJECTS[i], L = p[lang], next = PROJECTS[(i + 1) % PROJECTS.length];
   document.title = L.t + " — " + (lang === "ar" ? "علياء محمد" : "Alyaa Mohamed");
   $("#csTitle").textContent = L.t;
   $("#csAlt").textContent = L.alt;
-  $("#csDesc").textContent = L.d;
+  $("#csDesc").textContent = L.d || L.sec;
+  const st = $("#csStory");
+  if (st && CS) { const C = CS[lang] || CS.en; st.innerHTML = [["problem", "cs.problem"], ["idea", "cs.idea"], ["work", "cs.work"], ["result", "cs.result"]].filter(([k]) => C[k]).map(([k, lb]) => `<section class="cs-step"><h2>${esc(t(lb))}</h2><p>${esc(C[k])}</p></section>`).join(""); }
   $("#csCount").textContent = `${pad(i + 1)} / ${pad(PROJECTS.length)}`;
   $("#csDl").innerHTML = (p.client ? `<dt>${t("cs.client")}</dt><dd>${esc(p.client)}</dd>` : "") +
     `<dt>${t("cs.type")}</dt><dd>${esc(t("cat." + p.cat))}</dd><dt>${t("cs.sector")}</dt><dd>${esc(L.sec)}</dd>`;
   $("#csBeh").href = p.behance;
+  if (!p.gallery) p.gallery = p.cover ? [p.cover] : [];
   if (!$("#csGallery").dataset.id || $("#csGallery").dataset.id !== p.id) {
     $("#csGallery").dataset.id = p.id;
     $("#csGallery").innerHTML = `<p class="cs-wait" id="csWait"><span class="die rolling" data-n="3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span data-t="proj.wait">${esc(t("proj.wait"))}</span> <a href="playground.html#play-with" data-t="proj.waitcta">${esc(t("proj.waitcta"))}</a></p>` +
@@ -110,9 +123,28 @@ function renderServices() {
   if ($("#diff")) $("#diff").innerHTML = `<div class="h">${esc(t("diff.m"))}</div><div class="h">${esc(t("diff.b"))}</div>` + DIFF[lang].map(r => `<div class="m">${esc(r[0])}</div><div class="b">${esc(r[1])}</div>`).join("");
 }
 
+function renderSvcShort() {
+  const box = $("#svcShort"); if (!box) return;
+  box.innerHTML = PILLARS.map((s, i) => { const [h, d, items] = s[lang]; const dur = s.dur ? s.dur[lang] : "";
+    return `<li class="ss"><h3>${esc(h)}</h3><p>${esc(d)}</p><p class="ss-get"><b>${esc(t("svc.get"))}:</b> ${esc(items.slice(0, 4).join(" · "))}</p>${dur ? `<p class="ss-dur">${esc(dur)}</p>` : ""}</li>`; }).join("");
+}
+function renderTestimonials() {
+  const sec = $("#testimonials"), box = $("#tmWall"); if (!sec || !box) return;
+  const list = (typeof TESTIMONIALS !== "undefined" ? TESTIMONIALS : []).filter(k => k && k.text && k.name);
+  sec.hidden = !list.length;
+  const suits = ["♥","♦","♣","♠"];
+  box.innerHTML = list.map((k, i) => `<figure class="kw" style="--r:${[-2,1.5,-1,2][i % 4]}deg"><span class="kw-s">${suits[i % 4]}</span><blockquote dir="auto">${esc(k.text)}</blockquote><figcaption dir="auto"><b>${esc(k.name)}</b>${k.role ? `<span>${esc(k.role)}</span>` : ""}</figcaption></figure>`).join("");
+}
+function noteCard(n, i) { return `<button class="dn" type="button" aria-pressed="false"><span class="dn-in"><span class="dn-f"><small>${pad(i + 1)}</small><b>${esc(n.k)}</b></span><span class="dn-b" dir="auto">${esc(n[lang])}</span></span></button>`; }
+function renderTopNotes() {
+  const box = $("#notes3"); if (!box) return;
+  const top = (typeof TOP_NOTES !== "undefined" ? TOP_NOTES : []).map(k => DESIGN_NOTES.find(n => n.k === k)).filter(Boolean).slice(0, 3);
+  box.innerHTML = top.map(noteCard).join("");
+}
+
 /* ---------- brain ---------- */
 function renderBrain() {
-  if ($("#notes")) $("#notes").innerHTML = NOTES.map(n => `<article class="note ${n.cls || ""}"><h3>${esc(n[lang][0])}</h3>${n[lang][1].map(l => `<p>${esc(l)}</p>`).join("")}${n.flags ? `<div class="flags">${n.flags.map(f => `<img src="assets/img/flags/${f[0]}.webp" alt="${esc(lang === "ar" ? f[2] : f[1])}" title="${esc(lang === "ar" ? f[2] : f[1])}" width="42" height="31" loading="lazy">`).join("")}</div>` : ""}</article>`).join("");
+  if ($("#notes")) $("#notes").innerHTML = NOTES.map(n => `<article class="note ${n.cls || ""}"><h3>${esc(fillStats(n[lang][0]))}</h3>${n[lang][1].map(l => `<p>${esc(fillStats(l))}</p>`).join("")}${n.flags ? `<div class="flags">${n.flags.map(f => `<img src="assets/img/flags/${f[0]}.webp" alt="${esc(lang === "ar" ? f[2] : f[1])}" title="${esc(lang === "ar" ? f[2] : f[1])}" width="42" height="31" loading="lazy">`).join("")}</div>` : ""}</article>`).join("");
   const FL = ["eg", "sa", "ae", "ye", "jo", "qa"];
   if ($("#markets")) $("#markets").innerHTML = MARKETS[lang].map((m, i) => `<span><img src="assets/img/flags/${FL[i]}.webp" alt="" width="22" height="16">${esc(m)}</span>`).join("");
 }
@@ -192,7 +224,7 @@ function renderColor() {
 }
 function renderDesignNotes() {
   if (!$("#dnotes")) return;
-  $("#dnotes").innerHTML = DESIGN_NOTES.map((n, i) => `<button class="dn" aria-pressed="false"><span class="dn-in"><span class="dn-f"><small>${pad(i + 1)}</small><b>${esc(n.k)}</b></span><span class="dn-b" dir="auto">${esc(n[lang])}</span></span></button>`).join("");
+  $("#dnotes").innerHTML = DESIGN_NOTES.map(noteCard).join("");
 }
 let listId = "places";
 function recWaLink() {
@@ -205,7 +237,7 @@ function renderLists() {
   $("#listTabs").innerHTML = RECS.map(l => `<button class="chip" type="button" data-list="${l.id}" aria-pressed="${l.id === listId}">${esc(l[lang])}</button>`).join("");
   $("#recQ").textContent = lang === "ar" ? "رشّحلي " + r.ar : "Recommend me " + r.en.charAt(0).toLowerCase() + r.en.slice(1);
   $("#recTopic").value = r.en;
-  const ta = $("#listText"); ta.value = store.get("alyaa-rec-" + listId, ""); ta.placeholder = t("rec.ph");
+  const ta = $("#listText"); ta.value = ""; ta.placeholder = t("rec.ph");
   $("#recName").placeholder = t("rec.name");
   const picks = picksFor(listId);
   $("#myPicks").innerHTML = `<p class="mp-h">${esc(t("rec.mine"))}</p>` + (listId === "happy" && dailyList().length
@@ -252,7 +284,7 @@ function sendRec(e) {
   const msg = $("#listSaved");
   if (!$("#listText").value.trim()) { msg.textContent = t("rec.empty"); $("#listText").focus(); return; }
   window.open(recWaLink(), "_blank", "noopener");
-  msg.textContent = t("rec.sent"); store.set("alyaa-rec-" + listId, "");
+  msg.textContent = t("rec.sent"); $("#listText").value = "";
 }
 
 /* stickers: drawn on canvas with the site fonts, exported as transparent PNGs */
@@ -415,7 +447,7 @@ function fitNav() {
 
 /* ---------- render all ---------- */
 function renderAll() {
-  applyStatic(); renderMarquee(); renderHome(); renderClients(); renderKind(); renderMotion(); renderWork(); renderProject(); renderServices();
+  applyStatic(); renderMarquee(); renderHome(); renderClients(); renderTestimonials(); renderSvcShort(); renderTopNotes(); renderMotion(); renderWork(); renderProject(); renderServices();
   renderBrain(); renderCV(); renderGame(); renderSudoku(); renderColor(); renderDesignNotes(); renderLists(); renderStickers(); renderAdStickers();
   if ($("#archName")) { $("#archName").textContent = t("hero.badge"); $("#archTop").textContent = t("hero.badgeTop"); }
 }
@@ -450,10 +482,10 @@ document.addEventListener("input", e => {
     $("#sudokuMsg").textContent = "";
     const v = sudokuValues(); if (!v.includes(0)) { const ok = sudokuOK(v); $("#sudokuMsg").textContent = ok ? t("play.ok") : t("play.no"); if (ok) showOffer(); }
   }
-  if (e.target.matches("#listText") || e.target.matches("#recName")) { store.set("alyaa-rec-" + listId, $("#listText").value); $("#listSaved").textContent = ""; }
+  if (e.target.matches("#listText") || e.target.matches("#recName")) $("#listSaved").textContent = "";
 });
 const lb = $("#lang");
-if (lb) lb.addEventListener("click", () => { lang = lang === "en" ? "ar" : "en"; store.set("alyaa-lang", lang); renderAll(); });
+if (lb) lb.addEventListener("click", () => { if (window.FORCE_LANG) { store.set("alyaa-lang", "en"); location.href = "index.html"; return; } lang = lang === "en" ? "ar" : "en"; store.set("alyaa-lang", lang); renderAll(); });
 
 window.addEventListener("hashchange", () => { if (PAGE === "project") renderProject(); });
 
@@ -482,25 +514,6 @@ renderAll();
 requestAnimationFrame(() => setTimeout(() => document.body.classList.add("loaded"), 60));
 
 /* Clients belt: two rows sliding opposite ways; each row repeats once for a seamless loop */
-/* ---------- kind words (approved ones live in KIND, data.js) ---------- */
-function renderKind(){
-  const box = $("#kindWall"); if (!box) return;
-  const list = (typeof KIND !== "undefined" ? KIND : []).filter(k => k && k.text && k.show !== false);
-  const suits = ["♥","♦","♣","♠"];
-  box.innerHTML = list.length
-    ? list.map((k,i) => `<figure class="kw" style="--r:${[-2,1.5,-1,2][i%4]}deg"><span class="kw-s">${suits[i%4]}</span><blockquote dir="auto">${esc(k.text)}</blockquote><figcaption dir="auto"><b>${esc(k.name||"")}</b>${k.role?`<span>${esc(k.role)}</span>`:""}</figcaption></figure>`).join("")
-    : `<figure class="kw kw-empty"><span class="kw-s">♥</span><blockquote>${esc(t("kind.empty"))}</blockquote></figure>`;
-}
-document.addEventListener("submit", e => {
-  if (e.target.id !== "kindForm") return;
-  e.preventDefault();
-  const name = $("#kName").value.trim(), role = $("#kRole").value.trim(), txt = $("#kText").value.trim(), ok = $("#kOk").checked, err = $("#kErr");
-  if (name.length < 2) { err.textContent = t("kind.e1"); return; }
-  if (txt.length < 4) { err.textContent = t("kind.e2"); return; }
-  const msg = `كلمة لعليا من الموقع ✍️\nالاسم: ${name}${role ? "\nالشغل: " + role : ""}\nالكلام: «${txt}»\nموافق تنشريه باسمي: ${ok ? "أيوه" : "لأ"}`;
-  window.open("https://wa.me/201093592555?text=" + encodeURIComponent(msg), "_blank", "noopener");
-  err.textContent = ""; $("#kindForm .kind-note").textContent = t("kind.sent");
-});
 function renderClients(){
   const box = $("#clients-rows"); if (!box || typeof CLIENTS === "undefined") return;
   const tilt = [-3,2,-1.5,3,-2,1.5];
@@ -562,5 +575,22 @@ function renderMotion(){
     const body = v("message") + "\n\n— " + v("name") + "\n" + v("email");
     location.href = "mailto:alyaa.abdelnaby1@gmail.com?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
     setTimeout(() => { location.href = "thanks.html"; }, 900);
+  });
+})();
+
+/* testimonials.html: 4 fields, consent required, opens WhatsApp (or email) with the words — nothing is published automatically */
+(function () {
+  const f = document.getElementById("tmForm"); if (!f) return;
+  const v = id => (document.getElementById(id).value || "").trim();
+  const msg = () => `رأي عميل جديد:\nالاسم: ${v("tmName")}\nالوظيفة/البراند: ${v("tmRole")}\nالرأي: ${v("tmText")}\nموافق على النشر: أيوه`;
+  const ok = document.getElementById("tmOk"), btn = document.getElementById("tmSend"), mail = document.getElementById("tmMail"), err = document.getElementById("tmErr");
+  const sync = () => { btn.disabled = !ok.checked; mail.setAttribute("aria-disabled", String(!ok.checked)); mail.href = ok.checked ? "mailto:alyaa.abdelnaby1@gmail.com?subject=" + encodeURIComponent("رأي عميل جديد") + "&body=" + encodeURIComponent(msg()) : "#"; };
+  f.addEventListener("input", sync); f.addEventListener("change", sync); sync();
+  const check = () => { if (!ok.checked) { err.textContent = t("tf.need"); return false; } if (v("tmName").length < 2 || v("tmText").length < 4) { err.textContent = t("tf.fill"); return false; } err.textContent = ""; return true; };
+  mail.addEventListener("click", e => { if (!check()) e.preventDefault(); });
+  f.addEventListener("submit", e => {
+    e.preventDefault(); if (!check()) return;
+    window.open("https://wa.me/201093592555?text=" + encodeURIComponent(msg()), "_blank", "noopener");
+    err.textContent = t("tf.sent");
   });
 })();

@@ -20,6 +20,20 @@
 
 // الشغل كله من Behance — زي ما هو على البروفايل وبنفس الترتيب. كل كارت بيفتح المشروع على Behance على طول.
 // مشروع جديد؟ زوّدي سطر فوق: id (اسم إنجليزي من غير مسافات)، cat (identity / campaign / social / print)، لينك المشروع، والكوفر.
+// ===== الأرقام — مصدر واحد للموقع كله =====
+// غيّري الرقم هنا بس، وهيتغير في الرئيسية والخدمات والـ CV ودماغ عليا مرة واحدة.
+const STATS = { years: "9+", projects: "+120", markets: "6" };
+
+// ===== أقوى ٣ ملاحظات ديزاينر تظهر في الرئيسية (بالاسم اللي في DESIGN_NOTES) =====
+const TOP_NOTES = ["Concept", "Focal point", "Negative space"];
+
+// ===== Case studies جوه الموقع =====
+// لكل مشروع مهم: المشكلة، الفكرة، التنفيذ، النتيجة — بكلام عليا بس، من غير اختراع.
+// المشروع اللي ليه سطر هنا بيفتح صفحته جوه الموقع، والباقي بيفتح Behance زي ما هو.
+//   "arena": { en:{problem:"…", idea:"…", work:"…", result:"…"}, ar:{problem:"…", idea:"…", work:"…", result:"…"} },
+const CASES = {
+};
+
 const BE = "https://www.behance.net/gallery/", BC = "https://mir-s3-cdn-cf.behance.net/";
 const PROJECTS = [
  { id:"arib-ksa", cat:"campaign", behance:BE+"259090535/ARIB-ksa", cover:BC+"project_modules/1400/b18aac259090535.6b08866a4c148.jpg",
@@ -121,8 +135,8 @@ const NOTES = [
  {k:"films", en:["Films",["I love films — especially Egyptian comedy, cartoons and fairy tales.","I watch with one eye on the colours, the framing, and how a poster tells the whole film in one picture.","A warm one like Wonder reminds me: the best design is the one that delivers a feeling.","My full list is in the Playground — go recommend me one 🎬"]],
             ar:["الأفلام",["بحب الأفلام… خصوصًا الكوميدي المصري والكرتون والحواديت.","وبتفرج وعيني على الألوان، والكادر، وإزاي البوستر قال الفيلم كله في صورة واحدة.","وفيلم بيدفّي القلب زي Wonder بيفكرني إن أحسن تصميم هو اللي بيوصّل إحساس.","الليستة كلها في الـ Playground… ادخل ورشحلي واحد 🎬"]]},
  {k:"countries", flags:[["eg","Egypt","مصر"],["sa","Saudi Arabia","السعودية"],["ae","UAE","الإمارات"],["jo","Jordan","الأردن"],["ye","Yemen","اليمن"],["qa","Qatar","قطر"]],
-   en:["Six countries",["From Cairo… to Riyadh, Amman and Dubai.","Every country has its own taste, every audience its own language.","So I design knowing exactly who's looking."]],
-   ar:["اشتغلت مع ٦ دول",["من القاهرة… لحد الرياض وعمّان ودبي.","كل بلد ليها ذوق، وكل جمهور ليه لغة.","فبصمم وأنا فاهمة مين اللي هيشوف."]]},
+   en:["{markets} countries",["From Cairo… to Riyadh, Amman and Dubai.","Every country has its own taste, every audience its own language.","So I design knowing exactly who's looking."]],
+   ar:["اشتغلت مع {markets} دول",["من القاهرة… لحد الرياض وعمّان ودبي.","كل بلد ليها ذوق، وكل جمهور ليه لغة.","فبصمم وأنا فاهمة مين اللي هيشوف."]]},
  {k:"games", cls:"games", en:["And games.",["Something you can't forget: I adore games. All of them.","UNO. Sudoku. Truth-or-dare. Movie trivia.","That's why this site has a whole Playground 🎲","Any game with an idea… count me in."]],
             ar:["والألعاب",["وفي حاجة ما ينفعش تتنسي: أنا بعشق الألعاب. كلها.","UNO. سودوكو. قول أو اعمل. أسئلة أفلام.","وعلشان كده الموقع ده فيه Playground كامل 🎲","أي لعبة فيها فكرة… أنا موجودة."]]}
 ];
@@ -315,13 +329,7 @@ const DESIGN_NOTES = [
  {k:"Brand", en:"A brand isn't a logo. It's the idea everything turns around — and it's raised, not made.", ar:"البراند مش لوجو. هو الفكرة اللي كل حاجة بتلف حواليها… والبراند بيتربّى، مش بيتعمل."}
 ];
 
-// ===== كلام حلو من ناس اشتغلت معاكي (الصفحة الرئيسية) =====
-// الكلام اللي الناس بتكتبه في الموقع بيوصلك واتساب بس، ومفيش حاجة بتظهر هنا لوحدها.
-// لما تحبي تنشري كلمة، ضيفي سطر زي ده:
-//   {name:"الاسم", role:"الشغل أو الشركة", text:"الكلام زي ما اتكتب", show:true},
-// show:false = الكلام يستخبى من غير ما يتمسح. ولو مسحتي السطر كله يتمسح خالص.
-const KIND = [
-];
+// آراء العملاء بقت في assets/testimonials.js
 
 // رشّحلي وأنا أرشّحلك — الزوار بيبعتولك ترشيحاتهم، وانتي بتحطي ترشيحاتك في picks
 // picks: اكتبي ترشيحاتك هنا، كل ترشيح {en:"...", ar:"..."} — لو فاضية بيظهر "ترشيحاتي في الطريق"

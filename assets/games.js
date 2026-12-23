@@ -38,7 +38,6 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const XO_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 let xo = Array(9).fill(""), xoOver = false, xoBusy = false, xoMsgKey = "xoStart";
 let xoScore = { you: 0, me: 0, draw: 0 };
-try { xoScore = JSON.parse(localStorage.getItem("alyaa-xo") || "") || xoScore; } catch (e) {}
 const xoWinner = b => { for (const [a, c, d] of XO_LINES) if (b[a] && b[a] === b[c] && b[a] === b[d]) return { p: b[a], line: [a, c, d] }; return b.every(Boolean) ? { p: "draw" } : null; };
 function xoBotMove() {
   const free = xo.map((v, i) => v ? null : i).filter(i => i !== null);
@@ -55,7 +54,6 @@ function xoSay(k) { xoMsgKey = k; $("#xoMsg").textContent = pick(G(k)); }
 function xoEnd(w) {
   xoOver = true;
   if (w.p === "X") { xoScore.you++; xoSay("xoYou"); setTimeout(() => window.showOffer && showOffer(), 700); } else if (w.p === "O") { xoScore.me++; xoSay("xoMe"); } else { xoScore.draw++; xoSay("xoDraw"); }
-  try { localStorage.setItem("alyaa-xo", JSON.stringify(xoScore)); } catch (e) {}
   xoRender(w.line);
 }
 async function xoPlay(i) {

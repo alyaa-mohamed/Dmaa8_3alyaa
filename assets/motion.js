@@ -26,12 +26,13 @@
   /* ---------- 2. counters ---------- */
   const cio = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; cio.unobserve(e.target);
-    const el = e.target, m = el.textContent.match(/^(\D*)(\d+)(\D*)$/); if (!m) return;
-    const [, pre, num, post] = m, end = +num, t0 = performance.now(), dur = 1300;
-    const step = now => { const k = clamp((now - t0) / dur, 0, 1); el.textContent = pre + Math.round(end * ease(k)) + post; if (k < 1) requestAnimationFrame(step); };
+    const el = e.target, m = el.textContent.match(/^([^0-9٠-٩]*)([0-9٠-٩]+)([^0-9٠-٩]*)$/); if (!m) return;
+    const AR = "٠١٢٣٤٥٦٧٨٩", ar = /[٠-٩]/.test(m[2]), fmt = n => ar ? String(n).replace(/\d/g, d => AR[d]) : String(n);
+    const [, pre, raw, post] = m, end = +raw.replace(/[٠-٩]/g, d => AR.indexOf(d)), t0 = performance.now(), dur = 1300, final = el.textContent;
+    const step = now => { const k = clamp((now - t0) / dur, 0, 1); el.textContent = k < 1 ? pre + fmt(Math.round(end * ease(k))) + post : final; if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   }), { threshold: .6 });
-  function markCounters() { document.querySelectorAll(".stat b").forEach(b => { if (!b.dataset.cnt) { b.dataset.cnt = "1"; cio.observe(b); } }); }
+  function markCounters() { document.querySelectorAll(".stat b, .trust-stats b").forEach(b => { if (!b.dataset.cnt) { b.dataset.cnt = "1"; cio.observe(b); } }); }
 
   /* ---------- 3. tilt on work cards ---------- */
   if (fine) {

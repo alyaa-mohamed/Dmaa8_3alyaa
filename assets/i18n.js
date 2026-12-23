@@ -99,3 +99,53 @@ Object.assign(T.ar, {
   "play.lists.title":"قوايمي","play.lists.lede":"اكتب أي حاجة. بتتحفظ على جهازك انت بس.","play.lists.ph":"اكتب هنا…","play.lists.saved":"اتحفظت على الجهاز ده",
   "play.stickers.title":"ستيكرز… هدية صغيرة","play.stickers.lede":"50 ستيكر من دماغ عليا في 4 مجموعات. نزّل واحد أو الباكدج كلها… اطبعها والزقها في أي حتة.","play.dl":"نزّل","play.dlall":"نزّل الـ 50 مرة واحدة (ZIP)"
 });
+
+/* 2026-12-24 — new home order, STATS tokens ({years} {projects} {markets} come from STATS in data.js) */
+Object.assign(T.en, {
+  "hero.role":"Senior Graphic Designer — brand identity, social media & motion",
+  "hero.copy":"<b>{years} years</b> of turning big ideas into identities, campaigns and motion people remember — for brands from Cairo to the Gulf.",
+  "hero.cta1":"See the work","hero.cta2":"Let's work together",
+  "hero.badge":"{projects} projects · {markets} markets",
+  "about.p1":"I'm Alyaa — a senior designer who's spent {years} years turning ideas into things people actually remember. {projects} projects with ad agencies and in-house teams, from Cairo to Riyadh, Amman and beyond. Right now I lead design for fintech brands in Saudi Arabia, and freelance with a marketing agency in Jordan.",
+  "trust.years":"years of experience","trust.projects":"projects delivered","trust.markets":"markets",
+  "about.s1":"years of experience","about.s3":"projects delivered","about.s2":"markets",
+  "cv.l1":"years in design","cv.l2":"projects delivered","cv.l3":"markets, from Egypt to the Gulf",
+  "work.lede":"Identities, campaigns and social systems for fintech, automotive, beauty, F&B and real estate brands.",
+  "svc.short.title":"What I do, in short","svc.short.cta":"All services","svc.get":"You get",
+  "tm.title":"What clients say","tm.lede":"From people I've worked with — published with their permission.",
+  "notes3.title":"How I think","notes3.lede":"Three designer notes I work by. Tap a card to flip it.","notes3.more":"The rest is in دماغ عليا",
+  "before.title":"Before we start","before.lede":"The questions I like to ask before any project. Pull a card, answer it, and your answer reaches me on WhatsApp.",
+  "ad.copy":"XO, Ludo, a tiny sudoku, the film deck and stickers are waiting in the playground. If we play together… we win together.",
+  "brain.notes.title":"How I think about the work","brain.notes.lede":"Twelve designer notes I work by. Tap a card to flip it.",
+  "proc.title":"How I work",
+  "deck.lede":"52 film cards and 2 lucky jokers. Each card has a famous line, a short hint and emojis that spell the film's name — the answer is on the back. Normal card ranks too, so it works for any card game.",
+  "ch.title":"عروستي — charades","ch.lede":"120 everyday words in Arabic and English: places, animals, things at home and things at work. Act it out without saying a word.","ch.draw":"Pull a word",
+  "cs.problem":"The problem","cs.idea":"The idea","cs.work":"What I did","cs.result":"The result",
+  "tf.title":"Worked with Alyaa?","tf.lede":"Tell her how it went. Your words reach her on WhatsApp, and nothing is published without her approval and yours.",
+  "tf.name":"Your name","tf.role":"Your role / brand","tf.text":"What was it like working with Alyaa?","tf.ok":"I agree my words can be published with my name on Alyaa's website",
+  "tf.send":"Send","tf.mail":"No WhatsApp? Send it by email","tf.need":"Tick the agreement box first.","tf.fill":"Write your name and your words first.","tf.sent":"Thank you! WhatsApp opened with your words — just press send."
+});
+Object.assign(T.ar, {
+  "hero.role":"Senior Graphic Designer — مصممة جرافيك: هوية بصرية وسوشيال ميديا وموشن",
+  "hero.copy":"بقالي <b>{years} سنين</b> باخد الأفكار الكبيرة… وبحوّلها لهويات وحملات وموشن الناس بتفتكرها، لبراندات من القاهرة للخليج.",
+  "hero.cta1":"شوف الشغل","hero.cta2":"يلا نشتغل سوا",
+  "hero.badge":"{projects} مشروع · {markets} أسواق",
+  "about.p1":"أنا عليا، سينيور ديزاينر بقالي {years} سنين بحوّل الأفكار لحاجات الناس بتفتكرها. {projects} مشروع مع وكالات إعلان وفرق جوه الشركات، من القاهرة للرياض وعمّان وأبعد. دلوقتي ماسكة التصميم لبراندات فينتك في السعودية، وبشتغل فري لانس مع وكالة تسويق في الأردن.",
+  "trust.years":"سنين خبرة","trust.projects":"مشروع اتنفّذ","trust.markets":"أسواق",
+  "about.s1":"سنين خبرة","about.s3":"مشروع اتنفّذ","about.s2":"أسواق",
+  "cv.l1":"سنين في التصميم","cv.l2":"مشروع اتنفّذ","cv.l3":"أسواق، من مصر للخليج",
+  "work.lede":"هويات وحملات وسوشيال لبراندات فينتك وعربيات وتجميل ومطاعم وعقارات.",
+  "svc.short.title":"بعمل إيه باختصار","svc.short.cta":"كل الخدمات","svc.get":"بتاخد",
+  "tm.title":"قالوا إيه عن الشغل معايا","tm.lede":"من ناس اشتغلت معاهم، ومنشور بموافقتهم.",
+  "notes3.title":"طريقة تفكيري","notes3.lede":"تلات ملاحظات ديزاينر بشتغل بيها. دوس على الكارت يتقلب.","notes3.more":"الباقي في دماغ عليا",
+  "before.title":"قبل ما نبدأ","before.lede":"أسئلة بحب أسألها قبل أي مشروع. اسحب كارت وجاوب، وإجابتك توصلني واتساب على طول.",
+  "ad.copy":"في الملعب مستنيينك: XO، ولودو، وسودوكو صغنن، وكوتشينة الأفلام، وستيكرز. ولو لعبنا سوا… هنكسب سوا.",
+  "brain.notes.title":"طريقة تفكيري في الشغل","brain.notes.lede":"١٢ ملاحظة ديزاينر بشتغل بيها. دوس على الكارت يتقلب.",
+  "proc.title":"إزاي بشتغل",
+  "deck.lede":"٥٢ كارت أفلام و٢ جوكر «ورقة الحظ». في كل كارت إفيه مشهور ووصف صغير وإيموجي لو اتجمع يتقرا اسم الفيلم… والإجابة على الضهر. وبأرقام كوتشينة عادية، فتنفع لأي لعبة.",
+  "ch.title":"عروستي","ch.lede":"١٢٠ كلمة عربي وإنجليزي: أماكن، وحيوانات، وحاجات في البيت، وحاجات ليها علاقة بالشغل. مثّلها من غير ولا كلمة.","ch.draw":"اسحب كلمة",
+  "cs.problem":"المشكلة","cs.idea":"الفكرة","cs.work":"التنفيذ","cs.result":"النتيجة",
+  "tf.title":"اشتغلت مع عليا؟","tf.lede":"احكيلها الشغل كان عامل إزاي. كلامك بيوصلها واتساب، ومفيش حاجة بتتنشر غير بموافقتها وموافقتك.",
+  "tf.name":"الاسم","tf.role":"الوظيفة / البراند","tf.text":"رأيك في الشغل مع عليا","tf.ok":"أوافق إن رأيي يتنشر باسمي على موقع عليا",
+  "tf.send":"ابعت","tf.mail":"مش معاك واتساب؟ ابعته بالإيميل","tf.need":"علّم على خانة الموافقة الأول.","tf.fill":"اكتب اسمك ورأيك الأول.","tf.sent":"شكرًا! واتساب اتفتح ورأيك جاهز، دوس إرسال بس."
+});

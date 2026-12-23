@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-<head>
+<html lang="en" dir="ltr"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Playground – دماغ عليا cards & games | Alyaa Mohamed</title>
-<meta name="description" content="دماغ عليا playground by graphic designer Alyaa Mohamed (علياء محمد): a film card deck, games, colouring and «خد وهات» brand cards.">
-<meta property="og:title" content="Playground – دماغ عليا cards &amp; games | Alyaa Mohamed">
-<meta property="og:description" content="دماغ عليا playground by graphic designer Alyaa Mohamed (علياء محمد): a film card deck, games, colouring and «خد وهات» brand cards.">
+<title>Playground – دماغ عليا games | Alyaa Mohamed, Senior Graphic Designer</title>
+<meta name="description" content="Film card deck, عروستي charades, XO, Ludo, sudoku, colouring pages and stickers by Alyaa Mohamed, Senior Graphic Designer in Cairo. ملعب دماغ عليا: كوتشينة أفلام وعروستي وألعاب من مصممة جرافيك.">
+<meta property="og:title" content="Playground – دماغ عليا games | Alyaa Mohamed, Senior Graphic Designer">
+<meta property="og:description" content="Film card deck, عروستي charades, XO, Ludo, sudoku, colouring pages and stickers by Alyaa Mohamed, Senior Graphic Designer in Cairo. ملعب دماغ عليا: كوتشينة أفلام وعروستي وألعاب من مصممة جرافيك.">
 <meta property="og:image" content="https://alyaa-mohamed.github.io/Dmaa8_3alyaa/assets/img/og-share.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,11 +19,11 @@
 <meta name="theme-color" content="#1a1917">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a1917'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial' font-weight='900' font-size='36' fill='%23fe6bc7'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Readex+Pro:wght@300;400;500;600&family=Alexandria:wght@500;700;800&family=Marhey:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1124u">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;family=Readex+Pro:wght@300;400;500;600&amp;family=Alexandria:wght@500;700;800&amp;family=Marhey:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=1124v">
 </head>
-<body class="reveal" data-page="playground" data-title="play.title">
+<body class="reveal" data-page="playground" data-title-ar="ملعب دماغ عليا – كوتشينة أفلام وعروستي وألعاب | علياء محمد">
 
 <nav class="nav" aria-label="Main">
   <a class="logo" href="index.html">Alyaa<span>.</span></a>
@@ -45,88 +44,75 @@
 <header class="page-head">
   <div class="glow" style="width:520px;height:520px;background:rgba(158,130,254,.15);top:-200px;inset-inline-end:-160px"></div>
   <div class="wrap">
-    <h1 class="h1 play-h1" data-t="play.title"></h1>
-    <p class="lede page-lede" data-t="play.lede"></p>
+    <h1 class="h1 play-h1" data-t="play.title">The دماغ عليا playground</h1>
+    <p class="lede page-lede" data-t="play.lede">Not a shop, not a portfolio. A corner to play, think and write — whenever you're bored.</p>
     <a class="kwh-entry" href="meet.html" lang="ar" dir="rtl"><b>خد وهات<span>.</span></b><span>إنت احكي… وسيب الباقي على دماغ عليا</span><i aria-hidden="true">↗</i></a>
   </div>
 </header>
 
-<section id="game" style="padding-top:0">
-  <div class="wrap game">
-    <div>
-      <h2 class="h2" data-t="play.cards"></h2>
-      <p class="lede" data-t="play.cards.lede"></p>
-      <div class="filters decks" id="decks" role="toolbar" aria-label="Decks"></div>
-      <div class="game-ctrl">
-        <button class="btn btn-hot" id="draw"><span data-t="game.draw">Pull a card</span> <span aria-hidden="true">🃏</span></button>
-        <a class="btn btn-ghost" id="answer" target="_blank" rel="noopener" hidden><span data-t="game.answer">Send me your answer</span> <span class="arrow">↗</span></a>
-      </div>
-      <p class="game-count" id="gameCount" aria-live="polite"></p>
-    </div>
-    <div class="deck" aria-live="polite">
-      <div class="fan" aria-hidden="true">
-        <span class="gcard back bk" style="--i:5;--c:var(--purple)"><i>♣</i></span>
-        <span class="gcard back bk" style="--i:4;--c:var(--orange)"><i>♦</i></span>
-        <span class="gcard back bk" style="--i:3;--c:var(--lilac)"><i>♠</i></span>
-        <span class="gcard back bk" style="--i:2;--c:var(--pink)"><i>♥</i></span>
-        <span class="gcard back bk" style="--i:1;--c:var(--purple)"><i>★</i></span>
-      </div>
-      <button class="gcard flip" id="topCard" aria-label="Pull a card">
-        <span class="face front"><span class="mark-sm">دماغ عليا</span><span class="qm">?</span></span>
-        <span class="face qface"><span class="qnum" id="qNum"></span><span class="qtext" id="qText"></span><span class="mark-sm">دماغ عليا</span></span>
-      </button>
-    </div>
-  </div>
-</section>
+
 
 <section id="kotsheena" style="padding-top:0">
   <div class="wrap game">
     <div>
-      <h2 class="h2" data-t="deck.title"></h2>
-      <p class="lede" data-t="deck.lede"></p>
+      <h2 class="h2" data-t="deck.title">The دماغ عليا deck</h2>
+      <p class="lede" data-t="deck.lede">52 film cards and 2 lucky jokers. Each card has a famous line, a short hint and emojis that spell the film's name — the answer is on the back. Normal card ranks too, so it works for any card game.</p>
       <div class="game-ctrl">
-        <button class="btn btn-hot" id="kDraw" type="button"><span data-t="deck.draw"></span></button>
-        <button class="btn btn-ghost" id="kFlip" type="button" hidden><span data-t="deck.flip"></span></button>
+        <button class="btn btn-hot" id="kDraw" type="button"><span data-t="deck.draw">Pull a card</span></button>
+        <button class="btn btn-ghost" id="kFlip" type="button" hidden=""><span data-t="deck.flip">Flip the card 🔄</span></button>
       </div>
       <p class="game-count" id="kCount" aria-live="polite"></p>
-      <div class="k-guide-wrap"><p class="mp-h" data-t="deck.guide"></p><div class="k-guide" id="kGuide" dir="rtl"></div></div>
-      <a class="rec-wa k-order" target="_blank" rel="noopener" href="https://wa.me/201093592555?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%83%D9%88%D8%AA%D8%B4%D9%8A%D9%86%D8%A9%20%D8%AF%D9%85%D8%A7%D8%BA%20%D8%B9%D9%84%D9%8A%D8%A7%20%D9%85%D8%B7%D8%A8%D9%88%D8%B9%D8%A9%20%F0%9F%83%8F" data-t="deck.order"></a>
+      <div class="k-guide-wrap"><p class="mp-h" data-t="deck.guide">How to play 📖</p><div class="k-guide" id="kGuide" dir="rtl"></div></div>
+      <a class="rec-wa k-order" target="_blank" rel="noopener" href="https://wa.me/201093592555?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%83%D9%88%D8%AA%D8%B4%D9%8A%D9%86%D8%A9%20%D8%AF%D9%85%D8%A7%D8%BA%20%D8%B9%D9%84%D9%8A%D8%A7%20%D9%85%D8%B7%D8%A8%D9%88%D8%B9%D8%A9%20%F0%9F%83%8F" data-t="deck.order">Want it printed? Message me 💬</a>
     </div>
     <div class="kdeck" aria-live="polite">
       <div class="kstage" id="kStage">
         <button class="kcard" id="kCard" type="button"><span class="kface" id="kFront"></span><span class="kface kface-b" id="kBack"></span></button>
       </div>
       <div class="knav">
-        <button class="knav-btn" id="kPrev" type="button" data-ta="deck.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="knav-btn" id="kPrev" type="button" data-ta="deck.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
         <span class="knav-n" id="kNum" dir="ltr"></span>
-        <button class="knav-btn" id="kNext" type="button" data-ta="deck.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="knav-btn" id="kNext" type="button" data-ta="deck.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="charades" style="padding-top:0">
+  <div class="wrap game">
+    <div>
+      <h2 class="h2" data-t="ch.title">عروستي — charades</h2>
+      <p class="lede" data-t="ch.lede">120 everyday words in Arabic and English: places, animals, things at home and things at work. Act it out without saying a word.</p>
+      <div class="filters" id="chCats" role="toolbar" aria-label="عروستي" dir="rtl"></div>
+      <div class="game-ctrl"><button class="btn btn-hot" id="chDraw" type="button"><span data-t="ch.draw">Pull a word</span></button></div>
+      <p class="game-count" id="chCount" aria-live="polite" dir="rtl"></p>
+    </div>
+    <div class="ch-wrap" aria-live="polite"><button class="ch-card" id="chCard" type="button" dir="rtl"></button></div>
   </div>
 </section>
 
 <section id="play-with" style="padding-top:0">
   <div class="wrap">
     <div class="head">
-      <h2 class="h2" data-t="play.with.title"></h2>
-      <p class="lede" data-t="play.with.lede"></p>
-      <p class="offer-hint" data-t="offer.hint"></p>
+      <h2 class="h2" data-t="play.with.title">Play with Alyaa</h2>
+      <p class="lede" data-t="play.with.lede">XO and a quick Ludo race — me against you. Perfect while a file is downloading.</p>
+      <p class="offer-hint" data-t="offer.hint">Win a game… and then let's win together 😉</p>
     </div>
     <div class="duo">
       <div class="panel" id="xo">
         <h3 class="h3">XO</h3>
         <p class="bubble-msg" id="xoMsg" aria-live="polite"></p>
         <div class="xo-grid" id="xoGrid" dir="ltr"></div>
-        <div class="panel-ctrl"><button class="btn btn-ghost" id="xoReset"><span data-t="play.again"></span></button><div class="score" id="xoScore"></div></div>
+        <div class="panel-ctrl"><button class="btn btn-ghost" id="xoReset"><span data-t="play.again">New game</span></button><div class="score" id="xoScore"></div></div>
       </div>
       <div class="panel" id="ludo">
-        <h3 class="h3" data-t="play.ludo.title"></h3>
+        <h3 class="h3" data-t="play.ludo.title">Ludo</h3>
         <p class="bubble-msg" id="ldMsg" aria-live="polite"></p>
         <div class="ld-board" id="ldBoard" dir="ltr"></div>
         <div class="panel-ctrl">
           <div class="die" id="ldDie" data-n="1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <button class="btn btn-hot" id="ldRoll"><span data-t="play.roll"></span> 🎲</button>
-          <button class="btn btn-ghost" id="ldReset"><span data-t="play.again"></span></button>
+          <button class="btn btn-hot" id="ldRoll"><span data-t="play.roll">Roll</span> 🎲</button>
+          <button class="btn btn-ghost" id="ldReset"><span data-t="play.again">New game</span></button>
           <div class="ld-home" id="ldHome"></div>
         </div>
       </div>
@@ -134,59 +120,51 @@
   </div>
 </section>
 
-<div class="trick"><div class="wrap"><span class="trick-tag">note</span><p dir="auto" data-t="trick.2"></p></div></div>
+<div class="trick"><div class="wrap"><span class="trick-tag">note</span><p dir="auto" data-t="trick.2">Cut elements — not ideas.</p></div></div>
 
 <section class="play-duo" style="padding-top:0">
   <div class="wrap duo">
     <div class="panel">
-      <h2 class="h3" data-t="play.sudoku.title"></h2>
-      <p class="muted" data-t="play.sudoku.lede"></p>
+      <h2 class="h3" data-t="play.sudoku.title">Sudoku, but tiny</h2>
+      <p class="muted" data-t="play.sudoku.lede">Fill every row, column and 2×2 box with 1 to 4.</p>
       <div class="sudoku" id="sudoku" dir="ltr"></div>
       <div class="panel-ctrl">
-        <button class="btn btn-hot" id="sudokuCheck"><span data-t="play.check"></span></button>
-        <button class="btn btn-ghost" id="sudokuNew"><span data-t="play.new"></span></button>
+        <button class="btn btn-hot" id="sudokuCheck"><span data-t="play.check">Check</span></button>
+        <button class="btn btn-ghost" id="sudokuNew"><span data-t="play.new">New puzzle</span></button>
         <span class="msg" id="sudokuMsg" aria-live="polite"></span>
       </div>
     </div>
     <div class="panel">
-      <h2 class="h3" data-t="play.color.title"></h2>
-      <p class="muted" data-t="play.color.lede"></p>
+      <h2 class="h3" data-t="play.color.title">Colour me in</h2>
+      <p class="muted" data-t="play.color.lede">30 pages: lanterns, pyramids, butterflies, fish, a city at night and more. Pick a page, pick a colour, tap any piece.</p>
       <div class="palette" id="palette" role="toolbar" aria-label="Colours"></div>
       <div class="m-nav"><button type="button" id="mPrev" aria-label="Previous page"></button><span id="mPageLbl" aria-live="polite"></span><button type="button" id="mNext" aria-label="Next page"></button></div>
       <svg id="colorArt" class="color-art" viewBox="-196 -196 392 392" xmlns="http://www.w3.org/2000/svg" stroke="#1a1917" stroke-width="1.4" stroke-linejoin="round" role="img" aria-label="Colouring page"></svg>
       <div class="panel-ctrl">
-        <button class="btn btn-ghost" id="colorReset"><span data-t="play.reset"></span></button>
-        <button class="btn btn-ghost" id="colorSave"><span data-t="play.save"></span> <span>↓</span></button>
+        <button class="btn btn-ghost" id="colorReset"><span data-t="play.reset">Start over</span></button>
+        <button class="btn btn-ghost" id="colorSave"><span data-t="play.save">Download</span> <span>↓</span></button>
       </div>
     </div>
   </div>
 </section>
 
-<section id="design-notes" style="padding-top:0">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="h2" data-t="play.notes.title"></h2>
-      <p class="lede" data-t="play.notes.lede"></p>
-    </div>
-    <div class="dnotes" id="dnotes"></div>
-  </div>
-</section>
+
 
 <section id="lists" style="padding-top:0">
   <div class="wrap duo lists">
     <div>
-      <h2 class="h2" data-t="rec.title"></h2>
-      <p class="lede" data-t="rec.lede"></p>
+      <h2 class="h2" data-t="rec.title">Recommend me — I'll recommend you</h2>
+      <p class="lede" data-t="rec.lede">A designer's brain feeds on good things. Recommend me a place, a film, a song, a book — anything that makes you happy — and I'll recommend you something from mine. Deal? 🤝</p>
       <div class="filters" id="listTabs" role="tablist"></div>
       <div class="my-picks" id="myPicks"></div>
     </div>
     <form class="paperpad rec-form" id="recForm" name="recommend">
       <input type="hidden" name="topic" id="recTopic">
       <p class="rec-q" id="recQ"></p>
-      <textarea id="listText" name="pick" rows="7" required></textarea>
+      <textarea id="listText" name="pick" rows="7" required=""></textarea>
       <input class="rec-name" name="name" id="recName" autocomplete="name">
       <div class="rec-actions">
-        <button class="btn btn-hot" type="submit"><span data-t="rec.send"></span></button>
+        <button class="btn btn-hot" type="submit"><span data-t="rec.send">Send it on WhatsApp 💬</span></button>
       </div>
       <small id="listSaved" aria-live="polite"></small>
     </form>
@@ -197,12 +175,12 @@
 <section id="stickers-sec" style="padding-top:0">
   <div class="wrap">
     <div class="head">
-      <h2 class="h2" data-t="play.stickers.title"></h2>
-      <p class="lede" data-t="play.stickers.lede"></p>
+      <h2 class="h2" data-t="play.stickers.title">Stickers — a small gift</h2>
+      <p class="lede" data-t="play.stickers.lede">50 original دماغ عليا stickers in four sets. Grab one, or the whole pack — print them and stick them anywhere.</p>
     </div>
     <div class="filters" id="stkCats" role="toolbar" aria-label="Sticker sets"></div>
     <div class="stickers" id="stickers"></div>
-    <div class="more-row"><button class="btn btn-hot" id="stkAll"><span data-t="play.dlall"></span> <span>↓</span></button></div>
+    <div class="more-row"><button class="btn btn-hot" id="stkAll"><span data-t="play.dlall">Download all 50 (ZIP)</span> <span>↓</span></button></div>
   </div>
 </section>
 
@@ -222,14 +200,15 @@
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
-<script src="assets/data.js?v=1124u"></script>
-<script src="assets/picks.js?v=1124u"></script>
-<script src="assets/i18n.js?v=1124u"></script>
-<script src="assets/site.js?v=1124u"></script>
-<script src="assets/games.js?v=1124u"></script>
-<script src="assets/deck.js?v=1124u"></script>
-<script src="assets/coloring.js?v=1124u"></script>
-<script src="assets/motion.js?v=1124u"></script>
-</body>
-</html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer=""></script>
+<script src="assets/data.js?v=1124v"></script>
+<script src="assets/picks.js?v=1124v"></script>
+<script src="assets/i18n.js?v=1124v"></script>
+<script src="assets/site.js?v=1124v"></script>
+<script src="assets/games.js?v=1124v"></script>
+<script src="assets/deck.js?v=1124v"></script>
+<script src="assets/coloring.js?v=1124v"></script>
+<script src="assets/motion.js?v=1124v"></script>
+
+
+</body></html>
