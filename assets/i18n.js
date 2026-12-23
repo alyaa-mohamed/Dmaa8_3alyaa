@@ -154,3 +154,5 @@ Object.assign(T.en, {"play.stickers.lede":"{stk} original دماغ عليا stic
 Object.assign(T.ar, {"play.stickers.lede":"{stk} ستيكر من دماغ عليا في ٤ مجموعات. دوس على أي واحد تشوفه كبير، نزّله، أو نزّل الباكدج كلها… اطبعها والزقها في أي حتة.","play.dlall":"نزّل الـ {stk} مرة واحدة (ZIP)","play.dl":"نزّل"});
 Object.assign(T.en, {"play.more":"Show more ({n} left)"});
 Object.assign(T.ar, {"play.more":"اعرض أكتر (فاضل {n})"});
+Object.assign(T.en, {"play.color.title":"Colour me in","play.color.lede":"12 mandalas, each one different. Pick a colour, then tap any piece to fill it."});
+Object.assign(T.ar, {"play.color.title":"لوّن الدماغ","play.color.lede":"١٢ ماندالا، كل واحدة شكل مختلف. اختار لون ودوس على أي حتة تتلوّن."});
