@@ -6,7 +6,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 /* numbers come from STATS (data.js) only: {years} {projects} {markets} in any text */
 const statVal = k => { const v = String((typeof STATS !== "undefined" && STATS[k]) || ""); return lang === "ar" ? v.replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]).replace(/^(.+)\+$/, "+$1") : v.replace(/^\+(.+)$/, "$1+"); };
-const fillStats = s => String(s).replace(/\{(years|projects|markets)\}/g, (_, k) => statVal(k));
+const fillStats = s => String(s).replace(/\{(years|projects|markets)\}/g, (_, k) => statVal(k)).replace(/\{stk\}/g, () => { const n = typeof STICKERS !== "undefined" ? STICKERS.length : ""; return lang === "ar" ? String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) : n; });
 const t = k => fillStats((T[lang] && T[lang][k]) || T.en[k] || k);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const PAGE = document.body.dataset.page;
@@ -343,7 +343,66 @@ function drawIcon(x, name, cx, cy, s, fg, ac) {
     x.fillStyle = "#fbf9f6"; x.beginPath(); x.moveTo(-s * .12, h * .56); x.lineTo(s * .12, h * .56); x.lineTo(0, h); x.closePath(); x.fill(); x.stroke(); x.restore();
   } else if (name === "star") {
     x.fillStyle = ac; x.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? s * .22 : s * .5, a = -Math.PI / 2 + i * Math.PI / 5; x.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a)); } x.closePath(); x.fill(); x.lineWidth = s * .05; x.stroke();
-  } else if (name === "spark") { spark(x, cx, cy, h, ac); spark(x, cx + s * .45, cy - s * .35, h * .35, ac); }
+  } else if (name === "spark") { spark(x, cx, cy, h, ac); spark(x, cx + s * .45, cy - s * .35, h * .35, ac);
+  } else {
+    // newer icons: white or bright fills with an ink outline, so they read on light and dark stickers
+    const K = "#1a1917", Wt = "#fbf9f6"; x.strokeStyle = K; x.lineWidth = s * .065;
+    const fillStroke = () => { x.fill(); x.stroke(); };
+    if (name === "crown") {
+      x.fillStyle = "#fe6bc7"; x.beginPath(); x.moveTo(cx - h, cy + h * .55); x.lineTo(cx - h, cy - h * .45); x.lineTo(cx - h * .45, cy); x.lineTo(cx, cy - h * .7); x.lineTo(cx + h * .45, cy); x.lineTo(cx + h, cy - h * .45); x.lineTo(cx + h, cy + h * .55); x.closePath(); fillStroke();
+      x.fillStyle = Wt; [[-h, -h * .45], [0, -h * .7], [h, -h * .45]].forEach(([a, b]) => { x.beginPath(); x.arc(cx + a, cy + b - s * .02, s * .07, 0, Math.PI * 2); fillStroke(); });
+    } else if (name === "chat") {
+      x.fillStyle = Wt; x.beginPath(); x.roundRect(cx - h, cy - h * .7, s, s * .7, s * .3); x.moveTo(cx - h * .3, cy + h * .62); x.lineTo(cx - h * .8, cy + h * 1.05); x.lineTo(cx - h * .7, cy + h * .45); fillStroke();
+      x.fillStyle = K; [-1, 0, 1].forEach(k => { x.beginPath(); x.arc(cx + k * s * .24, cy - h * .05, s * .07, 0, Math.PI * 2); x.fill(); });
+    } else if (name === "mic") {
+      x.fillStyle = Wt; x.beginPath(); x.roundRect(cx - s * .2, cy - h, s * .4, s * .62, s * .2); fillStroke();
+      x.strokeStyle = "#9e82fe"; x.lineWidth = s * .045; for (let k = 1; k < 4; k++) { x.beginPath(); x.moveTo(cx - s * .2, cy - h + k * s * .14); x.lineTo(cx + s * .2, cy - h + k * s * .14); x.stroke(); }
+      x.strokeStyle = K; x.lineWidth = s * .065; x.beginPath(); x.arc(cx, cy - s * .08, s * .32, .1 * Math.PI, .9 * Math.PI); x.moveTo(cx, cy + s * .24); x.lineTo(cx, cy + h); x.moveTo(cx - s * .18, cy + h); x.lineTo(cx + s * .18, cy + h); x.stroke();
+    } else if (name === "trophy") {
+      x.fillStyle = "#f5b82e"; x.beginPath(); x.moveTo(cx - s * .32, cy - h); x.lineTo(cx + s * .32, cy - h); x.quadraticCurveTo(cx + s * .32, cy + s * .12, cx, cy + s * .16); x.quadraticCurveTo(cx - s * .32, cy + s * .12, cx - s * .32, cy - h); fillStroke();
+      x.beginPath(); x.arc(cx - s * .34, cy - s * .26, s * .14, .5 * Math.PI, 1.5 * Math.PI, false); x.moveTo(cx + s * .34, cy - s * .4); x.arc(cx + s * .34, cy - s * .26, s * .14, 1.5 * Math.PI, .5 * Math.PI, false); x.stroke();
+      x.beginPath(); x.rect(cx - s * .06, cy + s * .16, s * .12, s * .16); fillStroke(); x.beginPath(); x.roundRect(cx - s * .24, cy + s * .32, s * .48, s * .16, s * .04); fillStroke();
+    } else if (name === "nib") {
+      x.save(); x.translate(cx, cy); x.rotate(-Math.PI / 5);
+      x.fillStyle = K; x.beginPath(); x.moveTo(0, h); x.lineTo(-s * .2, -s * .02); x.quadraticCurveTo(-s * .2, -s * .22, 0, -s * .26); x.quadraticCurveTo(s * .2, -s * .22, s * .2, -s * .02); x.closePath(); x.fill();
+      x.fillStyle = "#9e82fe"; x.beginPath(); x.roundRect(-s * .16, -h, s * .32, s * .26, s * .05); fillStroke();
+      x.strokeStyle = Wt; x.lineWidth = s * .035; x.beginPath(); x.moveTo(0, -s * .1); x.lineTo(0, h * .85); x.stroke(); x.fillStyle = Wt; x.beginPath(); x.arc(0, -s * .1, s * .045, 0, Math.PI * 2); x.fill(); x.restore();
+    } else if (name === "palette") {
+      x.fillStyle = Wt; x.beginPath(); x.moveTo(cx, cy - h); x.bezierCurveTo(cx + s * .62, cy - h, cx + s * .62, cy + h * .9, cx + s * .05, cy + h * .9); x.bezierCurveTo(cx - s * .2, cy + h * .9, cx - s * .1, cy + s * .2, cx - s * .3, cy + s * .25); x.bezierCurveTo(cx - s * .6, cy + s * .3, cx - s * .6, cy - h, cx, cy - h); fillStroke();
+      [["#fe6bc7", -.2, -.25], ["#9e82fe", .05, -.32], ["#fe7919", .28, -.15], ["#ffe27a", .28, .14], ["#7cc4ff", -.28, .02]].forEach(([c, a, b]) => { x.fillStyle = c; x.beginPath(); x.arc(cx + a * s, cy + b * s, s * .085, 0, Math.PI * 2); x.fill(); });
+    } else if (name === "brain") {
+      x.fillStyle = "#f4dbe7"; x.beginPath(); [[-.24, -.14, .24], [.02, -.26, .24], [.26, -.12, .24], [-.22, .14, .22], [.22, .14, .22], [0, .06, .24]].forEach(([a, b, rr]) => { x.moveTo(cx + a * s + rr * s, cy + b * s); x.arc(cx + a * s, cy + b * s, rr * s, 0, Math.PI * 2); }); x.fill();
+      x.beginPath(); x.moveTo(cx, cy - h * .9); x.lineTo(cx, cy + h * .7); x.moveTo(cx - s * .36, cy - s * .05); x.quadraticCurveTo(cx - s * .2, cy - s * .2, cx - s * .1, cy); x.moveTo(cx + s * .36, cy - s * .02); x.quadraticCurveTo(cx + s * .2, cy + s * .14, cx + s * .1, cy - s * .08); x.stroke();
+      x.beginPath(); x.ellipse(cx, cy - s * .04, s * .5, s * .42, 0, 0, Math.PI * 2); x.stroke();
+    } else if (name === "cup") {
+      x.fillStyle = Wt; x.beginPath(); x.moveTo(cx - s * .36, cy - s * .1); x.lineTo(cx + s * .26, cy - s * .1); x.lineTo(cx + s * .2, cy + s * .28); x.quadraticCurveTo(cx - s * .05, cy + s * .38, cx - s * .3, cy + s * .28); x.closePath(); fillStroke();
+      x.beginPath(); x.arc(cx + s * .3, cy + s * .04, s * .11, -.5 * Math.PI, .5 * Math.PI); x.stroke();
+      x.beginPath(); x.ellipse(cx - s * .04, cy + s * .4, s * .46, s * .08, 0, 0, Math.PI * 2); fillStroke();
+      x.lineWidth = s * .05; x.beginPath(); [-.14, .04].forEach(a => { x.moveTo(cx + a * s, cy - s * .2); x.bezierCurveTo(cx + a * s - s * .1, cy - s * .32, cx + a * s + s * .1, cy - s * .38, cx + a * s, cy - h); }); x.stroke();
+    } else if (name === "clock") {
+      x.fillStyle = Wt; x.beginPath(); x.arc(cx, cy, h * .92, 0, Math.PI * 2); fillStroke();
+      x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx, cy - h * .58); x.moveTo(cx, cy); x.lineTo(cx + h * .42, cy + h * .18); x.stroke();
+      x.fillStyle = K; x.beginPath(); x.arc(cx, cy, s * .05, 0, Math.PI * 2); x.fill();
+    } else if (name === "glasses") {
+      x.fillStyle = K; [-1, 1].forEach(k => { x.beginPath(); x.roundRect(cx + k * s * .27 - s * .23, cy - s * .16, s * .46, s * .32, [s * .06, s * .06, s * .16, s * .16]); x.fill(); });
+      x.lineWidth = s * .07; x.beginPath(); x.moveTo(cx - s * .06, cy - s * .08); x.quadraticCurveTo(cx, cy - s * .14, cx + s * .06, cy - s * .08); x.moveTo(cx - s * .5, cy - s * .12); x.lineTo(cx - s * .56, cy - s * .2); x.moveTo(cx + s * .5, cy - s * .12); x.lineTo(cx + s * .56, cy - s * .2); x.stroke();
+      x.strokeStyle = Wt; x.lineWidth = s * .04; x.beginPath(); x.moveTo(cx - s * .4, cy - s * .08); x.lineTo(cx - s * .32, cy - s * .08); x.moveTo(cx + s * .14, cy - s * .08); x.lineTo(cx + s * .22, cy - s * .08); x.stroke();
+    } else if (name === "hat") {
+      x.fillStyle = "#9e82fe"; x.beginPath(); x.moveTo(cx - h, cy + s * .12); x.quadraticCurveTo(cx - s * .3, cy - h, cx, cy - h * .95); x.lineTo(cx, cy + s * .12); x.closePath(); fillStroke();
+      x.fillStyle = "#fe7919"; x.beginPath(); x.moveTo(cx + h, cy + s * .12); x.quadraticCurveTo(cx + s * .3, cy - h, cx, cy - h * .95); x.lineTo(cx, cy + s * .12); x.closePath(); fillStroke();
+      x.fillStyle = Wt; x.beginPath(); x.moveTo(cx - s * .3, cy + s * .12); x.lineTo(cx, cy - h * .6); x.lineTo(cx + s * .3, cy + s * .12); x.closePath(); fillStroke();
+      x.fillStyle = "#9e82fe"; x.beginPath(); x.roundRect(cx - h * 1.04, cy + s * .1, s * 1.04, s * .16, s * .08); fillStroke();
+      x.fillStyle = "#fe6bc7"; x.beginPath(); x.arc(cx, cy - h * .95, s * .07, 0, Math.PI * 2); fillStroke();
+    } else if (name === "spade") {
+      x.save(); x.translate(cx, cy); x.rotate(-.18); x.fillStyle = Wt; x.beginPath(); x.roundRect(-s * .3, -h, s * .6, s, s * .08); fillStroke();
+      x.fillStyle = K; x.font = `${s * .5}px "Readex Pro", sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("♠", 0, s * .02);
+      x.fillStyle = "#9e82fe"; x.beginPath(); x.moveTo(-s * .2, -h * .82); x.lineTo(-s * .14, -h * .7); x.lineTo(-s * .2, -h * .58); x.lineTo(-s * .26, -h * .7); x.closePath(); x.fill(); x.restore();
+    } else if (name === "smiley") {
+      x.fillStyle = "#ffe27a"; x.beginPath(); x.arc(cx, cy, h * .92, 0, Math.PI * 2); fillStroke();
+      x.fillStyle = K; x.beginPath(); x.arc(cx - s * .15, cy - s * .1, s * .05, 0, Math.PI * 2); x.arc(cx + s * .15, cy - s * .1, s * .05, 0, Math.PI * 2); x.fill();
+      x.beginPath(); x.arc(cx, cy + s * .02, s * .22, .15 * Math.PI, .85 * Math.PI); x.stroke();
+    }
+  }
   x.restore();
 }
 function drawSticker(st) {
@@ -363,7 +422,7 @@ function drawSticker(st) {
   if (st.icon) {
     const wide = st.shape === "pill" || st.shape === "ticket";
     if (wide) { drawIcon(x, st.icon, 120, 300, 110, st.fg, ac); box = [box[0] - 150, box[1]]; }
-    else { const is = st.shape === "arch" ? 80 : 88; const iy = st.shape === "arch" ? 215 : st.shape === "bubble" ? 140 : cy - 118; drawIcon(x, st.icon, 300, iy, is, st.fg, ac); cy = st.shape === "arch" ? 410 : st.shape === "bubble" ? 290 : cy + 50; box = [box[0], box[1] * .68]; }
+    else { const big = /^(crown|chat|mic|trophy|nib|palette|brain|cup|clock|glasses|hat|spade|smiley)$/.test(st.icon); const is = (st.shape === "arch" ? 78 : 82) * (big ? 1.25 : 1); const iy = st.shape === "arch" ? 212 : st.shape === "bubble" ? 132 : cy - (big ? 128 : 122); drawIcon(x, st.icon, 300, iy, is, st.fg, ac); cy = st.shape === "arch" ? 405 : st.shape === "bubble" ? 282 : cy + 44; box = [box[0], box[1] * .74]; }
   }
   const isAr = l => /[؀-ۿ]/.test(l);
   const fontFor = (l, px) => isAr(l) ? `700 ${px}px Marhey, sans-serif` : `800 ${px}px "Bricolage Grotesque", sans-serif`;
@@ -373,7 +432,7 @@ function drawSticker(st) {
   const cx = st.icon && (st.shape === "pill" || st.shape === "ticket") ? 360 : 300;
   let y = cy - total / 2;
   x.fillStyle = st.fg; x.textAlign = "center"; x.textBaseline = "middle";
-  lines.forEach((l, i) => { const h = sizes[i] * 1.08; x.font = fontFor(l, sizes[i]); x.direction = isAr(l) ? "rtl" : "ltr"; x.fillText(l, cx, y + h / 2 + (isAr(l) ? sizes[i] * .06 : 0)); y += h; });
+  lines.forEach((l, i) => { const h = sizes[i] * 1.08; x.font = fontFor(l, sizes[i]); x.fillStyle = st.hl && i === lines.length - 1 && lines.length > 1 ? st.hl : st.fg; x.direction = isAr(l) ? "rtl" : "ltr"; x.fillText(l, cx, y + h / 2 + (isAr(l) ? sizes[i] * .06 : 0)); y += h; });
   // little sparkles for joy
   if (!st.icon && !st.ring) { spark(x, 470, 150, 22, ac); spark(x, 135, 455, 15, ac); }
   return cv;
@@ -393,8 +452,17 @@ async function renderStickers() {
     try { await Promise.race([Promise.all([document.fonts.load('700 60px Marhey', 'دماغ'), document.fonts.load('800 60px "Bricolage Grotesque"', 'idea')]), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
     STICKERS.forEach(st => stkCache.push(drawSticker(st)));
   }
-  box.innerHTML = stkCache.map((cv, i) => STICKERS[i].cat === stkCat || stkCat === "all" ? `<figure class="stk"><img src="${cv.toDataURL("image/png")}" alt="${esc(STICKERS[i].t.replace(/\n/g, " "))}" width="300" height="300"><button class="dl-one" data-stk="${i}" aria-label="${esc(t("play.dl"))} ${i + 1}">↓</button></figure>` : "").join("");
+  box.innerHTML = stkCache.map((cv, i) => STICKERS[i].cat === stkCat || stkCat === "all" ? `<figure class="stk"><button class="stk-view" type="button" data-stkview="${i}" aria-label="${esc(STICKERS[i].t.replace(/\n/g, " "))}"><img src="${cv.toDataURL("image/png")}" alt="${esc(STICKERS[i].t.replace(/\n/g, " "))}" width="300" height="300"></button><button class="dl-one" type="button" data-stk="${i}" aria-label="${esc(t("play.dl"))} ${i + 1}">↓</button></figure>` : "").join("");
 }
+function stkPreview(i) {
+  let m = $("#stkModal");
+  if (!m) { m = document.createElement("div"); m.id = "stkModal"; m.className = "stk-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); document.body.appendChild(m); }
+  const lbl = STICKERS[i].t.replace(/\n/g, " ");
+  m.innerHTML = `<div class="stk-box"><button class="offer-x" type="button" data-stkclose aria-label="✕">✕</button><img src="${stkCache[i].toDataURL("image/png")}" alt="${esc(lbl)}" width="600" height="600"><p dir="auto">${esc(lbl)}</p><button class="btn btn-hot" type="button" data-stk="${i}">${esc(t("play.dl"))} PNG ↓</button></div>`;
+  requestAnimationFrame(() => m.classList.add("open"));
+  m.querySelector("[data-stk]").focus();
+}
+function stkClose() { const m = $("#stkModal"); if (m) { m.classList.remove("open"); setTimeout(() => m.remove(), 250); } }
 async function downloadSticker(i) { stkCache[i].toBlob(b => downloadBlob(b, stkName(i)), "image/png"); }
 async function downloadAllStickers(btn) {
   btn.disabled = true;
@@ -472,10 +540,12 @@ document.addEventListener("click", e => {
   if (e.target.closest("#offerClose") || e.target.closest("#offerX") || e.target.id === "offerModal") { closeOffer(); return; }
   const sc = e.target.closest("[data-stkcat]"); if (sc) { stkCat = sc.dataset.stkcat; renderStickers(); return; }
   const sk = e.target.closest("[data-stk]"); if (sk) { downloadSticker(+sk.dataset.stk); return; }
+  const sv = e.target.closest("[data-stkview]"); if (sv) { stkPreview(+sv.dataset.stkview); return; }
+  if (e.target.closest("[data-stkclose]") || e.target.id === "stkModal") { stkClose(); return; }
   const sa = e.target.closest("#stkAll"); if (sa) { downloadAllStickers(sa); return; }
   if (e.target.closest("#sudokuNew")) { sIdx = (sIdx + 1) % SUDOKU.length; renderSudoku(); return; }
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeOffer(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeOffer(); stkClose(); } });
 document.addEventListener("input", e => {
   if (e.target.matches("#sudoku input")) {
     e.target.value = e.target.value.replace(/[^1-4]/g, "").slice(0, 1);

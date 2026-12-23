@@ -149,3 +149,6 @@ Object.assign(T.ar, {
   "tf.name":"الاسم","tf.role":"الوظيفة / البراند","tf.text":"رأيك في الشغل مع عليا","tf.ok":"أوافق إن رأيي يتنشر باسمي على موقع عليا",
   "tf.send":"ابعت","tf.mail":"مش معاك واتساب؟ ابعته بالإيميل","tf.need":"علّم على خانة الموافقة الأول.","tf.fill":"اكتب اسمك ورأيك الأول.","tf.sent":"شكرًا! واتساب اتفتح ورأيك جاهز، دوس إرسال بس."
 });
+
+Object.assign(T.en, {"play.stickers.lede":"{stk} original دماغ عليا stickers in four sets. Tap one to see it big, grab it, or take the whole pack — print them and stick them anywhere.","play.dlall":"Download all {stk} (ZIP)","play.dl":"Download"});
+Object.assign(T.ar, {"play.stickers.lede":"{stk} ستيكر من دماغ عليا في ٤ مجموعات. دوس على أي واحد تشوفه كبير، نزّله، أو نزّل الباكدج كلها… اطبعها والزقها في أي حتة.","play.dlall":"نزّل الـ {stk} مرة واحدة (ZIP)","play.dl":"نزّل"});

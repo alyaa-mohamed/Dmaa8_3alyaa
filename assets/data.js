@@ -396,13 +396,29 @@ const STICKERS = [
  {cat:"design", t:"الديدلاين\nبكرة 😅", shape:"ticket", bg:INK, fg:PINK, ac:ORANGE},
  {cat:"design", t:"بريف واضح\nشغل حلو", shape:"square", bg:ORANGE, fg:INK, ac:CREAM, ring:true},
  {cat:"design", t:"خليه\nيتنفّس", shape:"arch", bg:PEACH, fg:INK, ac:PURPLE, icon:"spark"},
- {cat:"joy", t:"شاي\nوفكرة", shape:"flower", bg:CREAM, fg:INK, ac:ORANGE, icon:"sun"},
+ {cat:"joy", t:"شاي\nوفكرة", shape:"flower", bg:CREAM, fg:INK, ac:ORANGE, hl:ORANGE},
  {cat:"joy", t:"كمّل،\nإنت قريب", shape:"pill", bg:PURPLE, fg:CREAM, ac:PINK},
  {cat:"joy", t:"إنت\nجامد", shape:"star", bg:ORANGE, fg:INK, ac:CREAM},
  {cat:"words", t:"فكّر برّه\nالصندوق", shape:"bubble", bg:PINK, fg:INK, ac:CREAM, icon:"bulb"},
- {cat:"games", t:"كش\nملك", shape:"square", bg:INK, fg:CREAM, ac:PINK, icon:"cards", ring:true},
+ {cat:"games", t:"اسحب\nواكسب", shape:"square", bg:CREAM, fg:INK, ac:ORANGE, hl:ORANGE, icon:"spade"},
  {cat:"design", t:"المسافات\nمهمة", shape:"ticket", bg:LILAC, fg:INK, ac:PURPLE},
- {cat:"joy", t:"يوم\nحلو", shape:"circle", bg:PEACH, fg:INK, ac:ORANGE, icon:"sun"}
+ {cat:"joy", t:"يوم\nحلو", shape:"circle", bg:PEACH, fg:INK, ac:ORANGE, hl:ORANGE},
+ // ——— جديد 2026-12-24 (hl = لون السطر الأخير) ———
+ {cat:"words", t:"أنا اللي\nرسمتها", shape:"star", bg:PINK, fg:INK, ac:CREAM, icon:"pencil"},
+ {cat:"words", t:"فكرة؟\nعندي", shape:"bubble", bg:PURPLE, fg:INK, ac:CREAM, icon:"bulb"},
+ {cat:"words", t:"مش ترند،\nأنا الأساس", shape:"square", bg:INK, fg:CREAM, ac:PINK, hl:PINK, icon:"crown", ring:true},
+ {cat:"words", t:"سؤالك\nحلو", shape:"circle", bg:ORANGE, fg:INK, ac:CREAM, icon:"chat"},
+ {cat:"games", t:"الجوكر\nمعايا", shape:"circle", bg:INK, fg:CREAM, ac:ORANGE, hl:ORANGE, icon:"hat", ring:true},
+ {cat:"games", t:"قول\nالإفيه", shape:"arch", bg:PURPLE, fg:INK, ac:CREAM, icon:"mic"},
+ {cat:"games", t:"دوري\nأكسب", shape:"heart", bg:PINK, fg:INK, ac:CREAM, hl:CREAM, icon:"trophy"},
+ {cat:"design", t:"اللوجو\nتمام كده", shape:"square", bg:CREAM, fg:INK, ac:ORANGE, hl:ORANGE, icon:"nib"},
+ {cat:"design", t:"ألواني\nبتتكلم", shape:"flower", bg:ORANGE, fg:INK, ac:CREAM, hl:CREAM, icon:"palette"},
+ {cat:"design", t:"دي مش غلطة،\nدي ستايل", shape:"bubble", bg:INK, fg:CREAM, ac:PINK, hl:PINK},
+ {cat:"design", t:"كبّر\nدماغك", shape:"circle", bg:LILAC, fg:INK, ac:PURPLE, icon:"brain"},
+ {cat:"joy", t:"شاي بلبن\nوروقان", shape:"flower", bg:CREAM, fg:INK, ac:ORANGE, hl:ORANGE, icon:"cup"},
+ {cat:"joy", t:"لسه بدري\nعليك", shape:"square", bg:PINK, fg:INK, ac:CREAM, hl:CREAM, icon:"clock", ring:true},
+ {cat:"joy", t:"مزاجي\nرايق", shape:"circle", bg:ORANGE, fg:INK, ac:CREAM, icon:"glasses", ring:true},
+ {cat:"joy", t:"اضحك، الصورة\nحلوة", shape:"bubble", bg:PURPLE, fg:INK, ac:CREAM, icon:"smiley"}
 ];
 const STICKER_CATS = [
  {id:"all", en:"All", ar:"الكل"},
