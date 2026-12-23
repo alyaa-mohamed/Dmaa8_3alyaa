@@ -1246,3 +1246,4 @@ html{scroll-padding-top:110px}
 .stk-box p{margin:0;font-family:"Marhey","Alexandria",sans-serif;font-weight:600;font-size:18px;color:var(--paper);text-align:center}
 @media (max-width:620px){.dl-one{width:36px;height:36px;font-size:16px}}
 .stk-box .offer-x{color:var(--paper);background:rgba(251,249,246,.1)}
+.stk-more-row{gap:12px;flex-wrap:wrap}

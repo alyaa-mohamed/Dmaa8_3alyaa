@@ -290,7 +290,8 @@ function sendRec(e) {
 /* stickers: drawn on canvas with the site fonts, exported as transparent PNGs */
 const STK_SIZE = 600;
 const stkCache = [];
-let stkCat = "all";
+let stkCat = "all", stkShown = 0;
+const STK_STEP = () => (innerWidth < 620 ? 9 : innerWidth < 980 ? 12 : 15);
 function stkPath(shape) {
   const p = new Path2D(), S = STK_SIZE, c = S / 2;
   if (shape === "circle") p.arc(c, c, 255, 0, Math.PI * 2);
@@ -452,7 +453,11 @@ async function renderStickers() {
     try { await Promise.race([Promise.all([document.fonts.load('700 60px Marhey', 'دماغ'), document.fonts.load('800 60px "Bricolage Grotesque"', 'idea')]), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
     STICKERS.forEach(st => stkCache.push(drawSticker(st)));
   }
-  box.innerHTML = stkCache.map((cv, i) => STICKERS[i].cat === stkCat || stkCat === "all" ? `<figure class="stk"><button class="stk-view" type="button" data-stkview="${i}" aria-label="${esc(STICKERS[i].t.replace(/\n/g, " "))}"><img src="${cv.toDataURL("image/png")}" alt="${esc(STICKERS[i].t.replace(/\n/g, " "))}" width="300" height="300"></button><button class="dl-one" type="button" data-stk="${i}" aria-label="${esc(t("play.dl"))} ${i + 1}">↓</button></figure>` : "").join("");
+  const list = stkCache.map((cv, i) => i).filter(i => STICKERS[i].cat === stkCat || stkCat === "all");
+  if (!stkShown) stkShown = STK_STEP();
+  if (list.length - stkShown <= 3) stkShown = list.length;   // no lonely last row behind a button
+  box.innerHTML = list.slice(0, stkShown).map(i => { const cv = stkCache[i], lbl = esc(STICKERS[i].t.replace(/\n/g, " ")); return `<figure class="stk"><button class="stk-view" type="button" data-stkview="${i}" aria-label="${lbl}"><img src="${cv.toDataURL("image/png")}" alt="${lbl}" width="300" height="300"></button><button class="dl-one" type="button" data-stk="${i}" aria-label="${esc(t("play.dl"))} ${i + 1}">↓</button></figure>`; }).join("");
+  const more = $("#stkMore"); if (more) { const left = list.length - Math.min(stkShown, list.length); more.hidden = left <= 0; more.querySelector("span").textContent = t("play.more").replace("{n}", lang === "ar" ? String(left).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) : left); }
 }
 function stkPreview(i) {
   let m = $("#stkModal");
@@ -538,7 +543,8 @@ document.addEventListener("click", e => {
   const pg = e.target.closest("[data-pg]"); if (pg) { pickGroup = pg.dataset.pg; renderShelf(); return; }
   if (e.target.closest("#sudokuCheck")) { const ok = sudokuOK(sudokuValues()); $("#sudokuMsg").textContent = ok ? t("play.ok") : t("play.no"); if (ok) showOffer(); return; }
   if (e.target.closest("#offerClose") || e.target.closest("#offerX") || e.target.id === "offerModal") { closeOffer(); return; }
-  const sc = e.target.closest("[data-stkcat]"); if (sc) { stkCat = sc.dataset.stkcat; renderStickers(); return; }
+  const sc = e.target.closest("[data-stkcat]"); if (sc) { stkCat = sc.dataset.stkcat; stkShown = 0; renderStickers(); return; }
+  if (e.target.closest("#stkMore")) { stkShown += STK_STEP(); renderStickers(); return; }
   const sk = e.target.closest("[data-stk]"); if (sk) { downloadSticker(+sk.dataset.stk); return; }
   const sv = e.target.closest("[data-stkview]"); if (sv) { stkPreview(+sv.dataset.stkview); return; }
   if (e.target.closest("[data-stkclose]") || e.target.id === "stkModal") { stkClose(); return; }
