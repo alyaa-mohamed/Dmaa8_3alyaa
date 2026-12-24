@@ -76,7 +76,7 @@ Object.assign(T.en, {
   "play.notes.title":"Designer notes","play.notes.lede":"Tap a card to flip it.",
   "deck.title":"The دماغ عليا deck","deck.lede":"54 cards with normal numbers, so you can play any card game. Each card has a word, a “guess the film” from emojis and a hint — miss it, and you do something weird. Flip it for a question and the answer. Pull the lucky card… and you get a reward.","deck.guide":"How to play 📖","deck.draw":"Pull a card","deck.flip":"Flip the card 🔄","deck.left":"{n} cards left in the deck","deck.start":"Pull your first card 👇","deck.done":"Deck finished! Shuffling again 🔀","deck.order":"Want it printed? Message me 💬","deck.prev":"Previous card","deck.next":"Next card","rec.title":"Recommend me — I'll recommend you","rec.lede":"A designer's brain feeds on good things. Recommend me a place, a film, a song, a book — anything that makes you happy — and I'll recommend you something from mine. Deal? 🤝","rec.ph":"Your pick… and why you love it?","rec.name":"Your name (if you like)","rec.send":"Send it on WhatsApp 💬","rec.wa":"or send it on WhatsApp","rec.sent":"WhatsApp is open — just hit send 🙏","rec.listen":"Listen on YouTube","rec.today":"Today's line ☀️","rec.another":"One more 🎲","rec.tomorrow":"A new one every day — come back tomorrow 🌙","rec.go":"Today's line is waiting 👇","rec.fail":"Couldn't send from here — use WhatsApp instead 👇","rec.mine":"And here's mine:","rec.soon":"My picks are on their way… 👀","rec.count":"picks of mine — take a look 👇","rec.all":"All","rec.watch":"Still on my watchlist 👀","rec.empty":"Write your pick first ✍️","rec.msg":"A recommendation for دماغ عليا 💌",
   "play.lists.title":"My lists","play.lists.lede":"Write anything. It's saved on your device only.","play.lists.ph":"Write here…","play.lists.saved":"Saved on this device",
-  "play.stickers.title":"Stickers — a small gift","play.stickers.lede":"50 original دماغ عليا stickers in four sets. Grab one, or the whole pack — print them and stick them anywhere.","play.dl":"Download","play.dlall":"Download all 50 (ZIP)"
+  "play.stickers.title":"Stickers — a small gift","play.stickers.lede":"50 original دماغ عليا stickers in five sets. Grab one, or the whole pack — print them and stick them anywhere.","play.dl":"Download","play.dlall":"Download all 50 (ZIP)"
 });
 Object.assign(T.ar, {
   "nav.home":"الرئيسية","nav.play":"الملعب","nav.contact":"تواصل","nav.menu":"القائمة","nav.about":"دماغ عليا",
@@ -150,8 +150,8 @@ Object.assign(T.ar, {
   "tf.send":"ابعت","tf.mail":"مش معاك واتساب؟ ابعته بالإيميل","tf.need":"علّم على خانة الموافقة الأول.","tf.fill":"اكتب اسمك ورأيك الأول.","tf.sent":"شكرًا! واتساب اتفتح ورأيك جاهز، دوس إرسال بس."
 });
 
-Object.assign(T.en, {"play.stickers.lede":"{stk} original دماغ عليا stickers in four sets. Tap one to see it big, grab it, or take the whole pack — print them and stick them anywhere.","play.dlall":"Download all {stk} (ZIP)","play.dl":"Download"});
-Object.assign(T.ar, {"play.stickers.lede":"{stk} ستيكر من دماغ عليا في ٤ مجموعات. دوس على أي واحد تشوفه كبير، نزّله، أو نزّل الباكدج كلها… اطبعها والزقها في أي حتة.","play.dlall":"نزّل الـ {stk} مرة واحدة (ZIP)","play.dl":"نزّل"});
+Object.assign(T.en, {"play.stickers.lede":"{stk} original دماغ عليا stickers in five sets. Tap one to see it big, grab it, or take the whole pack — print them and stick them anywhere.","play.dlall":"Download all {stk} (ZIP)","play.dl":"Download"});
+Object.assign(T.ar, {"play.stickers.lede":"{stk} ستيكر من دماغ عليا في ٥ مجموعات. دوس على أي واحد تشوفه كبير، نزّله، أو نزّل الباكدج كلها… اطبعها والزقها في أي حتة.","play.dlall":"نزّل الـ {stk} مرة واحدة (ZIP)","play.dl":"نزّل"});
 Object.assign(T.en, {"play.more":"Show more ({n} left)"});
 Object.assign(T.ar, {"play.more":"اعرض أكتر (فاضل {n})"});
 Object.assign(T.en, {"play.color.title":"Colour me in","play.color.lede":"12 mandalas, each one different. Pick a colour, then tap any piece to fill it."});
@@ -164,7 +164,7 @@ Object.assign(T.en, {
   "diff.title":"What the market sells — and what dmaa8 alyaa brings","diff.b":"dmaa8 alyaa",
   "home.brain.cta":"Meet dmaa8 alyaa","home.play.copy":"Card games, a tiny sudoku, designer notes, a colouring page and stickers — the dmaa8 alyaa playground.",
   "play.title":"The dmaa8 alyaa playground","deck.title":"Alyaa's deck","rec.msg":"A recommendation for Alyaa 💌",
-  "play.stickers.lede":"{stk} original dmaa8 alyaa stickers in four sets. Tap one to see it big, grab it, or take the whole pack — print them and stick them anywhere.",
+  "play.stickers.lede":"{stk} original dmaa8 alyaa stickers in five sets. Tap one to see it big, grab it, or take the whole pack — print them and stick them anywhere.",
   "notes3.more":"The rest is in dmaa8 alyaa","brand.mark":"dmaa8 alyaa",
   "foot.about":"Alyaa Mohamed, Senior Graphic Designer in Cairo, Egypt: brand identity, social media, campaigns and motion for brands across Egypt and the Gulf.",
   "foot.mark":"dmaa8 alyaa",

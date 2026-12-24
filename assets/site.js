@@ -6,7 +6,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 /* numbers come from STATS (data.js) only: {years} {projects} {markets} in any text */
 const statVal = k => { const v = String((typeof STATS !== "undefined" && STATS[k]) || ""); return lang === "ar" ? v.replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]).replace(/^(.+)\+$/, "+$1") : v.replace(/^\+(.+)$/, "$1+"); };
-const fillStats = s => String(s).replace(/\{(years|projects|markets)\}/g, (_, k) => statVal(k)).replace(/\{stk\}/g, () => { const n = typeof STICKERS !== "undefined" ? STICKERS.length : ""; return lang === "ar" ? String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) : n; });
+const fillStats = s => String(s).replace(/\{(years|projects|markets)\}/g, (_, k) => statVal(k)).replace(/\{stk\}/g, () => { const n = typeof STICKER_ART !== "undefined" ? STICKER_ART.length : typeof STICKERS !== "undefined" ? STICKERS.length : ""; return lang === "ar" ? String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) : n; });
 const t = k => fillStats((T[lang] && T[lang][k]) || T.en[k] || k);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const PAGE = document.body.dataset.page;
@@ -443,38 +443,38 @@ function drawSticker(st) {
 }
 const stkName = i => `damagh-alya-sticker-${pad(i + 1)}.png`;
 function downloadBlob(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+/* stickers are Alyaa's final typography art (assets/stickers.js) */
+const ART = () => (typeof STICKER_ART !== "undefined" ? STICKER_ART : []);
+const stkSrc = (i, big) => `assets/stickers/${big ? "png/" : ""}${ART()[i].img}.${big ? "png" : "webp"}`;
+const stkLbl = i => ART()[i].t;
 async function renderAdStickers() {
   const box = $("#adStk"); if (!box || box.dataset.done) return; box.dataset.done = 1;
-  try { await Promise.race([Promise.all([document.fonts.load('700 60px Marhey', 'دماغ'), document.fonts.load('800 60px "Bricolage Grotesque"', 'idea')]), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
-  const pickT = ["زهقت؟\nالعب", "دورك!", "game on"];
-  box.innerHTML = pickT.map(tt => STICKERS.find(st => st.t === tt)).filter(Boolean).map(st => `<img src="${drawSticker(st).toDataURL("image/png")}" alt="" width="200" height="200">`).join("");
+  const want = ["زهقت؟ العب", "دورك!", "game on"];
+  box.innerHTML = want.map(tt => ART().findIndex(s => s.t === tt)).filter(i => i >= 0).map(i => `<img src="${stkSrc(i)}" alt="" width="200" height="200" loading="lazy" decoding="async">`).join("");
 }
 async function renderStickers() {
   const box = $("#stickers"); if (!box) return;
-  if ($("#stkCats")) $("#stkCats").innerHTML = STICKER_CATS.map(c => { const n = c.id === "all" ? STICKERS.length : STICKERS.filter(s => s.cat === c.id).length; return `<button class="chip" data-stkcat="${c.id}" aria-pressed="${c.id === stkCat}">${esc(c[lang])}<sup>${n}</sup></button>`; }).join("");
-  if (!stkCache.length) {
-    try { await Promise.race([Promise.all([document.fonts.load('700 60px Marhey', 'دماغ'), document.fonts.load('800 60px "Bricolage Grotesque"', 'idea')]), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
-    STICKERS.forEach(st => stkCache.push(drawSticker(st)));
-  }
-  const list = stkCache.map((cv, i) => i).filter(i => STICKERS[i].cat === stkCat || stkCat === "all");
+  const all = ART();
+  if ($("#stkCats")) $("#stkCats").innerHTML = STICKER_CATS.map(c => { const n = c.id === "all" ? all.length : all.filter(s => s.cat === c.id).length; return `<button class="chip" data-stkcat="${c.id}" aria-pressed="${c.id === stkCat}">${esc(c[lang])}<sup>${n}</sup></button>`; }).join("");
+  const list = all.map((s, i) => i).filter(i => all[i].cat === stkCat || stkCat === "all");
   if (!stkShown) stkShown = STK_STEP();
   if (list.length - stkShown <= 3) stkShown = list.length;   // no lonely last row behind a button
-  box.innerHTML = list.slice(0, stkShown).map(i => { const cv = stkCache[i], lbl = esc(STICKERS[i].t.replace(/\n/g, " ")); return `<figure class="stk"><button class="stk-view" type="button" data-stkview="${i}" aria-label="${lbl}"><img src="${cv.toDataURL("image/png")}" alt="${lbl}" width="300" height="300"></button><button class="dl-one" type="button" data-stk="${i}" aria-label="${esc(t("play.dl"))} ${i + 1}">↓</button></figure>`; }).join("");
+  box.innerHTML = list.slice(0, stkShown).map(i => { const lbl = esc(stkLbl(i)); return `<figure class="stk"><button class="stk-view" type="button" data-stkview="${i}" aria-label="${lbl}"><img src="${stkSrc(i)}" alt="${lbl}" width="300" height="300" loading="lazy" decoding="async"></button><button class="dl-one" type="button" data-stk="${i}" aria-label="${esc(t("play.dl"))} ${i + 1}">↓</button></figure>`; }).join("");
   const more = $("#stkMore"); if (more) { const left = list.length - Math.min(stkShown, list.length); more.hidden = left <= 0; more.querySelector("span").textContent = t("play.more").replace("{n}", lang === "ar" ? String(left).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) : left); }
 }
 function stkPreview(i) {
   let m = $("#stkModal");
   if (!m) { m = document.createElement("div"); m.id = "stkModal"; m.className = "stk-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); document.body.appendChild(m); }
-  const lbl = STICKERS[i].t.replace(/\n/g, " ");
-  m.innerHTML = `<div class="stk-box"><button class="offer-x" type="button" data-stkclose aria-label="✕">✕</button><img src="${stkCache[i].toDataURL("image/png")}" alt="${esc(lbl)}" width="600" height="600"><p dir="auto">${esc(lbl)}</p><button class="btn btn-hot" type="button" data-stk="${i}">${esc(t("play.dl"))} PNG ↓</button></div>`;
+  const lbl = stkLbl(i);
+  m.innerHTML = `<div class="stk-box"><button class="offer-x" type="button" data-stkclose aria-label="✕">✕</button><img src="${stkSrc(i, true)}" alt="${esc(lbl)}" width="600" height="600"><p dir="auto">${esc(lbl)}</p><button class="btn btn-hot" type="button" data-stk="${i}">${esc(t("play.dl"))} PNG ↓</button></div>`;
   requestAnimationFrame(() => m.classList.add("open"));
   m.querySelector("[data-stk]").focus();
 }
 function stkClose() { const m = $("#stkModal"); if (m) { m.classList.remove("open"); setTimeout(() => m.remove(), 250); } }
-async function downloadSticker(i) { stkCache[i].toBlob(b => downloadBlob(b, stkName(i)), "image/png"); }
+async function downloadSticker(i) { const r = await fetch(stkSrc(i, true)); downloadBlob(await r.blob(), stkName(i)); }
 async function downloadAllStickers(btn) {
   btn.disabled = true;
-  const blobs = await Promise.all(stkCache.map(cv => new Promise(r => cv.toBlob(r, "image/png"))));
+  const blobs = await Promise.all(ART().map((s, i) => fetch(stkSrc(i, true)).then(r => r.blob())));
   if (window.JSZip) {
     const zip = new JSZip(); blobs.forEach((b, i) => zip.file(stkName(i), b));
     downloadBlob(await zip.generateAsync({ type: "blob" }), "damagh-alya-stickers.zip");
