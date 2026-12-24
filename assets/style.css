@@ -1318,3 +1318,16 @@ html[dir="rtl"] .ss h3,html[dir="rtl"] .cs-step h2{font-size:clamp(18px,1.7vw,22
 html[dir="rtl"] .kwh-fan .kc b{font-size:clamp(14px,1.3vw,17px)}
 .card p.card-story{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 @media (max-width:620px){.card p.card-story{-webkit-line-clamp:3}}
+
+/* ===== English too: the same calm scale as the home page — nothing huge (2026-12-24) ===== */
+html[dir="ltr"] .h1,html[dir="ltr"] #services .h1,html[dir="ltr"] #experience .h1{font-size:clamp(34px,4.2vw,58px);line-height:1.05}
+html[dir="ltr"] .h2,html[dir="ltr"] .cv .h2,html[dir="ltr"] #lists .h2{font-size:clamp(28px,3.2vw,44px);line-height:1.05}
+html[dir="ltr"] .contact .h2{font-size:clamp(34px,4.4vw,60px)}
+html[dir="ltr"] .cs-head h2,html[dir="ltr"] .cs.static #csTitle{font-size:clamp(30px,3.8vw,52px)}
+html[dir="ltr"] .cs-next h3,html[dir="ltr"] .wk h3{font-size:clamp(24px,2.6vw,36px)}
+html[dir="ltr"] .proc-big,html[dir="ltr"] .ad-title{font-size:clamp(26px,3vw,42px)}
+html[dir="ltr"] .mf-l1{font-size:clamp(24px,3.2vw,44px)}
+html[dir="ltr"] .mf-l2{font-size:clamp(34px,5vw,72px)}
+html[dir="ltr"] .motion .sc-big{font-size:clamp(80px,13vw,200px)}
+html[dir="ltr"] .poem .mark{font-size:clamp(44px,5.4vw,78px)}
+.play-h1{max-width:16ch}
