@@ -78,9 +78,17 @@
   let tc = null, mx = 0, my = 0, tmx = 0, tmy = 0;
   const tgt = sc || document.querySelector("#work");
   if (hero && arch && tgt) {
+    let off = false; try { off = sessionStorage.getItem("alyaa-tc-off") === "1"; } catch (e) {}
+    if (!off) {
     tc = document.createElement("div"); tc.className = "tcard"; tc.setAttribute("aria-hidden", "true");
-    tc.innerHTML = `<div class="tc-in"><div class="tc-f"><span class="tc-c">JOKER<i>★</i></span><b>ورقة الحظ</b><small>جوكر دماغ عليا</small><span class="tc-star">★</span><span class="tc-c br">JOKER<i>★</i></span></div><div class="tc-b"><span class="tc-tape"></span><b>دماغ عليا</b><span class="tc-suits"><i>♥</i><i>♦</i><i>♣</i><i>♠</i></span></div></div>`;
+    const tcText = () => { const ar = document.documentElement.lang === "ar";
+      tc.innerHTML = `<div class="tc-in"><div class="tc-f"><span class="tc-c">JOKER<i>★</i></span><b>${ar ? "ورقة الحظ" : "Lucky card"}</b><small>${ar ? "جوكر دماغ عليا" : "dmaa8 alyaa joker"}</small><span class="tc-star">★</span><span class="tc-c br">JOKER<i>★</i></span></div><div class="tc-b"><span class="tc-tape"></span><b>${ar ? "دماغ عليا" : "dmaa8 alyaa"}</b><span class="tc-suits"><i>♥</i><i>♦</i><i>♣</i><i>♠</i></span></div></div>`; };
+    tcText();
     document.body.appendChild(tc);
+    const lb = document.getElementById("lang"); if (lb) lb.addEventListener("click", () => setTimeout(() => tc && tcText(), 0));
+    // one tap and it's gone for this visit, so it never gets in the way of reading
+    tc.addEventListener("click", () => { const el = tc; tc = null; el.classList.add("tc-gone"); setTimeout(() => el.remove(), 420); try { sessionStorage.setItem("alyaa-tc-off", "1"); } catch (e) {} });
+    }
     if (fine) addEventListener("pointermove", e => { tmx = e.clientX / innerWidth - .5; tmy = e.clientY / innerHeight - .5; });
   }
   function tcFrame() {

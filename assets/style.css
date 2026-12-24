@@ -1267,3 +1267,54 @@ html{scroll-padding-top:110px}
 .lc-f{display:flex;gap:8px}
 .lc-f input{flex:1;min-width:0;background:rgba(251,249,246,.06);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--paper);font:inherit;font-size:16px}
 .lc-f input:focus{outline:2px solid var(--pink);outline-offset:1px}
+.card p.card-story{white-space:normal;color:var(--paper);opacity:.82;font-size:14.5px;line-height:1.65;margin-top:6px;max-width:52ch}
+@media (max-width:620px){.card p.card-story{font-size:13px;line-height:1.6}}
+
+/* poem follows the page language; the mark «دماغ عليا» stays Arabic */
+html[dir="ltr"] .poem{text-align:left;font-family:"Bricolage Grotesque","Readex Pro",sans-serif}
+html[dir="ltr"] .poem .p-q{font-family:"Bricolage Grotesque",sans-serif}
+.svc-poem{margin-top:clamp(40px,6vw,70px);max-width:640px}
+.svc-poem .mark{font-size:clamp(48px,6vw,88px)}
+
+/* «خد وهات» on the home page */
+.kwh-home{padding:clamp(60px,8vw,110px) 0}
+.kwh-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center}
+.kwh-pts{list-style:none;margin:18px 0 24px;padding:0;display:grid;gap:10px}
+.kwh-pts li{position:relative;padding-inline-start:26px;color:var(--paper);line-height:1.6}
+.kwh-pts li::before{content:"♥";position:absolute;inset-inline-start:0;color:var(--pink)}
+.kwh-pts li:nth-child(2)::before{content:"♦";color:#fe7919}.kwh-pts li:nth-child(3)::before{content:"♣";color:var(--lilac)}
+.kwh-note{margin-top:14px;color:var(--muted);font-size:14px}
+.kwh-fan{position:relative;display:block;height:clamp(260px,30vw,360px)}
+.kwh-fan .kc{position:absolute;top:8%;left:50%;width:clamp(150px,16vw,200px);aspect-ratio:63/88;border-radius:16px;background:#fbf9f6;color:#1a1917;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;box-shadow:0 24px 40px -20px rgba(0,0,0,.7);border:2px solid #1a1917;transition:transform .35s}
+.kwh-fan .kc i{font-style:normal;font-size:34px;line-height:1}
+.kwh-fan .kc b{font-family:var(--display);font-weight:700;font-size:clamp(15px,1.5vw,19px);line-height:1.4}
+.kwh-fan .k1{transform:translateX(-118%) rotate(-12deg) translateY(16px)}.kwh-fan .k1 i{color:#b2508d}
+.kwh-fan .k2{transform:translateX(-50%) rotate(0deg)}.kwh-fan .k2 i{color:#b4500f}
+.kwh-fan .k3{transform:translateX(18%) rotate(12deg) translateY(16px)}.kwh-fan .k3 i{color:#6b4fd6}
+.kwh-fan:hover .k1{transform:translateX(-128%) rotate(-16deg) translateY(10px)}.kwh-fan:hover .k3{transform:translateX(28%) rotate(16deg) translateY(10px)}
+@media (max-width:900px){.kwh-grid{grid-template-columns:1fr}.kwh-fan{height:250px}.kwh-fan .kc{width:130px}}
+@media (prefers-reduced-motion:reduce){.kwh-fan .kc{transition:none}}
+.mail a{color:inherit;text-decoration:none}.mail a:hover{color:var(--pink)}
+.tcard{pointer-events:auto;cursor:pointer}
+.tcard.tc-gone{transition:opacity .4s,filter .4s;opacity:0!important;filter:blur(6px)}
+
+/* ===== Arabic: calmer type everywhere, the same scale as the home page (2026-12-24) ===== */
+html[dir="rtl"] .h1,html[dir="rtl"] #services .h1,html[dir="rtl"] #experience .h1{font-size:clamp(30px,3.6vw,50px)}
+html[dir="rtl"] .h2,html[dir="rtl"] .cv .h2,html[dir="rtl"] #lists .h2{font-size:clamp(25px,2.8vw,38px)}
+html[dir="rtl"] .contact .h2{font-size:clamp(30px,3.8vw,52px)}
+html[dir="rtl"] .cs-head h2,html[dir="rtl"] .cs.static #csTitle{font-size:clamp(28px,3.4vw,46px)}
+html[dir="rtl"] .cs-next h3,html[dir="rtl"] .wk h3{font-size:clamp(22px,2.4vw,32px)}
+html[dir="rtl"] .proc-big,html[dir="rtl"] .ad-title{font-size:clamp(24px,2.8vw,38px)}
+html[dir="rtl"] .poem .mark{font-size:clamp(44px,5.4vw,78px)}
+html[dir="rtl"] .svc-poem .mark{font-size:clamp(38px,4.4vw,62px)}
+html[dir="rtl"] .poem{font-size:clamp(17px,1.6vw,21px)}
+html[dir="rtl"] .mf-l1{font-size:clamp(22px,3vw,40px)}
+html[dir="rtl"] .mf-l2{font-size:clamp(30px,4.6vw,64px)}
+html[dir="rtl"] .motion .sc-big{font-size:clamp(70px,12vw,180px)}
+html[dir="rtl"] .card h3{font-size:clamp(17px,1.4vw,20px)}
+html[dir="rtl"] .diff-title{font-size:clamp(20px,2vw,26px)}
+html[dir="rtl"] .trust-stats b{font-size:clamp(28px,3.2vw,44px)}
+html[dir="rtl"] .ss h3,html[dir="rtl"] .cs-step h2{font-size:clamp(18px,1.7vw,22px)}
+html[dir="rtl"] .kwh-fan .kc b{font-size:clamp(14px,1.3vw,17px)}
+.card p.card-story{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+@media (max-width:620px){.card p.card-story{-webkit-line-clamp:3}}

@@ -27,6 +27,40 @@ const STATS = { years: "9+", projects: "+120", markets: "6" };
 // ===== أقوى ٣ ملاحظات ديزاينر تظهر في الرئيسية (بالاسم اللي في DESIGN_NOTES) =====
 const TOP_NOTES = ["Concept", "Focal point", "Negative space"];
 
+// ===== حكاية صغيرة تحت اسم كل براند (بصوت عليا، 2026-12-24) =====
+const STORIES = {
+  "arib-ksa": {"ar": "تمويل؟ آه. ممل؟ لا. أنا شغالة على أريب آرت دايركشن وحملات وسوشيال، وكل تصميم عندي لحظة واحدة وفايدة واحدة، والتطبيق هو البطل. شيك وموثوق، بس مش شبه البنوك.", "en": "Finance? Yes. Boring? No. I work on ARIB's art direction, campaigns and social, and every design has one moment and one benefit, with the app as the hero. Polished and trustworthy, but nothing like a bank."},
+  "syaaraat": {"ar": "سوق العربيات زحمة وكل الإعلانات شبه بعض. عملت حملات وسوشيال وموشن برسالة واحدة واضحة، فالبراند يتلقط من أول نظرة وانت بتسكرول.", "en": "The car market is crowded and every ad looks the same. I made campaigns, social and motion around one clear message, so the brand gets noticed at first glance while you're scrolling."},
+  "arena": {"ar": "المكان حلو، فكان لازم شكله على الورق يبقى حلو زيه. آرت دايركشن ومنيو ومطبوعات بلغة واحدة، من أول ما تمسك المنيو تحس بالقعدة.", "en": "The place is lovely, so its look on paper had to be just as lovely. Art direction, menu and print in one visual language: from the moment you hold the menu, you feel the place."},
+  "arib": {"ar": "الناس بتخاف من كلمة تمويل. فخليت التطبيق هو اللي يتكلم: كي فيجوالز حوالين الموبايل والفايدة، خفيفة وشيك ومفيهاش شرح تقيل.", "en": "People are scared of the word \"finance\", so I let the app do the talking. Key visuals built around the phone and the benefit: light, polished and free of heavy explanations."},
+  "budgetly": {"ar": "منتج فلوس، والناس أصلًا متوترة من الفلوس. هوية وواجهات ولاندينج بيدج ببساطة من أول شاشة، عشان محدش يهرب.", "en": "A money product, and people are already anxious about money. Identity, screens and a landing page that stay simple from the very first screen, so nobody runs away."},
+  "jadayil-profile": {"ar": "دهب يعني فخامة، بس الفخامة مش زحمة. بروفايل إديتوريال هادي، الفراغ فيه مقصود، وكل صفحة ليها نقطة تركيز واحدة.", "en": "Gold means luxury, but luxury isn't clutter. A calm editorial profile where the white space is on purpose and every page has a single focal point."},
+  "hadota": {"ar": "اسمه حدوتة، فطبيعي شكله يحكي. هوية وإدارة فنية دافية، كل عنصر فيها جزء صغير من الحكاية.", "en": "It's called Hadota, a story, so of course its look tells one. A warm identity and art direction where every element is a small piece of the tale."},
+  "jadayil-gold": {"ar": "الدهب بيتباع بالثقة قبل الشكل. إدارة فنية وسوشيال وريتيل بشياكة ثابتة، الهوية ما بتتكسرش مهما اتغير المكان.", "en": "Gold is sold on trust before looks. Art direction, social and retail with a steady elegance: the identity never breaks, wherever it shows up."},
+  "saudi-national-day": {"ar": "الكل بيحتفل بنفس الصور، فإحنا احتفلنا بطريقتنا. كي فيجوالز بروح سعودية، تتشاف وسط زحمة اليوم ده.", "en": "Everyone celebrates with the same pictures, so we celebrated our own way. Key visuals with a Saudi spirit that stand out in the noise of the day."},
+  "maad-gate": {"ar": "الاسم بوابة، فالهوية لازم تفتح مش تقفل. عملت نظام بصري كامل مش لوجو وخلاص، يمشي على كل حاجة بنفس المنطق.", "en": "The name means \"gate\", so the identity had to open up, not shut you out. I built a full visual system, not just a logo, that runs on the same logic everywhere."},
+  "arib-home-finance": {"ar": "جملة واحدة تتقال وتتفهم على طول. حملة سوشيال برسالة واضحة وشكل ثابت، من غير لف ودوران.", "en": "One sentence that's said once and understood right away. A social campaign with a clear message and a consistent look, no going around in circles."},
+  "arib-ready": {"ar": "العميل عاوز يحس إنه جاهز، مش يقرأ مقال. كي فيجوالز الصورة فيها بتقول «جاهز» قبل الكلام.", "en": "The customer wants to feel ready, not read an essay. Key visuals where the picture says \"ready\" before the words do."},
+  "ezzena": {"ar": "رسالة وطنية من غير ما تبقى تقيلة. كي فيجوالز بفخر بسيط شبه الناس، وشكل نظيف يليق بالمناسبة.", "en": "A national message that doesn't feel heavy. Key visuals with a simple pride that looks like the people, and a clean look worthy of the occasion."},
+  "esports-wave": {"ar": "جمهور الجيمينج بيمل في ثانية. هوية فيها طاقة وحركة بس من غير دوشة، تتقرأ بسرعة وتتعرف أسرع.", "en": "Gamers get bored in a second. An identity with energy and movement but no noise: quick to read and even quicker to recognise."},
+  "hemma-foundation": {"ar": "شغل تنموي يعني جد وإنساني في نفس الوقت. هوية بسيطة ومحترمة، ثقة من غير برود.", "en": "Development work means serious and human at the same time. A simple, respectful identity: trust without coldness."},
+  "coconut": {"ar": "أكل وروقان في مكان واحد. هوية واحدة بروحين، تجمع الاتنين من غير ما يزحموا بعض.", "en": "Food and chill in one place. One identity with two moods that brings both together without crowding each other."},
+  "amyal": {"ar": "الاسم بيقول مسافة وحركة، فاللوجو نفسه بيمشي. هوية بسيطة تكبر مع البراند من غير ما تتغير كل شوية.", "en": "The name speaks of distance and movement, so the logo itself moves. A simple identity that grows with the brand without changing every five minutes."},
+  "beirut-beauty": {"ar": "مجال التجميل مليان صور شبه بعض وفلتر فوق فلتر. عملت سوشيال نضيف وهادي، ثقة قبل أي حاجة.", "en": "Beauty is full of look-alike photos and filter on top of filter. I made clean, calm social media: trust before anything else."},
+  "delano": {"ar": "مطعم جديد محتاج يتعرف بسرعة. هوية كاملة بشكل واحد يتلقط من أول مرة، من اللوجو لحد تطبيقات المكان.", "en": "A new restaurant needs to be known fast. A complete identity with one look you catch the first time, from the logo to everything in the place."},
+  "ns3a": {"ar": "الهوية كانت موجودة بس كل مرة تتطبق بشكل. عملت دليل هوية واضح وسوشيال بنفس القواعد، عشان أي حد يشتغل صح.", "en": "The identity existed, but it was applied differently every time. I made a clear brand guide and social media on the same rules, so anyone can get it right."},
+  "sea-program": {"ar": "ناس عايشة على البحر، فالكلام لازم يبقى شبههم. حملة البحر فيها هو البطل، والرسالة على قده.", "en": "People who live by the sea, so the words had to sound like them. A campaign where the sea is the hero and the message stays simple."},
+  "arabian-travelers": {"ar": "سفر يعني ثقة وسرعة وراحة. هوية خفيفة زي الرحلة الحلوة، واضحة وتمشي على كل خدماتهم.", "en": "Travel means trust, speed and comfort. A light identity, like a good trip: clear and working across all their services."},
+  "unit-furniture": {"ar": "الأثاث بيتباع بالعين قبل السعر. كل بوست يخليك تتخيل القطعة في بيتك، من غير زحمة حوالين المنتج.", "en": "Furniture is sold to the eye before the price. Every post makes you picture the piece in your home, with no clutter around the product."},
+  "xo-nursery": {"ar": "الكلام للأهالي والروح للأطفال. سوشيال مرح وألوانه حلوة، والمعلومة واضحة للأم والأب في نفس الوقت.", "en": "The words are for parents, the spirit is for the kids. Playful, colourful social media, with the information clear for mum and dad at the same time."},
+  "amarylis": {"ar": "اسم غريب؟ دي ميزة مش مشكلة. هوية بشخصية واضحة تتفتكر من أول نظرة.", "en": "A strange name? That's a feature, not a problem. An identity with a clear personality you remember at first sight."},
+  "zomex": {"ar": "شحن يعني سرعة، والناس عاوزة تطمن على حاجتها. سوشيال إيقاعه سريع وشبه طبيعة الخدمة، والرسالة واضحة.", "en": "Shipping means speed, and people want peace of mind about their things. Fast-paced social media that matches the service, with a clear message."},
+  "alrosha": {"ar": "مكان على البحر، فشكله لازم يقول كده. هوية هادية وشيك، فيها روقان القعدة هناك.", "en": "A place by the sea, so its look has to say so. A calm, elegant identity with the ease of sitting there."},
+  "brand-identity-design": {"ar": "مفيش حل واحد لكل البراندات. مجموعة هويات ومطبوعات، كل واحدة بدأت من سؤال صاحبها واتعملت على مقاسه.", "en": "There's no one answer for every brand. A collection of identities and print pieces, each one starting from its owner's question and made to fit."},
+  "media-guide": {"ar": "شركة ميديا شكلها لازم يبقى أسرع من كلامها. هوية جريئة تتقرأ في ثانية واحدة.", "en": "A media company has to look faster than it talks. A bold identity you read in a single second."},
+  "jewelry-ksa": {"ar": "المجوهرات بتتباع بالتفصيلة الصغيرة. سوشيال شيك وصورة نضيفة، كل قطعة نجمة لوحدها.", "en": "Jewellery is sold on the small detail. Elegant social media and clean imagery, where every piece is a star on its own."}
+};
+
 // ===== Case studies جوه الموقع =====
 // لكل مشروع مهم: المشكلة، الفكرة، التنفيذ، النتيجة — بكلام عليا بس، من غير اختراع.
 // المشروع اللي ليه سطر هنا بيفتح صفحته جوه الموقع، والباقي بيفتح Behance زي ما هو.
@@ -50,7 +84,7 @@ const PROJECTS = [
    del:{en:["Campaign","Key visuals","App"], ar:["حملة","كي فيجوالز","تطبيق"]} },
  { id:"budgetly", cat:"identity", behance:BE+"258803329/Budgetly-Smart-Smarter-Future", cover:BC+"project_modules/1400/1356ab258803329.6b00d6d04accd.jpg",
    en:{t:"Budgetly", sec:"Fintech app"}, ar:{t:"Budgetly", sec:"تطبيق فينتك"},
-   del:{en:["Brand identity", "UI/UX", "Landing page"], ar:["هوية بصرية", "UI/UX", "لاندينج بيدج"]} },
+   del:{en:["Brand identity", "UI/UX", "Landing page"], ar:["هوية بصرية", "واجهات وتجربة مستخدم", "لاندينج بيدج"]} },
  { id:"jadayil-profile", cat:"print", behance:BE+"258801623/Jadayil-Dhahab", cover:BC+"project_modules/1400/141c37258801623.6b00c2e5f0e93.jpg",
    en:{t:"Jadayil Dhahab · Company Profile", sec:"Beauty"}, ar:{t:"جدايل ذهب · بروفايل الشركة", sec:"التجميل"},
    del:{en:["Company profile", "Editorial", "Print"], ar:["بروفايل شركة", "إديتوريال", "مطبوعات"]} },
@@ -62,7 +96,7 @@ const PROJECTS = [
    del:{en:["Art direction", "Social media", "Retail"], ar:["إدارة فنية", "سوشيال ميديا", "ريتيل"]} },
  { id:"saudi-national-day", cat:"campaign", behance:BE+"256140015/_", cover:BC+"project_modules/1400/d26428256140015.6ab3db538d2dc.jpg",
    en:{t:"Saudi National Day", sec:"Syaaraat & ARIB"}, ar:{t:"اليوم الوطني السعودي", sec:"سيارات وأريب"},
-   del:{en:["Campaign", "Key visuals"], ar:["حملة", "Key visuals"]} },
+   del:{en:["Campaign", "Key visuals"], ar:["حملة", "كي فيجوالز"]} },
  { id:"maad-gate", cat:"identity", behance:BE+"250634425/MAAD-GATE-", cover:BC+"project_modules/1400/1947a1250634425.6a2394bd8fc2b.jpg",
    en:{t:"MA'AD GATE", sec:"Real estate"}, ar:{t:"بوابة مَعاد", sec:"العقارات"},
    del:{en:["Brand identity", "Visual system"], ar:["هوية بصرية", "نظام بصري"]} },
@@ -71,10 +105,10 @@ const PROJECTS = [
    del:{en:["Campaign", "Social media"], ar:["حملة", "سوشيال ميديا"]} },
  { id:"arib-ready", cat:"campaign", behance:BE+"237400125/_", cover:BC+"project_modules/hd/b57fea237400125.69009bc84cc8a.png",
    en:{t:"ARIB · Your finance is ready", sec:"Fintech"}, ar:{t:"أريب تمويلك جاهز", sec:"فينتك"},
-   del:{en:["Campaign", "Key visuals"], ar:["حملة", "Key visuals"]} },
+   del:{en:["Campaign", "Key visuals"], ar:["حملة", "كي فيجوالز"]} },
  { id:"ezzena", cat:"campaign", behance:BE+"237380815/_", cover:BC+"project_modules/1400/8d4893237380815.68ffaa65722a5.png",
    en:{t:"Ezzena Betabena", sec:"National Day"}, ar:{t:"عزنا بطبعنا", sec:"اليوم الوطني"},
-   del:{en:["Campaign", "Key visuals"], ar:["حملة", "Key visuals"]} },
+   del:{en:["Campaign", "Key visuals"], ar:["حملة", "كي فيجوالز"]} },
  { id:"esports-wave", cat:"identity", behance:BE+"220162919/ESORTS-for-wave-media", cover:BC+"projects/max_808/48bb0d220162919.Y3JvcCwyNTU2LDIwMDAsMCww.jpg",
    en:{t:"ESPORTS for Wave Media", sec:"Esports"}, ar:{t:"إي سبورتس · ويف ميديا", sec:"رياضات إلكترونية"} },
  { id:"hemma-foundation", cat:"identity", behance:BE+"239107411/HDF-Hemma-Development-Foundation", cover:BC+"project_modules/1400/df251c239107411.6922718ee2307.jpg",
@@ -115,7 +149,7 @@ const PROJECTS = [
 
 const NOTES = [
  {k:"kids", en:["The kindergarten",["My first job: art teacher at a kindergarten.","Kids paint the sun purple — with total confidence — and nobody can tell them no.","That's where I learned imagination has no rules.","Work with me and you'll meet that little girl. She's still in here 🎨"]],
-            ar:["الحضانة",["أول شغلانة ليا: مُدرّسة Art في حضانة.","عيال بترسم الشمس بنفسجي وهي واثقة جدًا… ومحدش يقدر يقولها لأ.","من هناك اتعلمت إن الخيال مالوش قواعد.","ولو اشتغلنا سوا، هتقابل الطفلة دي… لسه جوايا 🎨"]]},
+            ar:["الحضانة",["أول شغلانة ليا: مُدرّسة رسم في حضانة.","عيال بترسم الشمس بنفسجي وهي واثقة جدًا… ومحدش يقدر يقولها لأ.","من هناك اتعلمت إن الخيال مالوش قواعد.","ولو اشتغلنا سوا، هتقابل الطفلة دي… لسه جوايا 🎨"]]},
  {k:"commerce", en:["Commerce?",["I studied commerce. Yes, commerce.","And every interview asks: “what does that have to do with design?”","I don't love numbers — but they taught me every design has a business behind it that needs to win.","And I passed. Out of pure stubbornness 😌"]],
             ar:["تجارة؟",["دخلت تجارة. آه والله، تجارة.","والسؤال اللي بيطلعلي في كل مقابلة: «وإيه علاقة ده بالتصميم؟»","أنا مش بحب الأرقام… بس فهمت منها إن ورا كل تصميم في بيزنس لازم يكسب.","ونجحت فيها. عِند بقى 😌"]]},
  {k:"graphic", en:["Graphic design",["In my second year of commerce, I started studying design on the side.","Accounting by day, Photoshop by night.","Finished both — and chose design, because that's where my heart kept running."]],
@@ -125,7 +159,7 @@ const NOTES = [
  {k:"offset", en:["Offset press",["Then an offset press — because I love books.","There I learned one mistake in one file = thousands of wrong copies.","So now I care about every millimetre… and check three times before I hit send 😅"]],
             ar:["مطبعة أوفست",["بعدها مطبعة أوفست… علشان بحب الكتب.","وهناك اتعلمت إن غلطة في ملف واحد = آلاف النسخ غلط.","فبقيت بركّز في كل مليمتر… وبراجع تلات مرات قبل ما أبعت 😅"]]},
  {k:"ads", en:["Advertising",["Then I walked into advertising — and everything flipped.","An ad isn't a pretty picture. It's an idea that has three seconds to stop you.","Campaigns, key visuals, social, briefs that change at 2 a.m.","The big lesson: idea first. The look comes to serve it."]],
-            ar:["الإعلانات",["وبعدين دخلت عالم الإعلانات… وهنا الدنيا اتقلبت.","الإعلان مش صورة حلوة وخلاص، ده فكرة قدامها تلات ثواني توقّفك.","حملات، Key visuals، سوشيال، وبريفات بتتغير الساعة ٢ بالليل.","وأهم درس: الفكرة الأول… والشكل ييجي يخدمها."]]},
+            ar:["الإعلانات",["وبعدين دخلت عالم الإعلانات… وهنا الدنيا اتقلبت.","الإعلان مش صورة حلوة وخلاص، ده فكرة قدامها تلات ثواني توقّفك.","حملات، وكي فيجوالز، وسوشيال، وبريفات بتتغير الساعة ٢ بالليل.","وأهم درس: الفكرة الأول… والشكل ييجي يخدمها."]]},
  {k:"ideas", en:["Where do ideas come from?",["Not from the sky while I stare at a laptop.","They come on the metro, mid-film, in front of a 3,000-year-old statue, or from something a friend said by accident.","So I collect: screenshots, words, colours, anything that grabbed me.","When a brief lands, my brain opens the drawer and pulls out what it needs 🧠"]],
             ar:["الأفكار بتجيلي إزاي؟",["مش بتنزل عليا من السما وأنا قاعدة قدام اللابتوب.","بتجيلي في المترو، في نص فيلم، قدام تمثال عمره ٣ آلاف سنة، أو من جملة صاحبتي قالتها بالصدفة.","فأنا بجمّع: سكرين شوتس، كلام، ألوان، أي حاجة شدتني.","ولما ييجي بريف، الدماغ بتفتح الدرج وتطلّع اللي محتاجاه 🧠"]]},
  {k:"solve", cls:"hot", en:["I don't just design",["Nobody comes to me because they “want a nice design”.","They come with a problem: nobody notices them, people don't get what they sell, or the brand doesn't look like them.","So I ask first: why? who for? where do we want to go?","Then I design the solution — which happens to look good too 😉"]],
@@ -133,12 +167,12 @@ const NOTES = [
  {k:"places", en:["Ancient places",["My favourite outing? A museum.","The Grand Egyptian Museum, Civilization, Ibn Tulun, the Canal museum, the Bar-Lev line… and the list keeps growing.","Every hieroglyph wall is a design thousands of years old that still works without a single word.","Our ancestors were the first designers. I'm just carrying on the job 🏛️"]],
             ar:["الأماكن الأثرية",["خروجتي المفضلة؟ متحف.","المتحف المصري الكبير، والحضارة، وابن طولون، ومتحف القناة، وخط بارليف… ولسه القايمة طويلة.","كل حيطة هيروغليفي تصميم عمره آلاف السنين، ولسه بيتفهم من غير ولا كلمة.","أجدادنا كانوا أول ديزاينرز… وأنا بس بكمّل الشغل 🏛️"]]},
  {k:"films", en:["Films",["I love films — especially Egyptian comedy, cartoons and fairy tales.","I watch with one eye on the colours, the framing, and how a poster tells the whole film in one picture.","A warm one like Wonder reminds me: the best design is the one that delivers a feeling.","My full list is in the Playground — go recommend me one 🎬"]],
-            ar:["الأفلام",["بحب الأفلام… خصوصًا الكوميدي المصري والكرتون والحواديت.","وبتفرج وعيني على الألوان، والكادر، وإزاي البوستر قال الفيلم كله في صورة واحدة.","وفيلم بيدفّي القلب زي Wonder بيفكرني إن أحسن تصميم هو اللي بيوصّل إحساس.","الليستة كلها في الـ Playground… ادخل ورشحلي واحد 🎬"]]},
+            ar:["الأفلام",["بحب الأفلام… خصوصًا الكوميدي المصري والكرتون والحواديت.","وبتفرج وعيني على الألوان، والكادر، وإزاي البوستر قال الفيلم كله في صورة واحدة.","وفيلم بيدفّي القلب زي «Wonder» بيفكرني إن أحسن تصميم هو اللي بيوصّل إحساس.","الليستة كلها في الملعب… ادخل ورشحلي واحد 🎬"]]},
  {k:"countries", flags:[["eg","Egypt","مصر"],["sa","Saudi Arabia","السعودية"],["ae","UAE","الإمارات"],["jo","Jordan","الأردن"],["ye","Yemen","اليمن"],["qa","Qatar","قطر"]],
    en:["{markets} countries",["From Cairo… to Riyadh, Amman and Dubai.","Every country has its own taste, every audience its own language.","So I design knowing exactly who's looking."]],
    ar:["اشتغلت مع {markets} دول",["من القاهرة… لحد الرياض وعمّان ودبي.","كل بلد ليها ذوق، وكل جمهور ليه لغة.","فبصمم وأنا فاهمة مين اللي هيشوف."]]},
  {k:"games", cls:"games", en:["And games.",["Something you can't forget: I adore games. All of them.","UNO. Sudoku. Truth-or-dare. Movie trivia.","That's why this site has a whole Playground 🎲","Any game with an idea… count me in."]],
-            ar:["والألعاب",["وفي حاجة ما ينفعش تتنسي: أنا بعشق الألعاب. كلها.","UNO. سودوكو. قول أو اعمل. أسئلة أفلام.","وعلشان كده الموقع ده فيه Playground كامل 🎲","أي لعبة فيها فكرة… أنا موجودة."]]}
+            ar:["والألعاب",["وفي حاجة ما ينفعش تتنسي: أنا بعشق الألعاب. كلها.","أونو. سودوكو. قول أو اعمل. أسئلة أفلام.","وعلشان كده الموقع ده فيه ملعب كامل 🎲","أي لعبة فيها فكرة… أنا موجودة."]]}
 ];
 const CARDS = [
  {en:"If you could erase one thing from your mind, what would it be?", ar:"لو عندك اختيار واحد بس تمسحه من دماغك… هيكون إيه؟"},
@@ -175,7 +209,7 @@ const STEPS = [
 const DIFF = {en:[["Execution","Thinking + execution"],["A look","A message"],["Following the trend","Taking a stand"],["Selling fast","Building value"]],
               ar:[["تنفيذ","تفكير + تنفيذ"],["شكل","رسالة"],["تريند","موقف"],["بيع مباشر","بناء قيمة"]]};
 const EXTRA = {en:["Key visuals","Logo design","Creative direction","Presentation design","Retouching","Photo manipulation","Animated GIFs","Infographics"],
-               ar:["Key visuals","تصميم اللوجو","الإدارة الإبداعية","تصميم البرزنتيشن","الريتاتش","Photo manipulation","Animated GIFs","الإنفوجرافيك"]};
+               ar:["كي فيجوالز","تصميم اللوجو","الإدارة الإبداعية","تصميم البرزنتيشن","الريتاتش","Photo manipulation","جيفات متحركة","الإنفوجرافيك"]};
 const TEAMS = ["ARIB","Syaaraat.com","Aurora House","Khebrat","Media Guide","EngazMedia","Silver Print","Nina Prints"];
 const BRANDS = {en:["LAMSA","Jadayil Dhahab","MA'AD GATE","Wave Media","Hemma Foundation","Coconut","Beirut Beauty Clinic","Delano","ns3a"],
                 ar:["لمسة","جدايل ذهب","بوابة مَعاد","ويف ميديا","مؤسسة همّة","كوكونت","عيادة بيروت","ديلانو","ns3a"]};
@@ -185,18 +219,18 @@ const SERVICES = [
  {en:["Campaigns","Launches, offers and seasonal moments like National Day — across digital and print."], ar:["الحملات الإعلانية","إطلاقات وعروض ومناسبات موسمية كاليوم الوطني — رقميًا ومطبوعًا."]},
  {en:["Social media","Connected post systems with a clear rhythm, not one-off designs."], ar:["السوشيال ميديا","أنظمة منشورات مترابطة بإيقاع واضح، لا تصاميم منفصلة."]},
  {en:["Print, packaging & BTL","Production-ready files for print, packaging and in-store activations."], ar:["الطباعة والتغليف","ملفات جاهزة للإنتاج للمطبوعات والتغليف والتفعيلات داخل المتاجر."]},
- {en:["UI/UX design","App and web interfaces designed in Figma, from flow to final screens."], ar:["تصميم واجهات وتجربة المستخدم","واجهات تطبيقات ومواقع على Figma، من رحلة المستخدم حتى الشاشات النهائية."]},
+ {en:["UI/UX design","App and web interfaces designed in Figma, from flow to final screens."], ar:["تصميم واجهات وتجربة المستخدم","واجهات تطبيقات ومواقع على فيجما، من رحلة المستخدم حتى الشاشات النهائية."]},
  {en:["Motion, video & animation","Short videos, animated posts and motion graphics that move the brand on screen."], ar:["الموشن والفيديو والأنيميشن","فيديوهات قصيرة ومنشورات متحركة وموشن جرافيك تُحرّك العلامة على الشاشة."]},
  {en:["2D illustration & infographics","Flat art and clear infographics that explain a product at a glance."], ar:["الرسم ثنائي الأبعاد والإنفوجرافيك","رسوم مسطّحة وإنفوجرافيك واضح يشرح المنتج من النظرة الأولى."]}
 ];
 // الخدمات متقسمة ٣ أعمدة: كل عمود له رقم واسم وجملة وشيبس بالحاجات اللي جواه
 const PILLARS = [
  {en:["Idea & art direction","One clear idea first, then every piece follows it.",["Creative concept","Art direction","Key visuals","Visual storytelling","Presentation design"]],
-  ar:["الفكرة والإدارة الفنية","فكرة واحدة واضحة الأول… وبعدها كل قطعة بتمشي وراها.",["تطوير الفكرة الإبداعية","الإدارة الفنية","Key visuals","السرد البصري","تصميم البرزنتيشن"]]},
+  ar:["الفكرة والإدارة الفنية","فكرة واحدة واضحة الأول… وبعدها كل قطعة بتمشي وراها.",["تطوير الفكرة الإبداعية","الإدارة الفنية","كي فيجوالز","السرد البصري","تصميم البرزنتيشن"]]},
  {en:["Brand identity","A brand that looks like itself — and a team that can actually use it.",["Logo design","Visual identity","Brand guidelines","Print & packaging","Brand applications"]],
   ar:["الهوية والبراند","براند شبه نفسه… وفريق يقدر يشتغل بيه فعلًا.",["تصميم اللوجو","الهوية البصرية","دليل الهوية","الطباعة والتغليف","تطبيقات العلامة"]]},
  {en:["Campaigns & content","Campaigns and post systems with a rhythm, not one-off designs.",["Advertising campaigns","National Day & seasons","Social media systems","Motion & video","Animated GIFs","2D illustration & infographics","Retouching & photo manipulation","UI/UX in Figma"]],
-  ar:["الحملات والمحتوى","حملات وأنظمة منشورات ليها إيقاع، مش تصاميم منفصلة.",["الحملات الإعلانية","اليوم الوطني والمواسم","أنظمة السوشيال ميديا","الموشن والفيديو","Animated GIFs","الرسم 2D والإنفوجرافيك","الريتاتش و Photo manipulation","واجهات UI/UX على Figma"]]}
+  ar:["الحملات والمحتوى","حملات وأنظمة منشورات ليها إيقاع، مش تصاميم منفصلة.",["الحملات الإعلانية","اليوم الوطني والمواسم","أنظمة السوشيال ميديا","الموشن والفيديو","جيفات متحركة","الرسم 2D والإنفوجرافيك","الريتاتش والفوتو مانيبيوليشن","واجهات وتجربة مستخدم على فيجما"]]}
 ];
 const SECTORS = {en:["Fintech","Automotive","Travel & aviation","Marketing","F&B","Beauty","Jewelry","Kids & nurseries","Furniture & home","Real estate","Government","Medical","Non-profit","Entertainment","Publishing","Consumer brands"],
                  ar:["التقنية المالية","السيارات","السفر والطيران","التسويق","المطاعم","التجميل","المجوهرات","الأطفال والحضانات","الأثاث والسجاد","العقارات","الجهات الحكومية","الطبي","القطاع غير الربحي","الترفيه","النشر","المنتجات الاستهلاكية"]};
@@ -215,10 +249,10 @@ const JOBS = [
   ar:["مصممة جرافيك (فريلانس)","الأردن · عن بُعد","فريلانس","وكالة تسويق",["محتوى سوشيال ميديا وتصاميم حملات لعدة عملاء.","كل تصميم مُكيّف مع هوية العميل وضمن مواعيد الوكالة."]]},
  {c:"Khebrat",
   en:["Senior Graphic Designer","Yemen / UAE","Aug 2021 — May 2023","",["Branding toolkits and visual identity systems for regional clients.","Campaign visuals, packaging and BTL materials."]],
-  ar:["مصممة جرافيك أولى","اليمن / الإمارات","أغسطس 2021 — مايو 2023","",["أدوات هوية وأنظمة بصرية لعملاء في المنطقة.","تصاميم حملات وتغليف ومواد BTL."]]},
+  ar:["مصممة جرافيك أولى","اليمن / الإمارات","أغسطس 2021 — مايو 2023","",["أدوات هوية وأنظمة بصرية لعملاء في المنطقة.","تصاميم حملات وتغليف ومطبوعات دعائية."]]},
  {c:"Media Guide",
   en:["Mid-level Graphic Designer","Saudi Arabia","Oct 2020 — Dec 2022","",["Visual identity systems, online campaigns, packaging and BTL."]],
-  ar:["مصممة جرافيك","السعودية","أكتوبر 2020 — ديسمبر 2022","",["أنظمة هوية بصرية وحملات رقمية وتغليف ومواد BTL."]]},
+  ar:["مصممة جرافيك","السعودية","أكتوبر 2020 — ديسمبر 2022","",["أنظمة هوية بصرية وحملات رقمية وتغليف ومطبوعات دعائية."]]},
  {c:"EngazMedia",
   en:["Graphic Designer","Egypt","Mar 2020 — Oct 2020","",["Visual storytelling for social campaigns; branding kits and moodboards."]],
   ar:["مصممة جرافيك","مصر","مارس 2020 — أكتوبر 2020","",["سرد بصري لحملات السوشيال؛ أدوات هوية ولوحات إلهام."]]},
@@ -315,18 +349,18 @@ const SUDOKU = [
 
 // ملاحظات ديزاينر — الكارت بيتقلب: الوش = الكلمة، الضهر = الملاحظة
 const DESIGN_NOTES = [
- {k:"Art direction", en:"Art direction isn't taste. It's a decision that keeps every element heading the same way.", ar:"الـ Art Direction مش ذوق. هو قرار… يخلي كل عنصر ماشي في نفس الاتجاه."},
- {k:"Concept", en:"Not “does it look good?” — but “what does it make you feel?”", ar:"السؤال مش: الشكل حلو؟ السؤال: الشكل ده بيحسّس بإيه؟"},
- {k:"Color", en:"Colours aren't picked. They're put to work. One wrong colour breaks a right feeling.", ar:"الألوان مش بتتختار… بتتوظّف. لون غلط يبوّظ إحساس صح."},
- {k:"Typography", en:"Type speaks, even when it's silent. Choosing a font is choosing a tone of voice.", ar:"الخط بيتكلم حتى لو ساكت. اختيار الخط = اختيار نبرة صوت."},
- {k:"Grid", en:"A grid isn't a prison. It protects the idea from chaos. Break it — knowingly.", ar:"الـ Grid مش سجن. بيحمي الفكرة من الفوضى. اكسره… بس وانت فاهم."},
- {k:"Focal point", en:"Something has to be seen first. Without it the eye gets tired and the message gets lost.", ar:"لازم حاجة تتشاف الأول. من غيرها العين بتتعب والرسالة بتضيع."},
- {k:"Negative space", en:"White space isn't empty. It's what makes the thing next to it visible.", ar:"الفراغ مش فاضي. هو اللي بيخلّي الحاجة اللي جنبه تبان."},
- {k:"Repetition", en:"Repetition isn't boring. It creates rhythm and fixes the idea in place.", ar:"التكرار مش ملل. بيعمل إيقاع… وبيثبّت الفكرة."},
- {k:"Hierarchy", en:"Not everything matters equally. Closeness says “these belong together” without a word.", ar:"مش كل حاجة مهمة بنفس الدرجة. وقُرب الحاجات من بعض بيقول إنهم مع بعض… من غير كلام."},
- {k:"Contrast", en:"If everything is loud, nothing is.", ar:"لو كل حاجة قوية… ولا حاجة قوية."},
- {k:"Alignment", en:"Anything off-alignment looks wrong — even if you can't say why. The eye knows.", ar:"أي حاجة مش Align بتبان غلط… حتى لو مش عارف ليه. العين ذكية."},
- {k:"Brand", en:"A brand isn't a logo. It's the idea everything turns around — and it's raised, not made.", ar:"البراند مش لوجو. هو الفكرة اللي كل حاجة بتلف حواليها… والبراند بيتربّى، مش بيتعمل."}
+ {k:"Art direction", ka:"الآرت دايركشن", en:"Art direction isn't taste. It's a decision that keeps every element heading the same way.", ar:"الآرت دايركشن مش ذوق. هو قرار… يخلي كل عنصر ماشي في نفس الاتجاه."},
+ {k:"Concept", ka:"الفكرة", en:"Not “does it look good?” — but “what does it make you feel?”", ar:"السؤال مش: الشكل حلو؟ السؤال: الشكل ده بيحسّس بإيه؟"},
+ {k:"Color", ka:"اللون", en:"Colours aren't picked. They're put to work. One wrong colour breaks a right feeling.", ar:"الألوان مش بتتختار… بتتوظّف. لون غلط يبوّظ إحساس صح."},
+ {k:"Typography", ka:"الخط", en:"Type speaks, even when it's silent. Choosing a font is choosing a tone of voice.", ar:"الخط بيتكلم حتى لو ساكت. اختيار الخط = اختيار نبرة صوت."},
+ {k:"Grid", ka:"الجريد", en:"A grid isn't a prison. It protects the idea from chaos. Break it — knowingly.", ar:"الجريد مش سجن. بيحمي الفكرة من الفوضى. اكسره… بس وانت فاهم."},
+ {k:"Focal point", ka:"نقطة التركيز", en:"Something has to be seen first. Without it the eye gets tired and the message gets lost.", ar:"لازم حاجة تتشاف الأول. من غيرها العين بتتعب والرسالة بتضيع."},
+ {k:"Negative space", ka:"المساحة الفاضية", en:"White space isn't empty. It's what makes the thing next to it visible.", ar:"الفراغ مش فاضي. هو اللي بيخلّي الحاجة اللي جنبه تبان."},
+ {k:"Repetition", ka:"التكرار", en:"Repetition isn't boring. It creates rhythm and fixes the idea in place.", ar:"التكرار مش ملل. بيعمل إيقاع… وبيثبّت الفكرة."},
+ {k:"Hierarchy", ka:"الترتيب", en:"Not everything matters equally. Closeness says “these belong together” without a word.", ar:"مش كل حاجة مهمة بنفس الدرجة. وقُرب الحاجات من بعض بيقول إنهم مع بعض… من غير كلام."},
+ {k:"Contrast", ka:"التباين", en:"If everything is loud, nothing is.", ar:"لو كل حاجة قوية… ولا حاجة قوية."},
+ {k:"Alignment", ka:"المحاذاة", en:"Anything off-alignment looks wrong — even if you can't say why. The eye knows.", ar:"أي حاجة مش متظبطة على خط واحد بتبان غلط… حتى لو مش عارف ليه. العين ذكية."},
+ {k:"Brand", ka:"البراند", en:"A brand isn't a logo. It's the idea everything turns around — and it's raised, not made.", ar:"البراند مش لوجو. هو الفكرة اللي كل حاجة بتلف حواليها… والبراند بيتربّى، مش بيتعمل."}
 ];
 
 // آراء العملاء بقت في assets/testimonials.js

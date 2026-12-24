@@ -3,7 +3,7 @@ Run from the repo root with a local server:  python3 -m http.server 8765  then  
 Only the listed containers and the data-t / data-stat texts change; everything else in the file stays as written."""
 import asyncio, sys
 from playwright.async_api import async_playwright
-BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8765/"
+BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8765/repo/"
 PAGES = [("index.html","en"),("ar.html","ar"),("work.html","en"),("services.html","en"),("brain.html","en"),("cv.html","en"),("contact.html","en"),("playground.html","en")]
 BOXES = ["#featured","#motion-grid","#clients-rows","#svcShort","#notes3","#grid","#filters","#jobs","#brandWall","#learn","#tools1","#tools2",
          "#svc","#sectors","#steps","#diff","#notes","#markets","#dnotes","#track","#decks"]

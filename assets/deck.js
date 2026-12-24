@@ -846,5 +846,14 @@ document.addEventListener("click", e => {
   if (e.target.closest("#kFlip") || e.target.closest("#kCard")) { if (kPos < 0) { kDraw(); return; } kFlipped = !kFlipped; kRender(); return; }
 });
 if ($("#lang")) $("#lang").addEventListener("click", () => setTimeout(kRender, 0));
-if ($("#kGuide")) $("#kGuide").innerHTML = K_GUIDE.map(([h, ls]) => `<details><summary>${esc(h)}</summary><ul>${ls.map(l => `<li>${esc(l)}</li>`).join("")}</ul></details>`).join("");
+const K_GUIDE_EN = [["How to play", [
+ "Split into two teams. Each turn someone draws a card. First team to 200 points wins.",
+ "Charades (عروستي): act out the word at the top without a single word, in one minute. Your team gets it? 10 points if it's easy, 20 if it's hard.",
+ "Guess the film: read the emojis and the hint, and if nobody gets it, read the famous line. First to say the film wins its points (easy 10 · medium 20 · hard 30)… nobody got it? Whoever drew does the dare.",
+ "Before you flip the card, the person next to you asks you the question on the back. Answered honestly? Two extra points. The tiny answer is on the back too.",
+ "Lucky card? Do what it says."]]];
+function kGuideRender() { const g = $("#kGuide"); if (!g) return; const open = g.querySelector("details") && g.querySelector("details").open;
+  g.innerHTML = (lang === "ar" ? K_GUIDE : K_GUIDE_EN).map(([h, ls]) => `<details${open ? " open" : ""}><summary>${esc(h)}</summary><ul dir="${lang === "ar" ? "rtl" : "ltr"}">${ls.map(l => `<li>${esc(l)}</li>`).join("")}</ul></details>`).join(""); }
+kGuideRender();
+if ($("#lang")) $("#lang").addEventListener("click", () => setTimeout(kGuideRender, 0));
 if ($("#kCard")) { kShuffle(); kRender(); }

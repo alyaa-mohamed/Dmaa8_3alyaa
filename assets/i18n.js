@@ -156,3 +156,37 @@ Object.assign(T.en, {"play.more":"Show more ({n} left)"});
 Object.assign(T.ar, {"play.more":"اعرض أكتر (فاضل {n})"});
 Object.assign(T.en, {"play.color.title":"Colour me in","play.color.lede":"12 mandalas, each one different. Pick a colour, then tap any piece to fill it."});
 Object.assign(T.ar, {"play.color.title":"لوّن الدماغ","play.color.lede":"١٢ ماندالا، كل واحدة شكل مختلف. اختار لون ودوس على أي حتة تتلوّن."});
+
+/* 2026-12-24 (afternoon): Arabic stays Arabic, English stays English — دماغ عليا is "dmaa8 alyaa" in English */
+Object.assign(T.en, {
+  "nav.about":"dmaa8 alyaa","page.brain":"dmaa8 alyaa","hero.alt":"This is… dmaa8 alyaa",
+  "mf.src":"A line I heard at Design Bel Araby and haven't stopped thinking about since.",
+  "diff.title":"What the market sells — and what dmaa8 alyaa brings","diff.b":"dmaa8 alyaa",
+  "home.brain.cta":"Meet dmaa8 alyaa","home.play.copy":"Card games, a tiny sudoku, designer notes, a colouring page and stickers — the dmaa8 alyaa playground.",
+  "play.title":"The dmaa8 alyaa playground","deck.title":"Alyaa's deck","rec.msg":"A recommendation for Alyaa 💌",
+  "play.stickers.lede":"{stk} original dmaa8 alyaa stickers in four sets. Tap one to see it big, grab it, or take the whole pack — print them and stick them anywhere.",
+  "notes3.more":"The rest is in dmaa8 alyaa","brand.mark":"dmaa8 alyaa",
+  "foot.about":"Alyaa Mohamed, Senior Graphic Designer in Cairo, Egypt: brand identity, social media, campaigns and motion for brands across Egypt and the Gulf.",
+  "foot.mark":"dmaa8 alyaa",
+  "poem.not":"Not a portfolio<br>not a company deck either","poem.q":"This is…","poem.after":"just as it is","poem.why":"I made it so you can get to know<br><b>what's inside this brain</b>",
+  "kwh.title":"Khod w Hat — give and take","kwh.lede":"Before we design anything, we play. 42 cards about your brand: open the ones you like and just talk, or type. At the end, everything you said reaches me on WhatsApp as one file.","kwh.p1":"42 cards about your brand","kwh.p2":"An idea machine that turns your answers into content ideas","kwh.p3":"Nothing is saved on the site","kwh.cta":"Play Khod w Hat","kwh.note":"Best for our first meeting — on a call or side by side."
+});
+Object.assign(T.ar, {
+  "hero.role":"سينيور جرافيك ديزاينر: هوية بصرية وسوشيال ميديا وموشن",
+  "hero.cv":"نزّل السيرة الذاتية","mo.lede":"موشن لسيارات وأريب وحملات وطنية… دوس على أي واحد يفتحلك على فيميو.","mo.all":"كل الموشن على فيميو","mo.play":"شوفه على فيميو",
+  "mf.src":"جملة سمعتها في «ديزاين بالعربي» ومن ساعتها مش خارجة من دماغي.",
+  "cv.copy":"كل حاجة في ملف واحد: الخبرات والمهارات والتدريب والقطاعات اللي اشتغلت معاها.",
+  "trick.3":"الجريد مش سجن. اكسره… بس وانت فاهم.","cs.behance":"المشروع كامل على بيهانس","proj.waitcta":"العب إكس أو عقبال ما تخلص ↗","f.o4":"واجهات وتجربة مستخدم",
+  "ad.copy":"في الملعب مستنيينك: إكس أو، ولودو، وسودوكو صغنن، وكوتشينة الأفلام، وستيكرز. ولو لعبنا سوا… هنكسب سوا.",
+  "play.with.lede":"إكس أو وسباق لودو سريع، وأنا قصادك. مثالية عقبال ما فايل يحمّل.",
+  "play.dlall":"نزّل الـ {stk} مرة واحدة","deck.title":"كوتشينة عليا","brand.mark":"دماغ عليا",
+  "foot.about":"علياء محمد (عليا)، جرافيك ديزاينر في القاهرة: هويات بصرية، وسوشيال ميديا، وحملات، وموشن جرافيك لبراندات في مصر والخليج.","foot.mark":"دماغ عليا",
+  "poem.not":"مش برتفوليو<br>ولا برزنتيشن شركة","poem.q":"دي…","poem.after":"زي ما هي","poem.why":"أنا عاملاه علشان أعرّفكم<br><b>الدماغ دي فيها إيه</b>",
+  "kwh.title":"خد وهات","kwh.lede":"قبل ما نصمم أي حاجة، بنلعب. ٤٢ كارت عن البراند بتاعك: افتح اللي يعجبك واحكي أو اكتب، وفي الآخر كل اللي قلته بيوصلني واتساب في ملف واحد.","kwh.p1":"٤٢ كارت عن البراند بتاعك","kwh.p2":"ماكينة أفكار بتحوّل إجاباتك لأفكار محتوى","kwh.p3":"مفيش حاجة بتتحفظ على الموقع","kwh.cta":"العب خد وهات","kwh.note":"أحلى حاجة في أول اجتماع بينا، أونلاين أو جنب بعض."
+});
+Object.assign(T.en, {"kwh.c1":"What do they wish for?","kwh.c2":"What hurts them?","kwh.c3":"What are they afraid of?"});
+Object.assign(T.ar, {"kwh.c1":"نفسه في إيه؟","kwh.c2":"إيه اللي واجعه؟","kwh.c3":"خايف من إيه؟"});
+Object.assign(T.en, {"foot.name":"Alyaa Mohamed","hp.label":"Leave this empty"});
+Object.assign(T.ar, {"foot.name":"علياء محمد","hp.label":"سيب الخانة دي فاضية"});
+Object.assign(T.en, {"trick.tag":"note"});
+Object.assign(T.ar, {"trick.tag":"ملحوظة"});

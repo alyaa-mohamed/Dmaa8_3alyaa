@@ -35,6 +35,7 @@ function applyStatic() {
   $$("[data-t]").forEach(el => { const v = t(el.dataset.t); if (el.hasAttribute("data-html")) el.innerHTML = v; else el.textContent = v; });
   $$("[data-tp]").forEach(el => el.setAttribute("placeholder", t(el.dataset.tp)));
   $$("[data-stat]").forEach(el => { el.textContent = statVal(el.dataset.stat); });
+  $$(".logo").forEach(l => { const n = l.firstChild; if (n && n.nodeType === 3) n.nodeValue = lang === "ar" ? "عليا" : "Alyaa"; });
   // keyword-rich titles live in each page's <title> (English) and body data-title-ar (Arabic)
   if (!window.__baseTitle) window.__baseTitle = document.title;
   if (PAGE !== "project") document.title = lang === "ar" ? (document.body.dataset.titleAr || window.__baseTitle) : (window.FORCE_LANG ? document.title : window.__baseTitle);
@@ -49,7 +50,7 @@ function cardHTML(p, big) {
   const cs = typeof CASES !== "undefined" && CASES[p.id];
   return `<a class="card ${big ? "big" : ""}" href="${cs ? "project.html#" + encodeURIComponent(p.id) : esc(p.behance)}"${cs ? "" : ' target="_blank" rel="noopener"'}>
     <div class="img" data-ph="${esc(L.t)}"><img class="bgb" src="${coverSrc(p, big)}" data-remote="${esc(p.cover || "")}" alt="" aria-hidden="true" loading="lazy" ${imgFallback}><img class="fg" src="${coverSrc(p, big)}" data-remote="${esc(p.cover || "")}" alt="${esc(L.t)}" loading="lazy" ${imgFallback}><span class="badge arrow">↗</span></div>
-    <div class="meta"><h3 dir="auto">${esc(L.t)}</h3><p>${esc(p.del ? p.del[lang].join(" / ") : t("cat." + p.cat) + " / " + L.sec)}</p></div></a>`;
+    <div class="meta"><h3 dir="auto">${esc(L.t)}</h3><p>${esc(p.del ? p.del[lang].join(" / ") : t("cat." + p.cat) + " / " + L.sec)}</p>${typeof STORIES !== "undefined" && STORIES[p.id] ? `<p class="card-story">${esc(STORIES[p.id][lang])}</p>` : ""}</div></a>`;
 }
 
 /* ---------- home ---------- */
@@ -135,7 +136,7 @@ function renderTestimonials() {
   const suits = ["♥","♦","♣","♠"];
   box.innerHTML = list.map((k, i) => `<figure class="kw" style="--r:${[-2,1.5,-1,2][i % 4]}deg"><span class="kw-s">${suits[i % 4]}</span><blockquote dir="auto">${esc(k.text)}</blockquote><figcaption dir="auto"><b>${esc(k.name)}</b>${k.role ? `<span>${esc(k.role)}</span>` : ""}</figcaption></figure>`).join("");
 }
-function noteCard(n, i) { return `<button class="dn" type="button" aria-pressed="false"><span class="dn-in"><span class="dn-f"><small>${pad(i + 1)}</small><b>${esc(n.k)}</b></span><span class="dn-b" dir="auto">${esc(n[lang])}</span></span></button>`; }
+function noteCard(n, i) { return `<button class="dn" type="button" aria-pressed="false"><span class="dn-in"><span class="dn-f"><small>${pad(i + 1)}</small><b>${esc(lang === "ar" && n.ka ? n.ka : n.k)}</b></span><span class="dn-b" dir="auto">${esc(n[lang])}</span></span></button>`; }
 function renderTopNotes() {
   const box = $("#notes3"); if (!box) return;
   const top = (typeof TOP_NOTES !== "undefined" ? TOP_NOTES : []).map(k => DESIGN_NOTES.find(n => n.k === k)).filter(Boolean).slice(0, 3);
@@ -206,7 +207,7 @@ function renderSudoku() {
     : `<input class="sq" data-i="${i}" inputmode="numeric" maxlength="1" aria-label="${i + 1}" value="">`).join("");
   $("#sudokuMsg").textContent = "";
 }
-function sudokuValues() { return $$("#sudoku .sq").map(el => +(el.value || el.textContent) || 0); }
+function sudokuValues() { return $$("#sudoku .sq").map(el => +String(el.value || el.textContent).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)) || 0); }
 function sudokuOK(g) {
   if (g.includes(0)) return false;
   const ok = a => new Set(a).size === 4;
@@ -247,11 +248,12 @@ function renderLists() {
 }
 let pickGroup = "";
 // places only show when they have photos
+const pkLoc = p => (lang === "en" && p.en ? Object.assign({}, p, p.en) : p);
 function picksFor(id) {
-  const all = (typeof PICKS !== "undefined" && PICKS[id]) || [];
+  const all = ((typeof PICKS !== "undefined" && PICKS[id]) || []).map(pkLoc);
   return id === "places" ? all.filter(p => p.img && p.img.length) : all;
 }
-function dailyList() { return typeof DAILY !== "undefined" ? DAILY : []; }
+function dailyList() { return lang === "en" && typeof DAILY_EN !== "undefined" ? DAILY_EN : typeof DAILY !== "undefined" ? DAILY : []; }
 let dailyPick = -1;
 function renderDaily(box) {
   const d = dailyList(), now = new Date();
@@ -259,7 +261,7 @@ function renderDaily(box) {
   const idx = dailyPick >= 0 ? dailyPick : day % d.length;
   const date = now.toLocaleDateString(lang === "ar" ? "ar-EG" : "en-GB", { weekday: "long", day: "numeric", month: "long" });
   box.innerHTML = `<div class="daily"><p class="daily-h">${esc(t("rec.today"))} <span>${esc(date)}</span></p>
-    <blockquote class="daily-q" dir="rtl">${esc(d[idx])}</blockquote>
+    <blockquote class="daily-q" dir="${lang === "ar" ? "rtl" : "ltr"}">${esc(d[idx])}</blockquote>
     <div class="daily-f"><button class="btn btn-ghost" type="button" id="dailyMore">${esc(t("rec.another"))}</button><small>${esc(t("rec.tomorrow"))}</small></div></div>`;
 }
 function renderShelf() {
@@ -276,7 +278,7 @@ function renderShelf() {
   box.dataset.g = pickGroup ? "1" : "";
   box.innerHTML = `<div class="shelf-head"><h3>${esc(t("rec.mine"))} <span>${picks.length}</span></h3>
     ${flat ? "" : `<div class="filters">${["", ...groups].map(g => `<button class="chip" type="button" data-pg="${esc(g)}" aria-pressed="${g === pickGroup}">${esc(g || t("rec.all"))}</button>`).join("")}</div>`}</div>
-    <div class="pk-grid" dir="rtl">${shown.map(p => `<details class="pk"><summary>${p.img && p.img.length ? `<div class="pk-gal"${p.img.length > 1 ? ` data-n="📸 ${p.img.length}"` : ""}>${p.img.slice(0,6).map(u => `<img src="${esc(u)}" alt="${esc(p.t)}" loading="lazy">`).join("")}</div>` : ""}<b>${esc(p.t)}</b>${p.by && !flat ? `<small>${esc(p.by)}</small>` : ""}${flat ? "" : `<i class="pk-g">${esc(p.g)}</i>`}</summary><p>${esc(p.s)}</p>${p.i ? `<p class="pk-i">💡 ${esc(p.i)}</p>` : ""}${listId === "music" ? `<a class="pk-yt" target="_blank" rel="noopener" href="${esc(p.yt ? "https://www.youtube.com/watch?v=" + p.yt : "https://www.youtube.com/results?search_query=" + encodeURIComponent(p.t + " " + p.by))}">▶ ${esc(t("rec.listen"))}</a>` : ""}</details>`).join("")}</div>
+    <div class="pk-grid" dir="${lang === "ar" ? "rtl" : "ltr"}">${shown.map(p => `<details class="pk"><summary>${p.img && p.img.length ? `<div class="pk-gal"${p.img.length > 1 ? ` data-n="📸 ${p.img.length}"` : ""}>${p.img.slice(0,6).map(u => `<img src="${esc(u)}" alt="${esc(p.t)}" loading="lazy">`).join("")}</div>` : ""}<b>${esc(p.t)}</b>${p.by && !flat ? `<small>${esc(p.by)}</small>` : ""}${flat ? "" : `<i class="pk-g">${esc(p.g)}</i>`}</summary><p>${esc(p.s)}</p>${p.i ? `<p class="pk-i">💡 ${esc(p.i)}</p>` : ""}${listId === "music" ? `<a class="pk-yt" target="_blank" rel="noopener" href="${esc(p.yt ? "https://www.youtube.com/watch?v=" + p.yt : "https://www.youtube.com/results?search_query=" + encodeURIComponent(p.t + " " + p.by))}">▶ ${esc(t("rec.listen"))}</a>` : ""}</details>`).join("")}</div>
     ${watch.length ? `<div class="watch"><p class="mp-h">${esc(t("rec.watch"))}</p><div class="watch-row">${watch.map(w => `<span>${esc(w)}</span>`).join("")}</div></div>` : ""}`;
 }
 function sendRec(e) {
@@ -670,4 +672,23 @@ function renderMotion(){
     window.open("https://wa.me/201093592555?text=" + encodeURIComponent(msg()), "_blank", "noopener");
     err.textContent = t("tf.sent");
   });
+})();
+
+/* Arabic pages use Arabic digits everywhere (emails and links keep theirs); English pages use 0-9 */
+(function () {
+  const AD = "٠١٢٣٤٥٦٧٨٩", skip = "script,style,textarea,input,code,[data-keep-digits]";
+  const fix = root => {
+    if (!root || root.nodeType === 3 && !root.parentElement) return;
+    const toAr = lang === "ar";
+    const one = n => { const p = n.parentElement; if (!p || p.closest(skip)) return; const v = n.nodeValue;
+      if (toAr) { if (!/[0-9]/.test(v) || /@|https?:|www\.|\.com|\.io/.test(v)) return; const nv = v.replace(/(?<![A-Za-z0-9])[0-9]+(?![A-Za-z])/g, m => m.replace(/[0-9]/g, d => AD[d])); if (nv !== v) n.nodeValue = nv; }
+      else { if (!/[٠-٩]/.test(v) || /[\u0600-\u06FF]/.test(v.replace(/[٠-٩]/g, ""))) return; n.nodeValue = v.replace(/[٠-٩]/g, d => AD.indexOf(d)); } };
+    if (root.nodeType === 3) return one(root);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) one(n);
+  };
+  let busy = false;
+  const mo = new MutationObserver(list => { if (busy) return; busy = true; list.forEach(m => { if (m.type === "characterData") fix(m.target); else m.addedNodes.forEach(fix); }); mo.takeRecords(); busy = false; });
+  const run = () => { busy = true; fix(document.body); mo.takeRecords(); busy = false; };
+  run(); mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+  const lb = document.getElementById("lang"); if (lb) lb.addEventListener("click", () => setTimeout(run, 30));
 })();
